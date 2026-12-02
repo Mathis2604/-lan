@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0812">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="ÉLAN — challenges, habitudes et communauté bienveillante, dès 16 ans.">
+<title>ÉLAN — deviens ta meilleure version</title>
+<style>
+  /* Palette « violet néon » sur fond noir. Les noms de variables d'origine sont gardés :
+     sauge = violet néon (accent principal), terre = rouge, lavande = indigo,
+     ciel = magenta, miel = ambre, rose = rose ; les versions -clair sont des teintes sombres. */
+  :root {
+    --fond: #0a0812;
+    --surface: #14111d;
+    --texte: #f1edf9;
+    --doux: #9d97ad;
+    --bord: #252034;
+    --sauge: #c77dff;
+    --sauge-fonce: #9b3dff;
+    --sauge-clair: rgba(180, 92, 255, .14);
+    --terre: #ff4d4d;
+    --terre-clair: rgba(255, 77, 77, .14);
+    --lavande: #6c7bff;
+    --lavande-clair: rgba(108, 123, 255, .15);
+    --ciel: #ff3d9a;
+    --ciel-clair: rgba(255, 61, 154, .14);
+    --miel: #ffb020;
+    --miel-clair: rgba(255, 176, 32, .13);
+    --rose: #ff6f91;
+    --rose-clair: rgba(255, 111, 145, .14);
+    --feu: linear-gradient(135deg, #ff3dc8, #b23dff 55%, #4b6bff);
+    --ombre: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .35);
+    --rayon: 22px;
+    --police: "Segoe UI Variable Display", "Segoe UI", -apple-system, "SF Pro Display", Roboto, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--fond); color: var(--texte); font-family: var(--police);
+    font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh;
+  }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: none; }
+  img { max-width: 100%; display: block; }
+  ::selection { background: var(--sauge-clair); }
+
+  /* ---------- Mise en page ---------- */
+  .coque { max-width: 680px; margin: 0 auto; padding: 20px 16px 110px; }
+  .page { display: none; flex-direction: column; gap: 16px; }
+  .page.active { display: flex; animation: entree .4s cubic-bezier(.2, .8, .3, 1); }
+  @keyframes entree { from { opacity: 0; transform: translateY(10px); } }
+  .entete-page { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 4px 0 2px; }
+  h1 { font-size: 28px; font-weight: 750; letter-spacing: -.6px; line-height: 1.15; }
+  h2 { font-size: 18px; font-weight: 700; letter-spacing: -.2px; }
+  h3 { font-size: 16px; font-weight: 700; }
+  .doux { color: var(--doux); }
+  .petit { font-size: 13px; }
+  .sur-titre { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--doux); }
+  .carte { background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 18px; box-shadow: var(--ombre); }
+  .ligne { display: flex; align-items: center; gap: 10px; }
+  .entre { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .grille-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .vide { text-align: center; padding: 26px 10px; color: var(--doux); }
+  .vide .emoji { font-size: 34px; margin-bottom: 6px; }
+
+  /* ---------- Boutons, champs ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 20px; border-radius: 999px; font-weight: 650;
+    background: var(--feu); color: #fff; transition: transform .12s, filter .2s, opacity .2s; box-shadow: 0 6px 20px rgba(178, 61, 255, .25);
+  }
+  .btn:hover { filter: brightness(1.12); }
+  .btn:active { transform: scale(.97); }
+  .btn.large { width: 100%; padding: 15px; font-size: 16px; }
+  .btn.clair { background: var(--sauge-clair); color: var(--sauge); box-shadow: none; }
+  .btn.clair:hover { background: rgba(180, 92, 255, .24); }
+  .btn.contour { background: transparent; border: 1.5px solid var(--bord); color: var(--texte); box-shadow: none; }
+  .btn.contour:hover { background: var(--fond); }
+  .btn.petit { padding: 8px 14px; font-size: 13px; }
+  .btn[disabled] { opacity: .45; pointer-events: none; }
+  .champ {
+    width: 100%; padding: 13px 15px; border-radius: 14px; outline: none;
+    background: rgba(255, 255, 255, .05); border: 1.5px solid transparent; transition: border-color .2s, background .2s;
+  }
+  .champ:focus { border-color: var(--sauge); background: rgba(255, 255, 255, .08); }
+  textarea.champ { resize: none; min-height: 84px; }
+  label.etiquette { display: block; font-size: 13px; font-weight: 650; margin: 0 0 6px 2px; }
+
+  .puces { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .puces::-webkit-scrollbar { display: none; }
+  .puce {
+    flex-shrink: 0; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    background: var(--surface); border: 1px solid var(--bord); transition: all .2s; white-space: nowrap;
+  }
+  .puce.active { background: var(--feu); color: #fff; border-color: transparent; }
+  .tag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 650; }
+
+  /* ---------- Navigation ---------- */
+  nav.barre {
+    position: fixed; z-index: 40; left: 50%; bottom: 14px; transform: translateX(-50%);
+    width: calc(100% - 28px); max-width: 520px; display: grid; grid-template-columns: repeat(5, 1fr);
+    padding: 6px; background: rgba(22, 17, 19, .86); backdrop-filter: blur(18px);
+    border: 1px solid var(--bord); border-radius: 26px; box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+  }
+  nav.barre button {
+    display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0;
+    border-radius: 20px; font-size: 11px; font-weight: 650; color: var(--doux); transition: all .2s;
+  }
+  nav.barre button svg { width: 22px; height: 22px; }
+  nav.barre button.active { color: #fff; background: var(--feu); }
+  .logo-nav { display: none; }
+
+  @media (min-width: 900px) {
+    .coque { padding: 36px 32px 60px; margin-left: 260px; max-width: 760px; }
+    nav.barre {
+      left: 0; top: 0; bottom: 0; transform: none; width: 240px; max-width: none; border-radius: 0;
+      grid-template-columns: 1fr; align-content: start; gap: 4px; padding: 28px 16px;
+      border: none; border-right: 1px solid var(--bord); box-shadow: none; background: var(--surface);
+    }
+    nav.barre button { flex-direction: row; gap: 12px; padding: 12px 16px; font-size: 15px; justify-content: flex-start; border-radius: 14px; }
+    .logo-nav { display: block; font-size: 24px; font-weight: 800; letter-spacing: 3px; padding: 0 16px 24px; background: var(--feu); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .logo-nav small { display: block; font-size: 12px; letter-spacing: 0; font-weight: 500; color: var(--doux); }
+  }
+
+  /* ---------- Accueil ---------- */
+  .hero {
+    background: linear-gradient(135deg, rgba(255, 61, 200, .28), rgba(178, 61, 255, .22) 55%, rgba(75, 107, 255, .28));
+    border: none; position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: ""; position: absolute; width: 180px; height: 180px; right: -50px; top: -60px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200, 100, 255, .35), transparent 70%);
+  }
+  .serie { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+  .serie .nombre { font-size: 38px; font-weight: 800; letter-spacing: -1px; line-height: 1; }
+  .feuille-serie { font-size: 34px; transition: filter .3s; }
+  .feuille-serie.eteinte { filter: grayscale(1); opacity: .4; }
+  .semaine-points { display: flex; gap: 6px; margin-top: 14px; }
+  .semaine-points div { flex: 1; text-align: center; font-size: 11px; font-weight: 650; color: var(--doux); }
+  .semaine-points span {
+    display: grid; place-items: center; margin: 4px auto 0; width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(255, 255, 255, .08); font-size: 13px;
+  }
+  .semaine-points span.ok { background: var(--feu); color: #fff; }
+  .semaine-points span.auj { outline: 2px solid var(--sauge); outline-offset: 2px; }
+  .citation { font-size: 17px; font-weight: 600; line-height: 1.45; letter-spacing: -.2px; }
+
+  .tache { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--bord); }
+  .tache:last-child { border-bottom: none; padding-bottom: 0; }
+  .tache:first-child { padding-top: 0; }
+  .tache .icone { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
+  .tache .texte { flex: 1; min-width: 0; }
+  .tache .texte b { display: block; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .coche {
+    width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--bord); flex-shrink: 0;
+    display: grid; place-items: center; transition: all .25s cubic-bezier(.2, 1.4, .4, 1); color: transparent;
+  }
+  .coche:hover { border-color: var(--sauge); }
+  .coche.fait { background: var(--feu); border-color: transparent; color: #fff; transform: scale(1.05); box-shadow: 0 0 16px rgba(178, 61, 255, .45); }
+  .coche svg { width: 18px; height: 18px; }
+  .mini-barre { height: 5px; border-radius: 5px; background: var(--fond); margin-top: 6px; overflow: hidden; }
+  .mini-barre span { display: block; height: 100%; border-radius: 5px; background: var(--sauge); transition: width .5s; }
+
+  /* ---------- Challenges ---------- */
+  .grille-challenges { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 560px) { .grille-challenges { grid-template-columns: 1fr 1fr; } }
+  .challenge { text-align: left; display: flex; flex-direction: column; gap: 10px; padding: 16px; transition: transform .2s, box-shadow .2s; }
+  .challenge:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(178, 61, 255, .18); border-color: rgba(180, 92, 255, .35); }
+  .challenge .vignette { height: 86px; border-radius: 16px; display: grid; place-items: center; font-size: 38px; position: relative; }
+  .challenge .vignette .tag { position: absolute; top: 8px; right: 8px; background: rgba(0, 0, 0, .5); color: #fff; }
+  .niveau { display: inline-flex; gap: 3px; }
+  .niveau i { width: 6px; height: 6px; border-radius: 50%; background: var(--bord); }
+  .niveau i.on { background: var(--texte); }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; color: var(--doux); align-items: center; }
+
+  /* ---------- Feuille (modale) ---------- */
+  .voile {
+    position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .65); backdrop-filter: blur(6px);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .voile.visible { display: flex; animation: fondu .25s; }
+  @keyframes fondu { from { opacity: 0; } }
+  .feuille {
+    background: var(--surface); width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
+    border-radius: 28px 28px 0 0; padding: 10px 20px 28px; animation: monte .35s cubic-bezier(.2, .8, .3, 1);
+  }
+  .feuille .poignee { width: 40px; height: 5px; border-radius: 5px; background: var(--bord); margin: 4px auto 14px; }
+  @keyframes monte { from { transform: translateY(40px); opacity: .5; } }
+  @media (min-width: 700px) {
+    .voile { align-items: center; }
+    .feuille { border-radius: 28px; padding: 24px 28px 28px; }
+    .feuille .poignee { display: none; }
+  }
+  .liste-conseils { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .liste-conseils li { display: flex; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--fond); font-size: 14px; }
+
+  /* ---------- Progrès ---------- */
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (min-width: 560px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+  .stat { padding: 14px; }
+  .stat .v { font-size: 26px; font-weight: 800; letter-spacing: -.8px; }
+  .calendrier { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .calendrier .js { text-align: center; font-size: 11px; font-weight: 700; color: var(--doux); }
+  .calendrier .case {
+    aspect-ratio: 1; border-radius: 10px; display: grid; place-items: center; font-size: 12px; font-weight: 600;
+    background: var(--fond); color: var(--doux);
+  }
+  .calendrier .case.n1 { background: rgba(180, 92, 255, .28); color: var(--texte); }
+  .calendrier .case.n2 { background: rgba(178, 61, 255, .6); color: #fff; }
+  .calendrier .case.n3 { background: var(--feu); color: #fff; }
+  .calendrier .case.auj { outline: 2px solid var(--texte); outline-offset: 1px; }
+  .calendrier .case.hors { visibility: hidden; }
+  .anneau { position: relative; width: 64px; height: 64px; flex-shrink: 0; }
+  .anneau svg { transform: rotate(-90deg); }
+  .anneau b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; font-weight: 800; }
+  .badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (min-width: 560px) { .badges { grid-template-columns: repeat(4, 1fr); } }
+  .badge { text-align: center; padding: 14px 8px; border-radius: 18px; background: var(--fond); }
+  .badge .e { font-size: 30px; line-height: 1.2; }
+  .badge b { display: block; font-size: 12.5px; margin-top: 4px; line-height: 1.25; }
+  .badge small { font-size: 11px; color: var(--doux); line-height: 1.25; display: block; margin-top: 2px; }
+  .badge.verrou .e { filter: grayscale(1); opacity: .3; }
+  .badge.verrou b { color: var(--doux); }
+  .badge.obtenu { background: var(--miel-clair); }
+
+  /* ---------- Communauté ---------- */
+  .avatar {
+    width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
+    font-weight: 750; font-size: 15px; color: var(--texte);
+  }
+  .avatar.grand { width: 76px; height: 76px; font-size: 28px; }
+  .post { display: flex; flex-direction: column; gap: 12px; }
+  .post .image { border-radius: 16px; overflow: hidden; max-height: 460px; background: var(--fond); }
+  .post .image img { width: 100%; height: 100%; object-fit: cover; }
+  .post .texte { white-space: pre-wrap; word-wrap: break-word; }
+  .reactions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .reaction {
+    display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; font-size: 14px; font-weight: 650;
+    background: var(--fond); border: 1px solid transparent; transition: all .2s;
+  }
+  .reaction.active { background: var(--sauge-clair); border-color: var(--sauge); color: var(--sauge); }
+  .reaction:active { transform: scale(.92); }
+  .commentaires { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid var(--bord); }
+  .commentaire { font-size: 14px; background: var(--fond); padding: 8px 12px; border-radius: 14px; }
+  .commentaire b { margin-right: 6px; }
+  .bandeau { font-size: 13px; padding: 10px 14px; border-radius: 14px; background: var(--miel-clair); color: #ffcf8a; }
+  .apercu-image { position: relative; margin-top: 10px; border-radius: 14px; overflow: hidden; max-height: 240px; }
+  .apercu-image button { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; }
+
+  /* ---------- Onboarding ---------- */
+  #onboarding {
+    position: fixed; inset: 0; z-index: 80; background: var(--fond); overflow-y: auto;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .onb { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 18px; animation: entree .5s; }
+  .onb-logo { font-size: 46px; font-weight: 800; letter-spacing: 8px; text-align: center; background: var(--feu); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bulles {
+    height: 180px; position: relative; margin: 0 auto; width: 220px;
+  }
+  .bulles span { position: absolute; border-radius: 50%; filter: blur(.5px); animation: flotter 6s ease-in-out infinite; }
+  .bulles span:nth-child(1) { width: 120px; height: 120px; left: 0; top: 30px; background: rgba(255, 61, 200, .35); filter: blur(8px); }
+  .bulles span:nth-child(2) { width: 90px; height: 90px; right: 10px; top: 0; background: rgba(75, 107, 255, .4); filter: blur(8px); animation-delay: -2s; }
+  .bulles span:nth-child(3) { width: 70px; height: 70px; right: 30px; bottom: 0; background: rgba(178, 61, 255, .45); filter: blur(8px); animation-delay: -4s; }
+  .bulles em { position: absolute; inset: 0; display: grid; place-items: center; font-size: 54px; font-style: normal; }
+  @keyframes flotter { 50% { transform: translateY(-10px); } }
+  .interets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .interet { padding: 14px; border-radius: 16px; border: 1.5px solid var(--bord); background: var(--surface); text-align: left; font-weight: 650; transition: all .2s; }
+  .interet span { font-size: 22px; display: block; margin-bottom: 4px; }
+  .interet.active { border-color: var(--sauge); background: var(--sauge-clair); }
+  .etapes { display: flex; gap: 6px; justify-content: center; }
+  .etapes i { width: 22px; height: 5px; border-radius: 5px; background: var(--bord); }
+  .etapes i.on { background: var(--feu); }
+
+  /* ---------- Célébration & toast ---------- */
+  #fete { position: fixed; inset: 0; z-index: 90; pointer-events: none; display: none; align-items: center; justify-content: center; }
+  #fete.visible { display: flex; }
+  .fete-carte {
+    background: var(--surface); border-radius: 28px; padding: 26px 30px; text-align: center; box-shadow: 0 0 60px rgba(178, 61, 255, .35); border: 1px solid var(--bord);
+    animation: pop 2.2s cubic-bezier(.2, 1.3, .4, 1) forwards; max-width: 300px;
+  }
+  .fete-carte .e { font-size: 50px; }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.7); } 15% { opacity: 1; transform: scale(1); } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
+  .petale { position: absolute; width: 10px; height: 10px; border-radius: 50%; animation: petale 1.4s ease-out forwards; }
+  @keyframes petale { from { transform: translate(0, 0) scale(1); opacity: 1; } to { transform: translate(var(--x), var(--y)) scale(.3); opacity: 0; } }
+  #toast {
+    position: fixed; z-index: 95; left: 50%; top: 18px; transform: translate(-50%, -90px);
+    background: var(--feu); color: #fff; padding: 11px 18px; border-radius: 999px; font-weight: 600; font-size: 14px;
+    transition: transform .4s cubic-bezier(.2, 1.3, .4, 1); max-width: calc(100% - 32px); text-align: center;
+  }
+  #toast.visible { transform: translate(-50%, 0); }
+
+  /* ---------- Stories ---------- */
+  .stories { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 4px; }
+  .stories::-webkit-scrollbar { display: none; }
+  .story-bulle { flex-shrink: 0; width: 70px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--doux); position: relative; }
+  .story-anneau { width: 68px; height: 68px; border-radius: 50%; padding: 3px; background: var(--feu); }
+  .story-anneau.vue { background: var(--bord); }
+  .story-anneau.sans { background: transparent; border: 2px dashed var(--bord); padding: 2px; }
+  .story-anneau .avatar { width: 100%; height: 100%; border: 3px solid var(--fond); font-size: 22px; }
+  .story-plus {
+    position: absolute; top: 46px; right: 4px; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--feu); color: #fff; display: grid; place-items: center; font-size: 15px; font-weight: 800; border: 2px solid var(--fond);
+  }
+  #lecteur-story { position: fixed; inset: 0; z-index: 150; background: #000; display: none; }
+  #lecteur-story.visible { display: block; animation: fondu .2s; }
+  .ls-cadre { position: relative; width: 100%; height: 100%; max-width: 440px; margin: 0 auto; overflow: hidden; }
+  @media (min-width: 700px) { .ls-cadre { height: calc(100% - 40px); margin-top: 20px; border-radius: 22px; } }
+  .ls-fond { position: absolute; inset: 0; display: grid; place-items: center; padding: 90px 30px 60px; }
+  .ls-fond img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ls-texte { position: relative; z-index: 1; text-align: center; font-size: 27px; font-weight: 800; line-height: 1.3; color: #fff; text-shadow: 0 2px 16px rgba(0,0,0,.35); white-space: pre-wrap; word-wrap: break-word; }
+  .ls-fond img + .ls-texte { align-self: end; font-size: 20px; background: rgba(0,0,0,.45); padding: 10px 14px; border-radius: 14px; }
+  .ls-barres { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; gap: 4px; z-index: 3; }
+  .ls-barres span { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.3); overflow: hidden; }
+  .ls-barres i { display: block; height: 100%; width: 0; background: #fff; }
+  .ls-entete { position: absolute; top: 24px; left: 14px; right: 14px; display: flex; align-items: center; gap: 10px; z-index: 3; color: #fff; }
+  .ls-entete .avatar { width: 36px; height: 36px; font-size: 14px; }
+  .ls-fermer { margin-left: auto; font-size: 26px; color: #fff; width: 40px; height: 40px; }
+  .ls-zone { position: absolute; top: 0; bottom: 0; z-index: 2; }
+  .ls-zone.g { left: 0; width: 35%; } .ls-zone.d { right: 0; width: 65%; }
+  .fonds-story { display: flex; gap: 10px; }
+  .fonds-story button { width: 40px; height: 40px; border-radius: 50%; border: 3px solid transparent; }
+  .fonds-story button.active { border-color: #fff; }
+  .apercu-story { height: 220px; border-radius: 18px; display: grid; place-items: center; padding: 20px; text-align: center; color: #fff; font-weight: 800; font-size: 20px; position: relative; overflow: hidden; }
+  .apercu-story img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------- Amis & confidentialité ---------- */
+  .notif { position: absolute; top: 4px; right: calc(50% - 20px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #b23dff; color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
+  nav.barre button { position: relative; }
+  @media (min-width: 900px) { .notif { position: static; margin-left: auto; } }
+  .option-conf { display: flex; gap: 12px; align-items: center; width: 100%; padding: 12px 14px; border-radius: 16px; border: 1.5px solid var(--bord); text-align: left; transition: all .2s; }
+  .option-conf .rond { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--bord); flex-shrink: 0; }
+  .option-conf.active { border-color: var(--sauge); background: var(--sauge-clair); }
+  .option-conf.active .rond { border: 6px solid var(--sauge); }
+  .statut { margin-left: auto; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; }
+  .statut.fait { background: var(--feu); color: #fff; }
+  .statut.pas { border: 2px solid var(--bord); color: var(--doux); }
+
+  /* ---------- Coach ---------- */
+  #coach { position: fixed; inset: 0; z-index: 140; background: rgba(0,0,0,.7); backdrop-filter: blur(6px); display: none; }
+  #coach.visible { display: flex; justify-content: center; animation: fondu .2s; }
+  .coach-cadre { width: 100%; max-width: 560px; height: 100%; background: var(--fond); display: flex; flex-direction: column; }
+  @media (min-width: 700px) { .coach-cadre { height: calc(100% - 40px); margin-top: 20px; border-radius: 24px; border: 1px solid var(--bord); overflow: hidden; } }
+  .coach-entete { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--bord); background: var(--surface); }
+  .coach-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .bulle-chat { max-width: 86%; padding: 11px 14px; border-radius: 18px; line-height: 1.45; font-size: 15px; animation: entree .3s; word-wrap: break-word; }
+  .bulle-chat.lui { align-self: flex-start; background: var(--surface); border: 1px solid var(--bord); border-bottom-left-radius: 6px; }
+  .bulle-chat.moi { align-self: flex-end; background: var(--feu); color: #fff; border-bottom-right-radius: 6px; }
+  .bulle-chat.ecrit { display: flex; gap: 4px; padding: 14px 16px; }
+  .bulle-chat.ecrit span { width: 7px; height: 7px; border-radius: 50%; background: var(--doux); animation: point 1s infinite; }
+  .bulle-chat.ecrit span:nth-child(2) { animation-delay: .15s; } .bulle-chat.ecrit span:nth-child(3) { animation-delay: .3s; }
+  @keyframes point { 50% { transform: translateY(-4px); opacity: .4; } }
+  .coach-bas { padding: 10px 16px 16px; border-top: 1px solid var(--bord); background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
+  .coach-bas .puce { font-size: 13px; padding: 7px 12px; }
+  .videos { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .video { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid var(--bord); color: inherit; text-decoration: none; transition: border-color .2s; }
+  .video:hover { border-color: #ff3d3d; }
+  .video .yt { width: 44px; height: 32px; border-radius: 9px; background: #ff0000; color: #fff; display: grid; place-items: center; font-size: 13px; flex-shrink: 0; }
+  .video b { display: block; font-size: 14px; } .video small { color: var(--doux); font-size: 12px; }
+  .plan { margin: 8px 0 0 18px; display: flex; flex-direction: column; gap: 6px; }
+  .btn-coach { width: 34px; height: 34px; border-radius: 50%; background: var(--miel-clair); display: grid; place-items: center; font-size: 16px; flex-shrink: 0; }
+
+  /* ---------- Écran de lancement ---------- */
+  #lancement {
+    position: fixed; inset: 0; z-index: 200; background: var(--fond);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+    padding: 24px; transition: opacity .7s ease, transform .7s ease; overflow: hidden;
+  }
+  #lancement.part { opacity: 0; transform: scale(1.04); pointer-events: none; }
+  /* Pendant le lancement, le reste du site est masqué (pour qu'il n'apparaisse pas en transparence) */
+  body.en-lancement > :not(#lancement):not(script) { visibility: hidden; }
+  .flamme-lancement { position: relative; width: 150px; height: 150px; display: grid; place-items: center; }
+  .flamme-lancement::before, .flamme-lancement::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background: conic-gradient(from 0deg, #ff3dc8, #b23dff, #4b6bff, #ff3d9a, #ff3dc8);
+    filter: blur(26px); opacity: .75; animation: tourne-feu 4s linear infinite, pulse-feu 2s ease-in-out infinite;
+  }
+  .flamme-lancement::after { inset: 24px; filter: blur(14px); opacity: .9; animation-direction: reverse; animation-duration: 3s, 2s; }
+  .flamme-lancement span {
+    position: relative; z-index: 1; font-size: 64px; line-height: 1;
+    animation: danse 1.6s ease-in-out infinite; filter: drop-shadow(0 0 18px rgba(180, 80, 255, .8));
+  }
+  @keyframes tourne-feu { to { transform: rotate(360deg); } }
+  @keyframes pulse-feu { 50% { scale: 1.12; } }
+  @keyframes danse { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.06); } }
+  .logo-lancement {
+    font-size: 40px; font-weight: 800; letter-spacing: 10px; padding-left: 10px;
+    background: var(--feu); -webkit-background-clip: text; background-clip: text; color: transparent;
+    opacity: 0; animation: apparait .8s .2s ease forwards;
+  }
+  .message-lancement {
+    max-width: 320px; text-align: center; font-size: 19px; font-weight: 700; line-height: 1.4; letter-spacing: -.2px;
+    min-height: 54px;
+  }
+  .message-lancement span { display: inline-block; opacity: 0; transform: translateY(8px); filter: blur(4px); animation: mot .5s ease forwards; }
+  @keyframes mot { to { opacity: 1; transform: none; filter: none; } }
+  @keyframes apparait { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .charge { width: 170px; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+  .charge span { display: block; height: 100%; width: 0; background: var(--feu); border-radius: 4px; box-shadow: 0 0 12px #b23dff; animation: remplit 2.6s cubic-bezier(.4, 0, .2, 1) forwards; }
+  @keyframes remplit { to { width: 100%; } }
+  .etincelle {
+    position: absolute; bottom: -10px; width: 4px; height: 4px; border-radius: 50%;
+    background: #ffb020; box-shadow: 0 0 8px #c77dff; animation: monte-etincelle linear forwards;
+  }
+  @keyframes monte-etincelle { to { transform: translate(var(--dx), -105vh); opacity: 0; } }
+
+  .interrupteur { position: relative; width: 46px; height: 28px; border-radius: 999px; background: var(--bord); transition: background .2s; flex-shrink: 0; }
+  .interrupteur::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .25s; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+  .interrupteur.on { background: var(--feu); }
+  .interrupteur.on::after { transform: translateX(18px); }
+</style>
+</head>
+<body class="en-lancement">
+
+<!-- ======================= LANCEMENT ======================= -->
+<div id="lancement" aria-live="polite">
+  <div class="flamme-lancement"><span>🔥</span></div>
+  <div class="logo-lancement">ÉLAN</div>
+  <p class="message-lancement" id="message-lancement"></p>
+  <div class="charge"><span></span></div>
+</div>
+
+<!-- ======================= ONBOARDING ======================= -->
+<div id="onboarding" style="display:none"></div>
+
+<!-- ======================= NAVIGATION ======================= -->
+<nav class="barre" id="nav">
+  <div class="logo-nav">ÉLAN<small>deviens ta meilleure version</small></div>
+  <button data-page="aujourdhui" class="active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    Aujourd'hui</button>
+  <button data-page="challenges">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4M4 4h12l-2 4 2 4H4"/></svg>
+    Challenges</button>
+  <button data-page="communaute">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.3 0 4 1.5 4.6 4"/></svg>
+    Communauté</button>
+  <button data-page="progres">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16v-4M11 16V8M16 16v-6M21 16V5"/></svg>
+    Progrès</button>
+  <button data-page="profil">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+    Profil</button>
+</nav>
+
+<main class="coque">
+  <!-- ======================= AUJOURD'HUI ======================= -->
+  <section class="page active" id="page-aujourdhui"></section>
+  <!-- ======================= CHALLENGES ======================= -->
+  <section class="page" id="page-challenges"></section>
+  <!-- ======================= COMMUNAUTÉ ======================= -->
+  <section class="page" id="page-communaute"></section>
+  <!-- ======================= PROGRÈS ======================= -->
+  <section class="page" id="page-progres"></section>
+  <!-- ======================= PROFIL ======================= -->
+  <section class="page" id="page-profil"></section>
+</main>
+
+<div class="voile" id="voile"><div class="feuille" id="feuille"></div></div>
+<div id="fete"></div>
+<div id="toast"></div>
+<input type="file" id="fichier-image" accept="image/*" hidden>
+<input type="file" id="fichier-story" accept="image/*" hidden>
+<div id="lecteur-story"></div>
+<div id="coach"></div>
+
+<script>
+/* =====================================================================
+   DONNÉES DE RÉFÉRENCE
+   ===================================================================== */
+const CATEGORIES = {
+  sante:     { nom: "Santé & nutrition", emoji: "🥗", c: "var(--sauge)",   cc: "var(--sauge-clair)" },
+  sport:     { nom: "Sport",             emoji: "🏃", c: "var(--terre)",   cc: "var(--terre-clair)" },
+  mental:    { nom: "Mental",            emoji: "🧘", c: "var(--lavande)", cc: "var(--lavande-clair)" },
+  digital:   { nom: "Détox digitale",    emoji: "📵", c: "var(--ciel)",    cc: "var(--ciel-clair)" },
+  apprendre: { nom: "Apprendre",         emoji: "📚", c: "var(--miel)",    cc: "var(--miel-clair)" },
+  routine:   { nom: "Routine",           emoji: "⏰", c: "var(--rose)",    cc: "var(--rose-clair)" }
+};
+const NIVEAUX = ["", "Facile", "Moyen", "Difficile"];
+
+// participants : nombre de départ pour la démo (une vraie version lirait ce chiffre sur un serveur)
+const CHALLENGES = [
+  { id: "sans-sucre", titre: "21 jours sans sucre ajouté", cat: "sante", duree: 21, niveau: 3, emoji: "🍬", participants: 1840,
+    desc: "Zéro bonbon, gâteau, soda ou céréales sucrées pendant 21 jours. Le sucre des fruits reste autorisé.",
+    action: "Aucun sucre ajouté aujourd'hui", conseils: ["Lis les étiquettes : le sucre se cache partout (sauces, pain de mie…).", "Garde des fruits ou des oléagineux sur toi pour les envies.", "Les 5 premiers jours sont les plus durs, après ça devient plus facile."] },
+  { id: "sans-soda", titre: "30 jours sans soda", cat: "sante", duree: 30, niveau: 2, emoji: "🥤", participants: 2310,
+    desc: "Remplace les sodas et boissons énergisantes par de l'eau, de l'eau pétillante ou des infusions.",
+    action: "Pas de soda aujourd'hui", conseils: ["Eau pétillante + citron = le meilleur remplaçant.", "Ne garde pas de canettes chez toi.", "Note l'argent économisé : ça motive."] },
+  { id: "hydratation", titre: "Bien s'hydrater", cat: "sante", duree: 21, niveau: 1, emoji: "💧", participants: 4120, collectif: true,
+    desc: "Boire environ 1,5 L d'eau par jour. Défi collectif : toute la communauté vise 1 million de verres.",
+    action: "J'ai bu environ 1,5 L d'eau", conseils: ["Une gourde toujours à portée de main.", "Un verre au réveil, un à chaque repas.", "Mets un rappel toutes les 2 heures."] },
+  { id: "sport-30", titre: "30 jours de sport", cat: "sport", duree: 30, niveau: 2, emoji: "💪", participants: 5230, collectif: true,
+    desc: "Au moins 20 minutes d'activité physique par jour : salle, course, danse, vélo, maison… tout compte.",
+    action: "20 min d'activité physique", conseils: ["Choisis une activité que tu aimes vraiment.", "Prévois ta séance la veille.", "Les jours difficiles, 20 minutes de marche suffisent."] },
+  { id: "pas", titre: "8 000 pas par jour", cat: "sport", duree: 14, niveau: 1, emoji: "👟", participants: 2980,
+    desc: "Marcher au moins 8 000 pas chaque jour pendant 2 semaines.",
+    action: "8 000 pas atteints", conseils: ["Descends un arrêt plus tôt.", "Appelle tes potes en marchant.", "Ton téléphone compte tes pas automatiquement."] },
+  { id: "gainage", titre: "Gainage progressif", cat: "sport", duree: 30, niveau: 3, emoji: "🧱", participants: 1210,
+    desc: "Commence à 20 secondes de planche et ajoute 5 secondes chaque jour. Objectif : plus de 2 minutes.",
+    action: "Séance de gainage faite", conseils: ["Dos droit, abdos serrés, respire.", "Mieux vaut 20 secondes propres qu'une minute mal faite.", "Filme-toi pour voir ta progression."] },
+  { id: "sans-reseaux", titre: "7 jours sans réseaux sociaux", cat: "digital", duree: 7, niveau: 3, emoji: "🌙", participants: 960,
+    desc: "Une semaine sans TikTok, Instagram, Snapchat ni X. Les messages privés indispensables restent possibles.",
+    action: "Aucune appli de réseau social ouverte", conseils: ["Désinstalle les applis pour la semaine.", "Préviens tes potes pour ne pas inquiéter.", "Remplis le temps gagné : sport, lecture, sorties."] },
+  { id: "ecran-soir", titre: "Pas d'écran après 22h", cat: "digital", duree: 14, niveau: 2, emoji: "📴", participants: 1530,
+    desc: "Téléphone et ordinateur rangés à 22h pour mieux dormir.",
+    action: "Écrans éteints à 22h", conseils: ["Charge ton téléphone hors de ta chambre.", "Un vrai réveil à la place du téléphone.", "Remplace par un livre ou de la musique."] },
+  { id: "lecture", titre: "30 jours de lecture", cat: "apprendre", duree: 30, niveau: 1, emoji: "📖", participants: 3470, collectif: true,
+    desc: "Lire au moins 10 pages par jour. Défi collectif : 100 000 pages lues par la communauté.",
+    action: "10 pages lues", conseils: ["Lis toujours au même moment de la journée.", "BD, mangas et romans comptent tous.", "Abandonne sans culpabiliser un livre qui ne te plaît pas."] },
+  { id: "competence", titre: "Une nouvelle compétence en 30 jours", cat: "apprendre", duree: 30, niveau: 2, emoji: "🎸", participants: 1720,
+    desc: "Guitare, code, dessin, cuisine, montage vidéo… 20 minutes de pratique chaque jour.",
+    action: "20 min de pratique", conseils: ["Choisis UNE compétence précise.", "Filme ton jour 1 pour comparer au jour 30.", "Suis un tuto par jour, pas plus."] },
+  { id: "langue", titre: "15 min de langue étrangère", cat: "apprendre", duree: 21, niveau: 1, emoji: "🌍", participants: 2050,
+    desc: "Pratiquer une langue 15 minutes par jour : appli, série en VO, podcast…",
+    action: "15 min de langue", conseils: ["Mets ton téléphone dans la langue apprise.", "Les séries en VO sous-titrées comptent.", "Apprends des phrases utiles, pas des listes de mots."] },
+  { id: "reveil", titre: "Se lever plus tôt pendant 21 jours", cat: "routine", duree: 21, niveau: 2, emoji: "🌅", participants: 1890,
+    desc: "Avancer ton réveil de 15 minutes chaque semaine et te lever dès qu'il sonne.",
+    action: "Levé·e à l'heure prévue", conseils: ["Couche-toi plus tôt aussi, sinon ça ne tient pas.", "Réveil loin du lit.", "Ouvre les rideaux dès le réveil."] },
+  { id: "lit", titre: "Faire son lit chaque matin", cat: "routine", duree: 7, niveau: 1, emoji: "🛏️", participants: 2640,
+    desc: "La victoire la plus simple pour bien démarrer la journée.",
+    action: "Lit fait", conseils: ["Ça prend 2 minutes, chrono.", "Fais-le dès que tu te lèves.", "Bonus : ouvre la fenêtre en même temps."] },
+  { id: "gratitude", titre: "3 gratitudes par jour", cat: "mental", duree: 14, niveau: 1, emoji: "🌼", participants: 2210,
+    desc: "Chaque soir, note 3 choses positives de ta journée, même minuscules.",
+    action: "3 gratitudes notées", conseils: ["Sois précis·e : « le rire de ma sœur au dîner ».", "Un carnet à côté du lit.", "Relis-les les jours difficiles."] },
+  { id: "meditation", titre: "5 minutes de méditation", cat: "mental", duree: 21, niveau: 1, emoji: "🍃", participants: 3010, collectif: true,
+    desc: "5 minutes de calme par jour, assis·e, à observer ta respiration.",
+    action: "5 min de méditation", conseils: ["Les pensées qui arrivent, c'est normal : reviens au souffle.", "Utilise un minuteur doux.", "Le matin, c'est plus facile à caser."] },
+  { id: "zone-confort", titre: "Sortir de sa zone de confort", cat: "mental", duree: 7, niveau: 3, emoji: "🚀", participants: 1340,
+    desc: "Chaque jour, une petite action qui te fait un peu peur : parler à quelqu'un, proposer une idée, essayer un truc nouveau.",
+    action: "Une action hors zone de confort", conseils: ["Commence petit : poser une question en cours, c'est déjà énorme.", "Note ce que tu as ressenti après.", "L'inconfort est le signe que tu grandis."] },
+  { id: "journal", titre: "Écrire son journal", cat: "mental", duree: 30, niveau: 2, emoji: "✍️", participants: 1180,
+    desc: "Quelques lignes chaque jour sur ce que tu vis et ressens.",
+    action: "Journal écrit", conseils: ["Aucune règle : 3 lignes suffisent.", "Écris pour toi, pas pour être lu·e.", "Relis ton jour 1 à la fin du challenge."] },
+  { id: "respiration", titre: "Respiration anti-stress", cat: "mental", duree: 14, niveau: 1, emoji: "🌬️", participants: 1460,
+    desc: "3 minutes de respiration lente par jour : inspire 4 secondes, bloque 4, expire 6.",
+    action: "3 min de respiration", conseils: ["Parfait avant un contrôle ou un entretien.", "Pose une main sur ton ventre pour sentir le souffle.", "Expirer plus longtemps qu'inspirer calme le cœur."] },
+  { id: "compliment", titre: "Un compliment par jour", cat: "mental", duree: 7, niveau: 1, emoji: "💬", participants: 1930,
+    desc: "Fais un compliment sincère à quelqu'un chaque jour : un·e pote, un prof, ta famille… ou toi-même.",
+    action: "Compliment fait", conseils: ["Sois précis·e : « ta présentation était super claire ».", "Ça marche aussi par message.", "Observe comment ça change l'ambiance autour de toi."] },
+
+  /* ----- Santé & nutrition : nouveaux défis ----- */
+  { id: "fruits-legumes", titre: "5 fruits et légumes par jour", cat: "sante", duree: 21, niveau: 1, emoji: "🥦", participants: 3890, collectif: true,
+    desc: "Manger au moins 5 portions de fruits et légumes chaque jour. Une portion = une pomme, une poignée de tomates cerises, une assiette de soupe… Défi collectif : 1 million de portions ensemble.",
+    action: "5 fruits et légumes mangés", conseils: ["Un fruit au petit-déj, des crudités à midi, des légumes le soir : et voilà 3 portions.", "Frais, surgelés ou en conserve : tout compte.", "Les jus de fruits ne comptent qu'une seule fois par jour."] },
+  { id: "petit-dej", titre: "Petit-déjeuner chaque matin", cat: "sante", duree: 14, niveau: 1, emoji: "🥣", participants: 2170,
+    desc: "Prendre un vrai petit-déjeuner chaque matin pour avoir de l'énergie jusqu'à midi.",
+    action: "Petit-déj pris", conseils: ["Prépare-le la veille si tu es pressé·e le matin.", "Un combo simple : céréales complètes + laitage + fruit.", "Même un yaourt et une banane, c'est déjà bien."] },
+  { id: "fait-maison", titre: "Un repas fait maison par jour", cat: "sante", duree: 14, niveau: 2, emoji: "🍳", participants: 1650,
+    desc: "Cuisiner au moins un repas par jour au lieu d'acheter tout prêt.",
+    action: "Repas cuisiné", conseils: ["Commence par 3 recettes simples que tu maîtrises.", "Cuisine en double et garde une portion pour le lendemain.", "Pâtes, omelette, riz sauté : simple et rapide."] },
+  { id: "sans-fastfood", titre: "30 jours sans fast-food", cat: "sante", duree: 30, niveau: 2, emoji: "🍔", participants: 2420,
+    desc: "Pas de fast-food ni de livraison de burgers, tacos ou pizzas pendant 30 jours.",
+    action: "Pas de fast-food aujourd'hui", conseils: ["Prévois une alternative maison pour tes soirs de flemme.", "Note l'argent économisé chaque semaine.", "Une envie de burger ? Fais-le toi-même, c'est meilleur."] },
+
+  /* ----- Sport : nouveaux défis ----- */
+  { id: "etirements", titre: "10 minutes d'étirements", cat: "sport", duree: 14, niveau: 1, emoji: "🤸", participants: 1780,
+    desc: "S'étirer 10 minutes chaque jour pour gagner en souplesse et se détendre.",
+    action: "10 min d'étirements", conseils: ["Le soir, ça aide aussi à mieux dormir.", "Ne force jamais jusqu'à la douleur.", "Respire lentement pendant chaque étirement."] },
+  { id: "squats", titre: "Challenge squats progressif", cat: "sport", duree: 30, niveau: 3, emoji: "🦵", participants: 1390,
+    desc: "Commence à 20 squats et ajoute 3 squats chaque jour. Au jour 30 : plus de 100 squats.",
+    action: "Squats du jour faits", conseils: ["Dos droit, genoux dans l'axe des pieds.", "Tu peux répartir en plusieurs séries.", "Écoute ton corps : un jour de repos ne casse rien."] },
+  { id: "escaliers", titre: "Toujours les escaliers", cat: "sport", duree: 21, niveau: 1, emoji: "🪜", participants: 1120,
+    desc: "Prendre les escaliers à la place de l'ascenseur ou de l'escalator, à chaque fois.",
+    action: "Escaliers pris toute la journée", conseils: ["Monte à ton rythme, sans courir.", "Compte les étages de la semaine pour te motiver.", "Bonus : monte-les deux par deux."] },
+
+  /* ----- Détox digitale : nouveaux défis ----- */
+  { id: "ecran-3h", titre: "Moins de 3 h d'écran par jour", cat: "digital", duree: 14, niveau: 2, emoji: "⏳", participants: 1270,
+    desc: "Garder ton temps d'écran sur téléphone sous les 3 heures par jour (hors cours et travail).",
+    action: "Temps d'écran sous 3 h", conseils: ["Regarde ton temps d'écran dans les réglages du téléphone.", "Mets une limite sur tes applis les plus chronophages.", "Passe ton écran en noir et blanc : il devient moins addictif."] },
+  { id: "matin-sans-tel", titre: "Pas de téléphone au réveil", cat: "digital", duree: 21, niveau: 2, emoji: "🌄", participants: 1540,
+    desc: "Ne pas toucher ton téléphone pendant les 30 premières minutes de la journée.",
+    action: "30 min sans téléphone au réveil", conseils: ["Utilise un vrai réveil.", "Prépare ton petit-déj ou étire-toi à la place.", "Commence ta journée par TES pensées, pas celles des autres."] },
+  { id: "notifs", titre: "Notifications coupées", cat: "digital", duree: 7, niveau: 1, emoji: "🔕", participants: 990,
+    desc: "Désactiver toutes les notifications sauf les appels et les messages de tes proches.",
+    action: "Notifications coupées", conseils: ["Va dans Réglages puis Notifications, appli par appli.", "Consulte tes applis quand TU le décides.", "Observe combien tu es plus concentré·e."] },
+
+  /* ----- Apprendre : nouveaux défis ----- */
+  { id: "podcast", titre: "Un podcast ou une vidéo qui t'apprend un truc", cat: "apprendre", duree: 21, niveau: 1, emoji: "🎧", participants: 1680,
+    desc: "Écouter ou regarder chaque jour un contenu éducatif : science, histoire, argent, psycho…",
+    action: "Contenu éducatif écouté", conseils: ["Parfait pendant les trajets.", "Note une idée à retenir à chaque fois.", "Raconte ce que tu as appris à quelqu'un : tu le retiendras mieux."] },
+  { id: "mot-du-jour", titre: "Un mot nouveau par jour", cat: "apprendre", duree: 30, niveau: 1, emoji: "🔤", participants: 870,
+    desc: "Apprendre un mot nouveau chaque jour (en français ou dans une autre langue) et l'utiliser dans une phrase.",
+    action: "Mot appris et utilisé", conseils: ["Garde une liste dans tes notes.", "Réutilise le mot dans la journée.", "Relis ta liste chaque dimanche."] },
+
+  /* ----- Routine : nouveaux défis ----- */
+  { id: "sommeil", titre: "Dormir 8 heures", cat: "routine", duree: 21, niveau: 2, emoji: "😴", participants: 2860,
+    desc: "Dormir au moins 8 heures par nuit pour avoir plus d'énergie, de concentration et de bonne humeur.",
+    action: "8 h de sommeil", conseils: ["Couche-toi à heure fixe, même le week-end.", "Pas de café ni de boisson énergisante après 16h.", "Chambre fraîche, sombre et sans écran."] },
+  { id: "planifier", titre: "Planifier sa journée la veille", cat: "routine", duree: 14, niveau: 1, emoji: "🗓️", participants: 1240,
+    desc: "Chaque soir, écrire les 3 choses importantes à faire le lendemain.",
+    action: "Journée de demain planifiée", conseils: ["3 tâches maximum, pas plus.", "Commence par la plus importante le matin.", "Coche-les au fur et à mesure : c'est satisfaisant."] },
+  { id: "rangement", titre: "10 minutes de rangement", cat: "routine", duree: 7, niveau: 1, emoji: "🧹", participants: 1460,
+    desc: "Ranger ta chambre ou ton espace de travail 10 minutes par jour.",
+    action: "10 min de rangement", conseils: ["Mets un minuteur et une playlist.", "Un espace rangé, c'est un esprit plus clair.", "Commence par ce qui se voit le plus."] }
+];
+
+const CITATIONS = [
+  "Tu n'as pas besoin d'aller vite. Tu as juste besoin de ne pas t'arrêter.",
+  "Les petites actions répétées construisent les grandes transformations.",
+  "Ton seul adversaire, c'est la personne que tu étais hier.",
+  "La discipline, c'est se souvenir de ce que tu veux vraiment.",
+  "Un jour raté n'efface pas tous ceux que tu as réussis.",
+  "Tu es exactement là où tu dois être pour commencer.",
+  "Le confort te garde en place. Le courage te fait avancer.",
+  "Chaque coche compte. Même les petites.",
+  "Sois fier·e du chemin, pas seulement de l'arrivée.",
+  "Ce que tu répètes, tu le deviens.",
+  "La motivation te lance, l'habitude te porte.",
+  "Prendre soin de toi n'est pas une option, c'est une base.",
+  "Respire. Recommence. Tu as le droit d'avancer doucement.",
+  "Personne ne te demande d'être parfait·e. Juste d'être là aujourd'hui."
+];
+
+const BADGES = [
+  { id: "premier-pas",  e: "🌱", nom: "Premier pas",        desc: "Valider ta première journée", test: s => s.totalChecks >= 1 },
+  { id: "serie-3",      e: "🔥", nom: "Lancé·e",            desc: "3 jours d'affilée",          test: s => s.meilleure >= 3 },
+  { id: "serie-7",      e: "🌿", nom: "Une semaine",        desc: "7 jours d'affilée",          test: s => s.meilleure >= 7 },
+  { id: "serie-21",     e: "🌳", nom: "Habitude ancrée",    desc: "21 jours d'affilée",         test: s => s.meilleure >= 21 },
+  { id: "premier-defi", e: "🏅", nom: "Challenger",         desc: "Terminer un challenge",      test: s => s.termines >= 1 },
+  { id: "trois-defis",  e: "🏆", nom: "Inarrêtable",        desc: "Terminer 3 challenges",      test: s => s.termines >= 3 },
+  { id: "explorateur",  e: "🧭", nom: "Explorateur·rice",   desc: "Challenges dans 3 catégories", test: s => s.categories >= 3 },
+  { id: "objectif",     e: "🎯", nom: "Visionnaire",        desc: "Atteindre un objectif perso", test: s => s.objectifsAtteints >= 1 },
+  { id: "partage",      e: "📣", nom: "Inspirant·e",        desc: "Publier ta première réussite", test: s => s.mesPosts >= 1 },
+  { id: "soutien",      e: "🤝", nom: "Bienveillant·e",     desc: "Encourager 10 fois",         test: s => s.encouragements >= 10 },
+  { id: "collectif",    e: "🌍", nom: "Esprit d'équipe",    desc: "Rejoindre un défi collectif", test: s => s.collectifs >= 1 },
+  { id: "cent",         e: "💎", nom: "Centurion",          desc: "100 validations au total",   test: s => s.totalChecks >= 100 }
+];
+
+const REACTIONS = [["💪", "Force"], ["🔥", "Bravo"], ["👏", "Respect"], ["🌱", "Courage"]];
+
+// Comptes fictifs pour la démo de la communauté (clairement signalés dans l'interface)
+const DEMO_USERS = {
+  "lina.moves":  { nom: "Lina",  age: 19, couleur: "var(--terre-clair)",   bio: "Danse, course et smoothies 🍓", defis: ["sport-30", "hydratation"] },
+  "theo.lit":    { nom: "Théo",  age: 22, couleur: "var(--miel-clair)",    bio: "Objectif : 30 livres cette année 📚", defis: ["lecture", "ecran-soir"] },
+  "sana.zen":    { nom: "Sana",  age: 17, couleur: "var(--lavande-clair)", bio: "Je reprends confiance, un jour à la fois.", defis: ["meditation", "gratitude"] },
+  "noah.run":    { nom: "Noah",  age: 24, couleur: "var(--ciel-clair)",    bio: "Prépa semi-marathon 🏃‍♂️", defis: ["pas", "sans-soda"] },
+  "ines.draws":  { nom: "Inès",  age: 20, couleur: "var(--rose-clair)",    bio: "J'apprends le dessin digital 🎨", defis: ["competence", "journal"] },
+  "adam.early":  { nom: "Adam",  age: 18, couleur: "var(--sauge-clair)",   bio: "Team lève-tôt 🌅", defis: ["reveil", "lit"] }
+};
+function postsDemo() {
+  const il = min => Date.now() - min * 60000;
+  return [
+    { id: "d1", auteur: "lina.moves", challenge: "sport-30", jour: 12, texte: "Jour 12 ✅ Je ne pensais pas tenir aussi longtemps. Ce matin j'ai couru 3 km sans m'arrêter pour la première fois de ma vie 🥹", date: il(35), reactions: { "💪": 24, "🔥": 31, "👏": 12, "🌱": 6 }, commentaires: [{ auteur: "noah.run", texte: "Énorme !! La suite c'est 5 km 😏" }] },
+    { id: "d2", auteur: "sana.zen", challenge: "gratitude", jour: 5, texte: "Mes 3 gratitudes du jour :\n1. Le soleil sur le chemin du lycée\n2. Ma pote qui m'a fait rire en cours\n3. Avoir osé lever la main 🙈", date: il(95), reactions: { "💪": 8, "🔥": 6, "👏": 15, "🌱": 22 }, commentaires: [{ auteur: "ines.draws", texte: "Le 3 c'est une vraie victoire 🌱" }] },
+    { id: "d3", auteur: "theo.lit", challenge: "lecture", jour: 30, texte: "CHALLENGE TERMINÉ 📖 30 jours, 4 livres, et surtout l'habitude de lire avant de dormir au lieu de scroller. Je recommence direct.", date: il(220), reactions: { "💪": 19, "🔥": 44, "👏": 38, "🌱": 9 }, commentaires: [] },
+    { id: "d4", auteur: "adam.early", challenge: "reveil", jour: 8, texte: "6h45 ce matin. Le plus dur c'est pas de se lever, c'est d'aller dormir plus tôt 😅 Des conseils ?", date: il(400), reactions: { "💪": 11, "🔥": 4, "👏": 3, "🌱": 10 }, commentaires: [{ auteur: "lina.moves", texte: "Téléphone dans une autre pièce, ça change tout !" }] },
+    { id: "d5", auteur: "ines.draws", challenge: "competence", jour: 18, texte: "Jour 1 vs jour 18 de mon apprentissage du dessin digital. Je vois enfin la différence ✨ Si vous hésitez à commencer quelque chose : commencez.", date: il(1300), reactions: { "💪": 27, "🔥": 52, "👏": 33, "🌱": 14 }, commentaires: [] },
+    { id: "d6", auteur: "noah.run", challenge: "sans-soda", jour: 21, texte: "3 semaines sans soda. Je dors mieux et j'ai économisé 42 € 💸 Petit bilan qui fait plaisir.", date: il(2600), reactions: { "💪": 15, "🔥": 20, "👏": 18, "🌱": 5 }, commentaires: [] }
+  ].map(p => ({ ...p, mesReactions: [] }));
+}
+
+/* =====================================================================
+   OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const pad = n => String(n).padStart(2, "0");
+const cle = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const depuisCle = k => { const [a, m, j] = k.split("-").map(Number); return new Date(a, m - 1, j); };
+const decaler = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const AUJ = () => cle(new Date());
+const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const echapper = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = n => n.toLocaleString("fr-FR");
+const charger = (k, d) => { try { return JSON.parse(localStorage.getItem("elan-" + k)) ?? d; } catch { return d; } };
+function sauver(k) {
+  try { localStorage.setItem("elan-" + k, JSON.stringify(S[k])); return true; }
+  catch { toast("Stockage plein : supprime d'anciennes photos 📷"); return false; }
+}
+const fmtJour = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+const fmtMois = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric" });
+const LETTRES = ["D", "L", "M", "M", "J", "V", "S"];
+const COCHE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+function ilYa(t) {
+  const m = Math.round((Date.now() - t) / 60000);
+  if (m < 1) return "à l'instant"; if (m < 60) return `il y a ${m} min`;
+  const h = Math.round(m / 60); if (h < 24) return `il y a ${h} h`;
+  const j = Math.round(h / 24); return `il y a ${j} j`;
+}
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("visible");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("visible"), 2400);
+}
+function feter(emoji, titre, sous) {
+  const f = $("#fete");
+  const couleurs = ["#ff3dc8", "#ff4d4d", "#b23dff", "#ff3d9a", "#6c7bff", "#ffb020"];
+  const petales = Array.from({ length: 18 }, (_, i) => {
+    const a = i / 18 * Math.PI * 2, r = 120 + Math.random() * 80;
+    return `<span class="petale" style="background:${couleurs[i % 6]};--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r}px"></span>`;
+  }).join("");
+  f.innerHTML = `${petales}<div class="fete-carte"><div class="e">${emoji}</div><h2 style="margin-top:6px">${titre}</h2><p class="doux petit" style="margin-top:4px">${sous}</p></div>`;
+  f.classList.add("visible");
+  clearTimeout(feter.t); feter.t = setTimeout(() => f.classList.remove("visible"), 2200);
+  if (navigator.vibrate) navigator.vibrate(25);
+}
+
+/* =====================================================================
+   ÉTAT (sauvegardé sur l'appareil)
+   ===================================================================== */
+const S = {
+  profil: charger("profil", null),          // { pseudo, age, interets[], bio }
+  parts: charger("parts", []),              // participations : { id, challenge, debut, checks{}, statut, fin }
+  objectifs: charger("objectifs", []),      // { id, texte, type: "quotidien"|"unique", checks{}, atteint }
+  posts: charger("posts", null) || postsDemo(),
+  abos: charger("abos", []),
+  reglages: charger("reglages", { calme: false }),
+  badges: charger("badges", []),
+  encouragements: charger("encouragements", 0),
+  amis: charger("amis", []),
+  demandesRecues: charger("demandesRecues", ["sana.zen", "adam.early"]), // la démo commence avec 2 demandes reçues
+  demandesEnvoyees: charger("demandesEnvoyees", []),
+  stories: charger("stories", []),            // mes stories : { id, texte, image, fond, date } (24 h)
+  storiesVues: charger("storiesVues", [])
+};
+// Confidentialité de « ma journée » : privée par défaut
+S.reglages.journee ||= "personne";             // "personne" | "amis" | "selection"
+S.reglages.journeeSelection ||= [];
+const defi = idc => CHALLENGES.find(c => c.id === idc);
+const partsActives = () => S.parts.filter(p => p.statut === "actif");
+const nbChecks = p => Object.keys(p.checks).length;
+
+// Nombre d'actions validées par jour (challenges + objectifs quotidiens)
+function activiteParJour() {
+  const m = {};
+  S.parts.forEach(p => Object.keys(p.checks).forEach(k => m[k] = (m[k] || 0) + 1));
+  S.objectifs.forEach(o => Object.keys(o.checks || {}).forEach(k => m[k] = (m[k] || 0) + 1));
+  return m;
+}
+function serieActuelle(act = activiteParJour()) {
+  let d = new Date();
+  if (!act[cle(d)]) d = decaler(d, -1);
+  let n = 0;
+  while (act[cle(d)]) { n++; d = decaler(d, -1); }
+  return n;
+}
+function meilleureSerie(act = activiteParJour()) {
+  const jours = Object.keys(act).sort();
+  let best = 0, cur = 0, prec = null;
+  for (const k of jours) {
+    cur = prec && cle(decaler(depuisCle(prec), 1)) === k ? cur + 1 : 1;
+    best = Math.max(best, cur); prec = k;
+  }
+  return best;
+}
+function stats() {
+  const act = activiteParJour();
+  return {
+    act, serie: serieActuelle(act), meilleure: meilleureSerie(act),
+    joursActifs: Object.keys(act).length,
+    totalChecks: Object.values(act).reduce((a, b) => a + b, 0),
+    termines: S.parts.filter(p => p.statut === "termine").length,
+    categories: new Set(S.parts.map(p => defi(p.challenge)?.cat)).size,
+    objectifsAtteints: S.objectifs.filter(o => o.atteint).length,
+    mesPosts: S.posts.filter(p => p.auteur === "moi").length,
+    encouragements: S.encouragements,
+    collectifs: S.parts.filter(p => defi(p.challenge)?.collectif).length
+  };
+}
+// Vérifie les nouveaux badges et les fête
+function verifierBadges() {
+  const s = stats();
+  const nouveaux = BADGES.filter(b => b.test(s) && !S.badges.includes(b.id));
+  if (!nouveaux.length) return;
+  S.badges.push(...nouveaux.map(b => b.id)); sauver("badges");
+  const b = nouveaux[0];
+  setTimeout(() => feter(b.e, `Badge débloqué : ${b.nom}`, b.desc), 900);
+}
+
+/* =====================================================================
+   NAVIGATION
+   ===================================================================== */
+let pageActuelle = "aujourdhui";
+const RENDUS = {};
+function aller(page) {
+  pageActuelle = page;
+  $$("#nav button").forEach(b => b.classList.toggle("active", b.dataset.page === page));
+  $$(".page").forEach(p => p.classList.remove("active"));
+  $("#page-" + page).classList.add("active");
+  RENDUS[page]();
+  majNotifs();
+  window.scrollTo({ top: 0 });
+}
+const rafraichir = () => RENDUS[pageActuelle]();
+$$("#nav button").forEach(b => b.addEventListener("click", () => aller(b.dataset.page)));
+
+/* =====================================================================
+   PAGE : AUJOURD'HUI
+   ===================================================================== */
+RENDUS.aujourdhui = () => {
+  const s = stats(), auj = AUJ(), h = new Date().getHours();
+  const salut = h < 5 ? "Bonne nuit" : h < 12 ? "Bonjour" : h < 18 ? "Bon après-midi" : "Bonsoir";
+  const actives = partsActives();
+  const objQuot = S.objectifs.filter(o => o.type === "quotidien" && !o.atteint);
+  const objUniques = S.objectifs.filter(o => o.type === "unique" && !o.atteint);
+  const totalJour = actives.length + objQuot.length;
+  const faitsJour = actives.filter(p => p.checks[auj]).length + objQuot.filter(o => o.checks?.[auj]).length;
+  const numero = Math.floor(Date.now() / 86400000);
+
+  let semaine = "";
+  for (let i = 6; i >= 0; i--) {
+    const d = decaler(new Date(), -i), ok = s.act[cle(d)];
+    semaine += `<div>${LETTRES[d.getDay()]}<span class="${ok ? "ok" : ""} ${i === 0 ? "auj" : ""}">${ok ? "✓" : d.getDate()}</span></div>`;
+  }
+
+  const tachesDefis = actives.map(p => {
+    const c = defi(p.challenge), cat = CATEGORIES[c.cat], n = nbChecks(p);
+    return `<div class="tache">
+      <div class="icone" style="background:${cat.cc}">${c.emoji}</div>
+      <div class="texte"><b>${c.action}</b><span class="doux petit">${echapper(c.titre)} · ${n}/${c.duree}</span>
+        <div class="mini-barre"><span style="width:${n / c.duree * 100}%;background:${cat.c}"></span></div></div>
+      ${COACH[c.id] ? `<button class="btn-coach" data-coach="${c.id}" aria-label="Parler au coach" title="Coach & vidéos">💬</button>` : ""}
+      <button class="coche ${p.checks[auj] ? "fait" : ""}" data-check-part="${p.id}" aria-label="Valider">${COCHE}</button></div>`;
+  }).join("");
+  const tachesObj = objQuot.map(o => `<div class="tache">
+      <div class="icone" style="background:var(--fond)">🎯</div>
+      <div class="texte"><b>${echapper(o.texte)}</b><span class="doux petit">Objectif quotidien · ${Object.keys(o.checks || {}).length} jours</span></div>
+      <button class="coche ${o.checks?.[auj] ? "fait" : ""}" data-check-obj="${o.id}" aria-label="Valider">${COCHE}</button></div>`).join("");
+
+  const suggestions = CHALLENGES.filter(c => (S.profil?.interets || []).includes(c.cat) && !S.parts.some(p => p.challenge === c.id && p.statut === "actif")).slice(0, 3);
+
+  $("#page-aujourdhui").innerHTML = `
+    <div class="entete-page"><div><div class="sur-titre">${fmtJour.format(new Date())}</div><h1>${salut}, ${echapper(S.profil?.pseudo || "")} 👋</h1></div></div>
+
+    <div class="carte hero">
+      <div class="entre" style="position:relative;z-index:1">
+        <div>
+          <div class="sur-titre">Ta série</div>
+          <div class="serie"><span class="feuille-serie ${s.serie ? "" : "eteinte"}">🔥</span>
+            <div><div class="nombre">${s.serie}</div><div class="petit doux">jour${s.serie > 1 ? "s" : ""} d'affilée</div></div></div>
+        </div>
+        <div style="text-align:right"><div class="sur-titre">Aujourd'hui</div><div style="font-size:26px;font-weight:800;margin-top:12px">${faitsJour}/${totalJour}</div><div class="petit doux">validés</div></div>
+      </div>
+      <div class="semaine-points" style="position:relative;z-index:1">${semaine}</div>
+    </div>
+
+    <div class="carte">
+      <div class="entre" style="margin-bottom:12px"><h2>Ma journée</h2>${totalJour ? `<span class="petit doux">${totalJour - faitsJour ? `encore ${totalJour - faitsJour}` : "tout est fait ✨"}</span>` : ""}</div>
+      ${totalJour ? tachesDefis + tachesObj : `<div class="vide"><div class="emoji">🌱</div>Rien à valider pour l'instant.<br>Rejoins un challenge ou fixe-toi un objectif.<br><button class="btn clair petit" style="margin-top:12px" data-aller="challenges">Trouver un challenge</button></div>`}
+    </div>
+
+    <div class="carte">
+      <div class="entre" style="margin-bottom:10px"><h2>Mes objectifs</h2><button class="btn clair petit" data-action="nouvel-objectif">+ Ajouter</button></div>
+      ${objUniques.length ? objUniques.map(o => `<div class="tache">
+        <div class="icone" style="background:var(--lavande-clair)">⭐</div>
+        <div class="texte"><b>${echapper(o.texte)}</b><span class="doux petit">Objectif à atteindre</span></div>
+        <button class="coche" data-atteindre="${o.id}" aria-label="Objectif atteint">${COCHE}</button></div>`).join("")
+        : `<p class="doux petit">Fixe-toi un objectif (« courir 5 km », « avoir mon code »…) ou une habitude quotidienne à suivre.</p>`}
+    </div>
+
+    <div class="carte" style="background:var(--lavande-clair);border:none">
+      <div class="sur-titre" style="margin-bottom:6px">Inspiration du jour</div>
+      <p class="citation">« ${CITATIONS[numero % CITATIONS.length]} »</p>
+    </div>
+
+    ${suggestions.length ? `<div><div class="entre" style="margin:6px 2px 10px"><h2>Pour toi</h2><button class="petit doux" data-aller="challenges">Tout voir →</button></div>
+      <div class="grille-challenges">${suggestions.map(carteChallenge).join("")}</div></div>` : ""}
+  `;
+};
+
+/* =====================================================================
+   PAGE : CHALLENGES
+   ===================================================================== */
+let filtreCat = "tous", filtreNiveau = 0;
+function carteChallenge(c) {
+  const cat = CATEGORIES[c.cat];
+  const part = S.parts.find(p => p.challenge === c.id && p.statut === "actif");
+  const fait = S.parts.some(p => p.challenge === c.id && p.statut === "termine");
+  return `<button class="carte challenge" data-ouvrir-defi="${c.id}">
+    <div class="vignette" style="background:${cat.cc}">${c.emoji}${c.collectif ? `<span class="tag">🌍 Collectif</span>` : ""}</div>
+    <h3>${echapper(c.titre)}</h3>
+    <div class="meta"><span>${cat.emoji} ${cat.nom}</span><span>${c.duree} jours</span>
+      <span class="niveau" title="${NIVEAUX[c.niveau]}">${[1, 2, 3].map(i => `<i class="${i <= c.niveau ? "on" : ""}"></i>`).join("")}</span></div>
+    ${part ? `<span class="tag" style="background:var(--sauge-clair);color:var(--sauge);align-self:flex-start">En cours · ${nbChecks(part)}/${c.duree}</span>`
+      : fait ? `<span class="tag" style="background:var(--miel-clair);color:#ffcf8a;align-self:flex-start">🏅 Terminé</span>`
+      : `<span class="petit doux">${S.reglages.calme ? "Rejoins la communauté" : `${fmt(c.participants)} participant·es`}</span>`}
+  </button>`;
+}
+// Seules les catégories choisies à l'inscription (ou dans le profil) sont proposées
+const mesInterets = () => S.profil?.interets?.length ? S.profil.interets : Object.keys(CATEGORIES);
+const pourMoi = c => mesInterets().includes(c.cat);
+let interetsBrouillon = [];
+const htmlInterets = () => `<h2>Mes centres d'intérêt</h2>
+  <p class="doux petit" style="margin:4px 0 14px">On ne te propose que les challenges de ces thèmes.</p>
+  <div class="interets">${Object.entries(CATEGORIES).map(([k, c]) => `<button class="interet ${interetsBrouillon.includes(k) ? "active" : ""}" data-choix-interet="${k}"><span>${c.emoji}</span>${c.nom}</button>`).join("")}</div>
+  <button class="btn large" style="margin-top:18px" data-action="sauver-interets" ${interetsBrouillon.length ? "" : "disabled"}>Enregistrer</button>`;
+
+RENDUS.challenges = () => {
+  const interets = mesInterets();
+  if (filtreCat !== "tous" && !interets.includes(filtreCat)) filtreCat = "tous";
+  const ordreCat = Object.keys(CATEGORIES);
+  const liste = CHALLENGES.filter(c => pourMoi(c) && (filtreCat === "tous" || c.cat === filtreCat) && (!filtreNiveau || c.niveau === filtreNiveau))
+    .sort((a, b) => ordreCat.indexOf(a.cat) - ordreCat.indexOf(b.cat) || a.niveau - b.niveau);
+  $("#page-challenges").innerHTML = `
+    <div class="entete-page"><div><div class="sur-titre">Sélectionnés pour toi</div><h1>Challenges</h1></div></div>
+    <div class="entre" style="margin-top:-8px;align-items:flex-start">
+      <p class="doux">Les défis qui correspondent à tes centres d'intérêt : ${interets.map(k => CATEGORIES[k].emoji + " " + CATEGORIES[k].nom).join(", ")}.</p>
+      <button class="btn clair petit" style="flex-shrink:0" data-action="modifier-interets">Modifier</button>
+    </div>
+    ${interets.length > 1 ? `<div class="puces">
+      <button class="puce ${filtreCat === "tous" ? "active" : ""}" data-cat="tous">Pour toi</button>
+      ${interets.map(k => `<button class="puce ${filtreCat === k ? "active" : ""}" data-cat="${k}">${CATEGORIES[k].emoji} ${CATEGORIES[k].nom}</button>`).join("")}
+    </div>` : ""}
+    <div class="puces">
+      ${["Tous niveaux", "Facile", "Moyen", "Difficile"].map((n, i) => `<button class="puce ${filtreNiveau === i ? "active" : ""}" data-niveau="${i}">${n}</button>`).join("")}
+    </div>
+    <div class="grille-challenges">${liste.map(carteChallenge).join("") || `<div class="vide carte">Aucun challenge avec ces filtres.</div>`}</div>
+  `;
+};
+
+function ouvrirDefi(idc) {
+  const c = defi(idc), cat = CATEGORIES[c.cat];
+  const part = S.parts.find(p => p.challenge === c.id && p.statut === "actif");
+  const termine = S.parts.filter(p => p.challenge === c.id && p.statut === "termine").length;
+  // Avancement collectif (démo) : base fictive + ta contribution réelle
+  const contribution = S.parts.filter(p => p.challenge === c.id).reduce((a, p) => a + nbChecks(p), 0);
+  const objectifCollectif = c.participants * c.duree;
+  const avance = Math.min(objectifCollectif, Math.round(objectifCollectif * .62) + contribution);
+  let jours = "";
+  if (part) {
+    for (let i = 0; i < c.duree; i++) {
+      const k = cle(decaler(depuisCle(part.debut), i));
+      jours += `<span title="Jour ${i + 1}" style="width:16px;height:16px;border-radius:5px;background:${part.checks[k] ? cat.c : "var(--fond)"};${k === AUJ() ? "outline:2px solid var(--texte);outline-offset:1px" : ""}"></span>`;
+    }
+  }
+  ouvrirFeuille(`
+    <div class="vignette" style="background:${cat.cc};height:120px;border-radius:20px;display:grid;place-items:center;font-size:54px">${c.emoji}</div>
+    <div class="meta" style="margin-top:14px"><span class="tag" style="background:${cat.cc}">${cat.emoji} ${cat.nom}</span><span>${c.duree} jours</span><span>${NIVEAUX[c.niveau]}</span>${c.collectif ? `<span class="tag" style="background:var(--ciel-clair)">🌍 Collectif</span>` : ""}</div>
+    <h1 style="margin-top:10px;font-size:24px">${echapper(c.titre)}</h1>
+    <p style="margin-top:8px">${c.desc}</p>
+    <div class="carte" style="margin-top:14px;padding:14px;box-shadow:none;background:var(--fond);border:none">
+      <div class="sur-titre">Chaque jour</div><b>${c.action}</b>
+    </div>
+    ${c.collectif ? `<div style="margin-top:14px"><div class="entre"><span class="sur-titre">Objectif de la communauté</span><span class="petit doux">${Math.round(avance / objectifCollectif * 100)} %</span></div>
+      <div class="mini-barre" style="height:8px"><span style="width:${avance / objectifCollectif * 100}%;background:var(--ciel)"></span></div>
+      <p class="petit doux" style="margin-top:4px">Chaque journée validée fait avancer tout le monde. Ta contribution : ${contribution} jour${contribution > 1 ? "s" : ""}.</p></div>` : ""}
+    ${part ? `<div style="margin-top:16px"><div class="entre"><span class="sur-titre">Ta progression</span><b>${nbChecks(part)}/${c.duree}</b></div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">${jours}</div></div>` : ""}
+    <h3 style="margin-top:18px">Conseils pour réussir</h3>
+    <ul class="liste-conseils">${c.conseils.map(t => `<li>💡 <span>${t}</span></li>`).join("")}</ul>
+    ${COACH[c.id] ? `<button class="carte" style="width:100%;margin-top:14px;padding:14px;text-align:left;display:flex;gap:12px;align-items:center;box-shadow:none" data-coach="${c.id}">
+      <span class="avatar" style="background:var(--miel-clair);font-size:20px">${COACH[c.id].emoji}</span>
+      <span style="flex:1"><b>Une question ? Parle à ton coach</b><span class="petit doux" style="display:block">Conseils personnalisés, plan sur 4 semaines et vidéos YouTube</span></span><span style="font-size:20px">💬</span></button>` : ""}
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:20px">
+      ${part ? `<button class="btn large" data-check-part="${part.id}" data-fermer>${part.checks[AUJ()] ? "✓ Journée validée" : "Valider aujourd'hui"}</button>
+        <div class="grille-2"><button class="btn contour" data-partager-defi="${part.id}">Partager ↗</button>
+        <button class="btn contour" data-abandonner="${part.id}">Mettre en pause</button></div>`
+        : `<button class="btn large" data-rejoindre="${c.id}">${termine ? "Recommencer ce challenge" : "Rejoindre le challenge"}</button>`}
+      ${!S.reglages.calme ? `<p class="petit doux" style="text-align:center">${fmt(c.participants + (part ? 1 : 0))} personnes ont rejoint ce challenge</p>` : ""}
+    </div>`);
+}
+
+/* =====================================================================
+   PAGE : COMMUNAUTÉ
+   ===================================================================== */
+let ongletFil = "pourtoi", brouillonImage = null;
+function auteurInfo(a) {
+  if (a === "moi") return { nom: S.profil?.pseudo || "Moi", pseudo: "toi", couleur: "var(--sauge-clair)" };
+  const u = DEMO_USERS[a]; return { nom: u.nom, pseudo: a, couleur: u.couleur };
+}
+function htmlPost(p) {
+  const a = auteurInfo(p.auteur), c = p.challenge && defi(p.challenge);
+  const total = Object.values(p.reactions).reduce((x, y) => x + y, 0);
+  return `<article class="carte post">
+    <div class="ligne">
+      <button class="avatar" style="background:${a.couleur}" ${p.auteur !== "moi" ? `data-voir-user="${p.auteur}"` : ""}>${echapper(a.nom[0])}</button>
+      <div style="flex:1;min-width:0"><b>${echapper(a.nom)}</b> <span class="petit doux">@${echapper(a.pseudo)} · ${ilYa(p.date)}</span>
+        ${c ? `<div class="petit" style="color:var(--sauge);font-weight:650">${c.emoji} ${echapper(c.titre)}${p.jour ? ` · jour ${p.jour}/${c.duree}` : ""}</div>` : ""}</div>
+      ${p.auteur === "moi" ? `<button class="petit doux" data-supprimer-post="${p.id}" aria-label="Supprimer">✕</button>`
+        : !S.abos.includes(p.auteur) ? `<button class="btn clair petit" data-suivre="${p.auteur}">Suivre</button>` : ""}
+    </div>
+    ${p.texte ? `<p class="texte">${echapper(p.texte)}</p>` : ""}
+    ${p.image ? `<div class="image"><img src="${p.image}" alt="Photo de progression" loading="lazy"></div>` : ""}
+    <div class="reactions">
+      ${REACTIONS.map(([e, nom]) => `<button class="reaction ${p.mesReactions.includes(e) ? "active" : ""}" data-reagir="${p.id}" data-e="${e}" title="${nom}">${e}${S.reglages.calme ? "" : ` <span>${p.reactions[e] || 0}</span>`}</button>`).join("")}
+      <button class="reaction" data-commentaires="${p.id}">💬 ${p.commentaires.length || ""}</button>
+    </div>
+    <div class="commentaires" id="com-${p.id}" style="display:none">
+      ${p.commentaires.map(cm => `<div class="commentaire"><b>${echapper(auteurInfo(cm.auteur).nom)}</b>${echapper(cm.texte)}</div>`).join("")}
+      <div class="ligne"><input class="champ" style="padding:10px 14px" placeholder="Écris un mot d'encouragement…" maxlength="200" data-champ-com="${p.id}">
+        <button class="btn petit" data-envoyer-com="${p.id}">Envoyer</button></div>
+    </div>
+  </article>`;
+}
+RENDUS.communaute = () => {
+  const actives = partsActives();
+  let fil = S.posts.slice().sort((a, b) => b.date - a.date);
+  if (ongletFil === "abos") fil = fil.filter(p => p.auteur === "moi" || S.abos.includes(p.auteur));
+  const collectifs = CHALLENGES.filter(c => c.collectif && pourMoi(c));
+  $("#page-communaute").innerHTML = `
+    <div class="entete-page"><div><div class="sur-titre">Ensemble, on va plus loin</div><h1>Communauté</h1></div></div>
+
+    ${htmlStories()}
+
+    <div class="puces">
+      <button class="puce ${ongletFil === "pourtoi" ? "active" : ""}" data-fil="pourtoi">Pour toi</button>
+      <button class="puce ${ongletFil === "abos" ? "active" : ""}" data-fil="abos">Abonnements${S.abos.length ? ` · ${S.abos.length}` : ""}</button>
+      <button class="puce ${ongletFil === "amis" ? "active" : ""}" data-fil="amis">Amis${S.demandesRecues.length ? ` <span class="tag" style="background:#b23dff;color:#fff;padding:1px 7px">${S.demandesRecues.length}</span>` : S.amis.length ? ` · ${S.amis.length}` : ""}</button>
+    </div>
+
+    ${ongletFil === "amis" ? htmlAmis() + `<p class="bandeau">👋 Démo : les comptes d'exemple acceptent tes demandes automatiquement. Avec un vrai serveur, ce seraient de vraies personnes.</p>` : `
+    <div class="carte">
+      <div class="ligne" style="align-items:flex-start">
+        <div class="avatar" style="background:var(--sauge-clair)">${echapper((S.profil?.pseudo || "?")[0])}</div>
+        <div style="flex:1">
+          <textarea class="champ" id="nouveau-post" maxlength="500" placeholder="Partage une victoire, un progrès, une galère surmontée…"></textarea>
+          ${brouillonImage ? `<div class="apercu-image"><img src="${brouillonImage}" alt=""><button data-action="retirer-image" aria-label="Retirer">✕</button></div>` : ""}
+          <div class="entre" style="margin-top:10px;flex-wrap:wrap">
+            <div class="ligne" style="flex-wrap:wrap">
+              <button class="btn contour petit" data-action="ajouter-image">📷 Photo</button>
+              <select class="champ" id="post-defi" style="width:auto;padding:8px 12px;font-size:13px">
+                <option value="">Sans challenge</option>
+                ${actives.map(p => `<option value="${p.id}">${defi(p.challenge).emoji} ${echapper(defi(p.challenge).titre)}</option>`).join("")}
+              </select>
+            </div>
+            <button class="btn petit" data-action="publier">Publier</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h2 style="margin:4px 2px 10px">Défis collectifs</h2>
+      <div class="puces">${collectifs.map(c => {
+        const inscrit = S.parts.some(p => p.challenge === c.id && p.statut === "actif");
+        return `<button class="carte" style="flex-shrink:0;width:210px;text-align:left;padding:14px" data-ouvrir-defi="${c.id}">
+          <div style="font-size:26px">${c.emoji}</div><b style="display:block;margin-top:4px;line-height:1.3">${echapper(c.titre)}</b>
+          <span class="petit" style="color:${inscrit ? "var(--sauge)" : "var(--doux)"};font-weight:600">${inscrit ? "✓ Tu participes" : S.reglages.calme ? "Rejoindre" : `${fmt(c.participants)} participant·es`}</span></button>`;
+      }).join("") || `<p class="petit doux">Pas encore de défi collectif dans tes thèmes.</p>`}</div>
+    </div>
+
+    <p class="bandeau">👋 Version de démonstration : Lina, Théo, Sana, Noah, Inès et Adam sont des comptes d'exemple. Tes publications restent sur ton appareil tant que le site n'est pas relié à un serveur.</p>
+    ${fil.map(htmlPost).join("") || `<div class="carte vide"><div class="emoji">🌿</div>Abonne-toi à des membres pour voir leurs progrès ici.</div>`}
+    `}
+  `;
+};
+
+// Réduit une photo à 900 px max (pour garder de la place sur l'appareil)
+function reduireImage(fichier) {
+  return new Promise((ok, ko) => {
+    const lecteur = new FileReader();
+    lecteur.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const r = Math.min(1, 900 / Math.max(img.width, img.height));
+        const c = document.createElement("canvas"); c.width = img.width * r; c.height = img.height * r;
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        ok(c.toDataURL("image/jpeg", .78));
+      };
+      img.onerror = ko; img.src = lecteur.result;
+    };
+    lecteur.onerror = ko; lecteur.readAsDataURL(fichier);
+  });
+}
+$("#fichier-image").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  if (!f.type.startsWith("image/")) return toast("Seules les photos sont acceptées pour l'instant");
+  const texte = $("#nouveau-post")?.value || "";
+  try { brouillonImage = await reduireImage(f); } catch { return toast("Impossible de lire cette image"); }
+  RENDUS.communaute(); $("#nouveau-post").value = texte;
+});
+
+function publier(texte, partId, image) {
+  const part = S.parts.find(p => p.id === partId);
+  S.posts.push({ id: id(), auteur: "moi", texte, image: image || null, challenge: part?.challenge || null,
+    jour: part ? nbChecks(part) : null, date: Date.now(), reactions: {}, mesReactions: [], commentaires: [] });
+  if (!sauver("posts")) { S.posts.pop(); return false; }
+  verifierBadges();
+  return true;
+}
+
+function voirUtilisateur(u) {
+  const d = DEMO_USERS[u], suivi = S.abos.includes(u);
+  const sesPosts = S.posts.filter(p => p.auteur === u).length;
+  ouvrirFeuille(`
+    <div style="text-align:center">
+      <div class="avatar grand" style="background:${d.couleur};margin:0 auto">${d.nom[0]}</div>
+      <h2 style="margin-top:10px">${d.nom}, ${d.age} ans</h2><p class="doux petit">@${u} · compte d'exemple</p>
+      <p style="margin-top:8px">${d.bio}</p>
+      ${S.reglages.calme ? "" : `<p class="petit doux" style="margin-top:6px">${sesPosts} publication${sesPosts > 1 ? "s" : ""}</p>`}
+      <div class="ligne" style="justify-content:center;margin-top:14px;flex-wrap:wrap">
+        ${{ ami: `<button class="btn clair" data-journee-ami="${u}">${JOURNEE_PRIVEE_DEMO.includes(u) ? "🔒 Journée privée" : "Voir sa journée"}</button>`,
+            envoyee: `<button class="btn contour" disabled>Demande envoyée</button>`,
+            recue: `<button class="btn" data-accepter="${u}" data-fermer>Accepter sa demande</button>`,
+            aucun: `<button class="btn" data-demande-ami="${u}" data-fermer>+ Ajouter en ami</button>` }[statutAmi(u)]}
+        <button class="btn contour" data-suivre="${u}" data-fermer>${suivi ? "Ne plus suivre" : "Suivre"}</button>
+      </div>
+      ${statutAmi(u) === "ami" ? `<p class="petit doux" style="margin-top:10px">${peutVoirMaJournee(u) ? `👀 ${d.nom} peut voir ta journée` : `🔒 ${d.nom} ne voit pas ta journée`} · <button class="petit" style="color:var(--sauge);font-weight:650" data-apercu="${u}">Aperçu</button></p>
+        <button class="petit doux" style="margin-top:6px" data-retirer-ami="${u}">Retirer des amis</button>` : ""}
+    </div>
+    <h3 style="margin-top:20px">Ses challenges en cours</h3>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">${d.defis.map(x => { const c = defi(x), icone = `<div class="icone" style="background:${CATEGORIES[c.cat].cc}">${c.emoji}</div>`;
+      // on ne propose de rejoindre que les défis qui sont dans tes thèmes
+      return pourMoi(c)
+        ? `<button class="tache" style="text-align:left;padding:10px 0" data-ouvrir-defi="${c.id}">${icone}<div class="texte"><b>${echapper(c.titre)}</b><span class="doux petit">Rejoins-le·la →</span></div></button>`
+        : `<div class="tache" style="padding:10px 0;opacity:.6">${icone}<div class="texte"><b>${echapper(c.titre)}</b><span class="doux petit">Hors de tes thèmes</span></div></div>`; }).join("")}</div>`);
+}
+
+/* =====================================================================
+   AMIS : demandes, acceptation, journée partagée
+   ===================================================================== */
+// Dans la démo, Noah garde sa journée privée : ça montre ce que voit un ami quand c'est masqué
+const JOURNEE_PRIVEE_DEMO = ["noah.run"];
+function hacher(t) { let h = 2166136261; for (const c of t) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+const statutAmi = u => S.amis.includes(u) ? "ami" : S.demandesEnvoyees.includes(u) ? "envoyee" : S.demandesRecues.includes(u) ? "recue" : "aucun";
+
+// Ma journée telle qu'elle est partagée : challenges du jour + objectifs quotidiens
+function maJournee() {
+  const auj = AUJ();
+  return [
+    ...partsActives().map(p => { const c = defi(p.challenge); return { emoji: c.emoji, texte: c.action, sous: `${c.titre} · ${nbChecks(p)}/${c.duree}`, fait: !!p.checks[auj] }; }),
+    ...S.objectifs.filter(o => o.type === "quotidien" && !o.atteint).map(o => ({ emoji: "🎯", texte: o.texte, sous: "Objectif quotidien", fait: !!o.checks?.[auj] }))
+  ];
+}
+// Journée d'un ami de démo (générée de façon stable pour la journée)
+function journeeDemo(u) {
+  const heure = new Date().getHours();
+  return DEMO_USERS[u].defis.map((x, i) => {
+    const c = defi(x);
+    return { emoji: c.emoji, texte: c.action, sous: c.titre, fait: hacher(u + AUJ() + i) % 3 !== 0 && heure >= 8 };
+  });
+}
+// Est-ce que cet ami a le droit de voir MA journée ?
+function peutVoirMaJournee(u) {
+  if (!S.amis.includes(u)) return false;
+  if (S.reglages.journee === "amis") return true;
+  if (S.reglages.journee === "selection") return S.reglages.journeeSelection.includes(u);
+  return false;
+}
+const libelleConf = () => ({ personne: "Personne", amis: "Tous mes amis", selection: `${S.reglages.journeeSelection.filter(u => S.amis.includes(u)).length} ami·e(s) sélectionné·e(s)` }[S.reglages.journee]);
+
+function htmlJournee(taches, vide) {
+  if (!taches.length) return `<div class="vide"><div class="emoji">🌙</div>${vide}</div>`;
+  const faits = taches.filter(t => t.fait).length;
+  return `<div class="entre" style="margin:6px 0 4px"><span class="sur-titre">Accompli aujourd'hui</span><b>${faits}/${taches.length}</b></div>
+    <div class="mini-barre" style="height:7px;margin-bottom:10px"><span style="width:${faits / taches.length * 100}%;background:var(--feu)"></span></div>
+    ${taches.map(t => `<div class="tache"><div class="icone" style="background:var(--sauge-clair)">${t.emoji}</div>
+      <div class="texte"><b>${echapper(t.texte)}</b><span class="doux petit">${echapper(t.sous)}</span></div>
+      <span class="statut ${t.fait ? "fait" : "pas"}" title="${t.fait ? "Accompli" : "Pas encore"}">${t.fait ? "✓" : "–"}</span></div>`).join("")}`;
+}
+
+function voirJourneeAmi(u) {
+  const d = DEMO_USERS[u];
+  const prive = JOURNEE_PRIVEE_DEMO.includes(u);
+  ouvrirFeuille(`<div class="ligne" style="margin-bottom:14px"><div class="avatar" style="background:${d.couleur}">${d.nom[0]}</div>
+      <div><h2>La journée de ${d.nom}</h2><p class="petit doux">${fmtJour.format(new Date())}</p></div></div>
+    ${prive ? `<div class="vide"><div class="emoji">🔒</div>${d.nom} a choisi de garder sa journée privée.</div>`
+      : htmlJournee(journeeDemo(u), `${d.nom} n'a rien de prévu aujourd'hui.`)}
+    <button class="btn contour large" style="margin-top:16px" data-fermer>Fermer</button>`);
+}
+function apercuPour(u) {
+  const d = DEMO_USERS[u];
+  ouvrirFeuille(`<h2>Ce que voit ${d.nom}</h2><p class="petit doux" style="margin:4px 0 14px">Aperçu de ta journée vue depuis le compte de ${d.nom}.</p>
+    ${peutVoirMaJournee(u) ? htmlJournee(maJournee(), "Tu n'as rien de prévu aujourd'hui.")
+      : `<div class="vide"><div class="emoji">🔒</div>${d.nom} voit seulement : « ${echapper(S.profil.pseudo)} garde sa journée privée ».</div>`}
+    <button class="btn contour large" style="margin-top:16px" data-fermer>Fermer</button>`);
+}
+
+function envoyerDemande(u) {
+  if (statutAmi(u) !== "aucun") return;
+  S.demandesEnvoyees.push(u); sauver("demandesEnvoyees");
+  toast(`Demande envoyée à ${DEMO_USERS[u].nom} ✉️`);
+  // Démo : le compte d'exemple accepte au bout de quelques secondes
+  setTimeout(() => accepterDemandeEnvoyee(u), 3000);
+}
+function accepterDemandeEnvoyee(u) {
+  if (!S.demandesEnvoyees.includes(u)) return;
+  S.demandesEnvoyees = S.demandesEnvoyees.filter(x => x !== u);
+  if (!S.amis.includes(u)) S.amis.push(u);
+  sauver("demandesEnvoyees"); sauver("amis");
+  toast(`🎉 ${DEMO_USERS[u].nom} a accepté ta demande d'ami`);
+  majNotifs(); if (pageActuelle === "communaute" || pageActuelle === "profil") rafraichir();
+}
+function majNotifs() {
+  const b = $('#nav [data-page="communaute"]'); b.querySelector(".notif")?.remove();
+  if (S.demandesRecues.length) b.insertAdjacentHTML("beforeend", `<span class="notif">${S.demandesRecues.length}</span>`);
+}
+
+function htmlAmis() {
+  const ligne = (u, droite) => { const d = DEMO_USERS[u]; return `<div class="tache">
+    <button class="avatar" style="background:${d.couleur}" data-voir-user="${u}">${d.nom[0]}</button>
+    <div class="texte"><b>${d.nom}</b><span class="doux petit">@${u}</span></div>${droite}</div>`; };
+  const suggestions = Object.keys(DEMO_USERS).filter(u => !S.amis.includes(u) && !S.demandesRecues.includes(u));
+  return `
+    ${S.demandesRecues.length ? `<div class="carte"><h2 style="margin-bottom:8px">Demandes d'ami <span class="tag" style="background:var(--feu);color:#fff">${S.demandesRecues.length}</span></h2>
+      ${S.demandesRecues.map(u => ligne(u, `<div class="ligne"><button class="btn petit" data-accepter="${u}">Accepter</button><button class="btn contour petit" data-refuser="${u}">Refuser</button></div>`)).join("")}</div>` : ""}
+    <div class="carte"><div class="entre" style="margin-bottom:8px"><h2>Mes amis${S.amis.length ? ` · ${S.amis.length}` : ""}</h2>
+      <button class="petit doux" data-aller="profil">Qui voit ma journée ? ${libelleConf()} →</button></div>
+      ${S.amis.length ? S.amis.map(u => ligne(u, `<button class="btn clair petit" data-journee-ami="${u}">${JOURNEE_PRIVEE_DEMO.includes(u) ? "🔒" : "Sa journée"}</button>`)).join("")
+        : `<p class="petit doux">Pas encore d'amis. Ajoute des membres ci-dessous pour voir leurs journées et leurs stories.</p>`}</div>
+    ${suggestions.length ? `<div class="carte"><h2 style="margin-bottom:8px">Ajouter des amis</h2>
+      ${suggestions.map(u => ligne(u, statutAmi(u) === "envoyee" ? `<span class="petit doux">Demande envoyée</span>` : `<button class="btn petit" data-demande-ami="${u}">+ Ajouter</button>`)).join("")}</div>` : ""}`;
+}
+
+/* =====================================================================
+   STORIES (visibles 24 h, uniquement entre amis)
+   ===================================================================== */
+const FONDS_STORY = [
+  "linear-gradient(160deg,#ff3dc8,#b23dff)", "linear-gradient(160deg,#b23dff,#4b6bff)",
+  "linear-gradient(160deg,#4b6bff,#4b3dff)", "linear-gradient(160deg,#ffb020,#ff4d4d)", "linear-gradient(160deg,#15102a,#2a1650)"
+];
+const STORIES_DEMO = {
+  "lina.moves": [["Séance de 6h ✅\nQui vient courir avec moi demain ?", 0, 2], ["Jour 12/30 🔥 je lâche rien", 1, 1]],
+  "theo.lit":   [["Livre n°5 terminé 📖\nProchain : un roman de SF, des idées ?", 2, 5]],
+  "sana.zen":   [["Petit rappel : tu as le droit d'aller doucement 🌱", 4, 3]],
+  "noah.run":   [["Semi-marathon dans 3 semaines 😤", 3, 7], ["21 jours sans soda ✔️", 0, 6]],
+  "ines.draws": [["Jour 18 de dessin digital ✨\nJe progresse enfin !", 1, 9]],
+  "adam.early": [["6h30, le soleil se lève 🌅\nTeam lève-tôt", 3, 4]]
+};
+const mesStories = () => S.stories.filter(s => Date.now() - s.date < 86400000);
+function storiesDe(u) {
+  if (u === "moi") return mesStories().map(s => ({ ...s, auteur: "moi" }));
+  return (STORIES_DEMO[u] || []).map(([texte, fond, h], i) => ({ id: `${u}-${i}`, texte, fond, date: Date.now() - h * 3600000, auteur: u }));
+}
+const toutVu = u => storiesDe(u).every(s => S.storiesVues.includes(s.id));
+function htmlStories() {
+  const moi = mesStories().length;
+  const amis = S.amis.filter(u => storiesDe(u).length).sort((a, b) => toutVu(a) - toutVu(b));
+  return `<div class="stories">
+    <div class="story-bulle">
+      <button class="story-anneau ${moi ? "" : "sans"}" data-${moi ? "voir-story" : "action"}="${moi ? "moi" : "nouvelle-story"}" aria-label="Ta story">
+        <span class="avatar" style="background:var(--sauge-clair)">${echapper((S.profil?.pseudo || "?")[0])}</span></button>
+      <button class="story-plus" data-action="nouvelle-story" aria-label="Ajouter une story">+</button>Ta story</div>
+    ${amis.map(u => `<div class="story-bulle"><button class="story-anneau ${toutVu(u) ? "vue" : ""}" data-voir-story="${u}">
+      <span class="avatar" style="background:${DEMO_USERS[u].couleur}">${DEMO_USERS[u].nom[0]}</span></button>${DEMO_USERS[u].nom}</div>`).join("")}
+    ${!S.amis.length ? `<div class="story-bulle" style="justify-content:center;width:auto;max-width:190px;text-align:left;font-weight:500">Ajoute des amis pour voir leurs stories →</div>` : ""}
+  </div>`;
+}
+
+// Lecteur plein écran
+const LS = { file: [], i: 0, minuteur: null };
+function ouvrirStories(depart) {
+  const ordre = [...(mesStories().length ? ["moi"] : []), ...S.amis.filter(u => storiesDe(u).length)];
+  LS.file = ordre.slice(Math.max(0, ordre.indexOf(depart))).flatMap(storiesDe);
+  if (depart === "moi") LS.file = storiesDe("moi");
+  LS.i = 0;
+  // commencer à la première story non vue de cette personne
+  const premiere = LS.file.findIndex(s => s.auteur === depart && !S.storiesVues.includes(s.id));
+  if (premiere > 0) LS.i = premiere;
+  $("#lecteur-story").classList.add("visible"); document.body.style.overflow = "hidden";
+  afficherStory();
+}
+function afficherStory() {
+  clearTimeout(LS.minuteur);
+  const s = LS.file[LS.i];
+  if (!s) return fermerStories();
+  if (!S.storiesVues.includes(s.id)) { S.storiesVues.push(s.id); sauver("storiesVues"); }
+  const memes = LS.file.filter(x => x.auteur === s.auteur), pos = memes.indexOf(s);
+  const a = s.auteur === "moi" ? { nom: S.profil.pseudo, couleur: "var(--sauge-clair)" } : DEMO_USERS[s.auteur];
+  $("#lecteur-story").innerHTML = `<div class="ls-cadre">
+    <div class="ls-fond" style="background:${FONDS_STORY[s.fond] || FONDS_STORY[0]}">
+      ${s.image ? `<img src="${s.image}" alt="">` : ""}${s.texte ? `<div class="ls-texte">${echapper(s.texte)}</div>` : ""}</div>
+    <div class="ls-barres">${memes.map((_, i) => `<span><i style="width:${i < pos ? 100 : 0}%"></i></span>`).join("")}</div>
+    <div class="ls-entete"><span class="avatar" style="background:${a.couleur};color:var(--texte)">${echapper(a.nom[0])}</span>
+      <b>${echapper(a.nom)}</b><span class="petit" style="opacity:.75">${ilYa(s.date)}</span>
+      ${s.auteur === "moi" ? `<button class="petit" style="color:#fff;opacity:.8;margin-left:8px" data-supprimer-story="${s.id}">Supprimer</button>` : ""}
+      <button class="ls-fermer" data-action="fermer-story" aria-label="Fermer">×</button></div>
+    <button class="ls-zone g" data-action="story-prec" aria-label="Précédente"></button>
+    <button class="ls-zone d" data-action="story-suiv" aria-label="Suivante"></button></div>`;
+  const barre = $$("#lecteur-story .ls-barres i")[pos];
+  requestAnimationFrame(() => { barre.style.transition = "width 5s linear"; barre.style.width = "100%"; });
+  LS.minuteur = setTimeout(() => { LS.i++; afficherStory(); }, 5000);
+}
+function fermerStories() {
+  clearTimeout(LS.minuteur);
+  $("#lecteur-story").classList.remove("visible"); $("#lecteur-story").innerHTML = "";
+  document.body.style.overflow = "";
+  if (pageActuelle === "communaute") rafraichir();
+}
+
+// Création d'une story
+const brouillonStory = { texte: "", fond: 0, image: null };
+function editeurStory() {
+  ouvrirFeuille(`<h2>Nouvelle story</h2><p class="petit doux" style="margin:4px 0 14px">Visible 24 h, uniquement par tes amis.</p>
+    <div class="apercu-story" style="background:${FONDS_STORY[brouillonStory.fond]}">${brouillonStory.image ? `<img src="${brouillonStory.image}" alt="">` : ""}
+      <span style="position:relative;white-space:pre-wrap" id="apercu-texte-story">${echapper(brouillonStory.texte) || "Ton message ici ✨"}</span></div>
+    <textarea class="champ" id="texte-story" maxlength="140" style="margin-top:12px;min-height:70px" placeholder="Jour 5 validé 🔥, une victoire, une motivation…">${echapper(brouillonStory.texte)}</textarea>
+    <div class="entre" style="margin-top:12px">
+      <div class="fonds-story">${FONDS_STORY.map((f, i) => `<button style="background:${f}" class="${i === brouillonStory.fond && !brouillonStory.image ? "active" : ""}" data-fond-story="${i}" aria-label="Fond ${i + 1}"></button>`).join("")}</div>
+      <button class="btn contour petit" data-action="photo-story">${brouillonStory.image ? "✕ Photo" : "📷 Photo"}</button></div>
+    <button class="btn large" style="margin-top:16px" data-action="publier-story">Publier ma story</button>`);
+  $("#texte-story").addEventListener("input", e => { brouillonStory.texte = e.target.value; $("#apercu-texte-story").textContent = e.target.value || "Ton message ici ✨"; });
+}
+$("#fichier-story").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f || !f.type.startsWith("image/")) return;
+  try { brouillonStory.image = await reduireImage(f); } catch { return toast("Impossible de lire cette image"); }
+  editeurStory();
+});
+
+/* =====================================================================
+   COACH DES CHALLENGES « APPRENDRE »
+   Coach guidé : réponses préparées + recherches YouTube ciblées (ce n'est pas une IA).
+   ===================================================================== */
+// Pour brancher une vraie IA plus tard : mets ici l'adresse de TON serveur (c'est lui qui garde la clé API secrète).
+// Le serveur reçoit { challenge, choix, question, historique } et doit répondre { reponse: "..." }.
+// Tant que c'est vide, le coach guidé répond seul.
+const COACH_IA_URL = "";
+
+const yt = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+const sansAccents = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+
+const COACH = {
+  lecture: {
+    nom: "Coach lecture", emoji: "📖",
+    plan: ["Semaine 1 : 10 pages par jour, toujours au même moment (ex. avant de dormir).", "Semaine 2 : note une phrase qui te marque à chaque lecture.", "Semaine 3 : essaie un genre que tu ne lis jamais (BD, SF, développement perso…).", "Semaine 4 : fais le bilan : combien de livres ? Lequel t'a le plus marqué ?"],
+    videos: [["Astuces pour lire plus de livres", "astuces pour lire plus de livres"], ["Livres faciles pour (re)commencer à lire", "livres faciles pour commencer à lire jeune adulte"], ["Comment retenir ce qu'on lit", "comment retenir ce qu'on lit"]],
+    faq: [
+      ["Quel livre choisir pour commencer ?", ["choisir", "quel livre", "commencer", "conseil", "recommand", "idee", "lire quoi"], "Choisis un livre qui t'attire vraiment, pas celui qu'on « devrait » lire. Quelques pistes faciles à lire : un roman court, une BD ou un manga que tu aimes, un livre tiré d'une série ou d'un film que tu as adoré. Moins de 250 pages, c'est parfait pour démarrer. Et si tu t'ennuies au bout de 30 pages : change, sans culpabiliser."],
+      ["Je n'arrive pas à me concentrer", ["concentr", "distrait", "telephone", "tel ", "focus", "decroche"], "Le téléphone est l'ennemi n°1 de la lecture : mets-le dans une autre pièce ou en mode avion pendant 15 minutes. Lis toujours au même endroit, au calme. Si tu décroches, relis la dernière page à voix basse : ça aide à se reconcentrer."],
+      ["Je lis lentement, c'est grave ?", ["lent", "vitesse", "rapide", "lentement"], "Pas du tout ! Lire lentement, c'est souvent mieux comprendre. L'objectif du challenge, c'est la régularité, pas la vitesse. La vitesse vient toute seule avec l'habitude."],
+      ["Les BD, mangas et livres audio comptent ?", ["bd", "manga", "audio", "comptent", "compte", "comics"], "Oui ! BD, mangas, romans graphiques, livres audio : tout compte. Pour les livres audio, vise environ 15 minutes d'écoute à la place des 10 pages."],
+      ["Comment retenir ce que je lis ?", ["retenir", "oublie", "memoire", "souvenir"], "Trois astuces : 1) note une phrase ou une idée après chaque séance, 2) raconte le chapitre à quelqu'un, 3) relis tes notes en fin de semaine. Expliquer ce qu'on a lu, c'est la meilleure façon de s'en souvenir."]
+    ]
+  },
+  competence: {
+    nom: "Coach compétences", emoji: "🎯",
+    choix: { titre: "Quelle compétence veux-tu apprendre ?", options: {
+      guitare: ["🎸 Guitare", ["guitare débutant premier cours", "accords faciles guitare débutant"]],
+      piano: ["🎹 Piano", ["piano débutant premier cours", "apprendre le piano seul débutant"]],
+      code: ["💻 Code", ["apprendre à coder débutant python", "apprendre le html css débutant"]],
+      dessin: ["🎨 Dessin", ["apprendre à dessiner débutant bases", "dessin digital débutant"]],
+      cuisine: ["🍳 Cuisine", ["recettes faciles débutant cuisine", "techniques de base en cuisine"]],
+      montage: ["🎬 Montage vidéo", ["montage vidéo débutant capcut", "montage vidéo débutant davinci resolve"]],
+      photo: ["📷 Photo", ["photographie débutant bases", "faire de belles photos avec son téléphone"]]
+    } },
+    plan: ["Semaine 1 : les bases. Un tuto débutant par jour, pas plus.", "Semaine 2 : pratique des exercices simples en boucle.", "Semaine 3 : lance-toi dans un petit projet (un morceau, un dessin, un mini-site, un plat…).", "Semaine 4 : termine ton projet et compare avec ton jour 1. Partage-le dans la communauté !"],
+    videos: [["Comment apprendre n'importe quoi rapidement", "comment apprendre une nouvelle compétence rapidement"]],
+    faq: [
+      ["Quelle compétence choisir ?", ["choisir", "quelle competence", "laquelle", "idee", "hesite"], "Choisis quelque chose que tu as VRAIMENT envie de savoir faire, et que tu peux pratiquer chez toi sans gros budget : guitare, dessin, code, cuisine, montage vidéo… Une seule à la fois, c'est la clé."],
+      ["20 minutes par jour, ça suffit vraiment ?", ["20 min", "suffit", "assez", "temps", "combien"], "Oui ! 20 minutes chaque jour, c'est 10 heures en un mois. C'est largement assez pour passer de zéro à « je me débrouille ». La régularité bat l'intensité."],
+      ["Je stagne, je ne progresse plus", ["stagne", "progresse pas", "bloque", "plateau", "nul", "galere"], "C'est normal, tout le monde passe par là (on appelle ça un plateau). Change un truc : un nouvel exercice, un tuto d'un autre prof, ou filme-toi pour voir tes erreurs. La progression revient souvent d'un coup."],
+      ["Où trouver des cours gratuits ?", ["gratuit", "cours", "ressource", "site", "ou apprendre"], "YouTube est une mine d'or pour débuter (clique sur « Vidéos pour m'aider »). Il existe aussi plein de sites et d'applis gratuits selon la compétence. Commence par une seule chaîne ou un seul cours, et suis-le dans l'ordre."]
+    ]
+  },
+  langue: {
+    nom: "Coach langues", emoji: "🌍",
+    choix: { titre: "Quelle langue apprends-tu ?", options: {
+      anglais: ["🇬🇧 Anglais", ["apprendre l'anglais débutant", "anglais phrases utiles du quotidien"]],
+      espagnol: ["🇪🇸 Espagnol", ["apprendre l'espagnol débutant", "espagnol phrases utiles du quotidien"]],
+      allemand: ["🇩🇪 Allemand", ["apprendre l'allemand débutant", "allemand phrases utiles"]],
+      italien: ["🇮🇹 Italien", ["apprendre l'italien débutant", "italien phrases utiles"]],
+      japonais: ["🇯🇵 Japonais", ["apprendre le japonais débutant hiragana", "japonais phrases de base"]],
+      coreen: ["🇰🇷 Coréen", ["apprendre le coréen débutant hangeul", "coréen phrases de base"]]
+    } },
+    plan: ["Semaine 1 : les 100 mots et phrases les plus utiles (salutations, se présenter, demander).", "Semaine 2 : écoute 15 min par jour (vidéos, musique, série en VO sous-titrée).", "Semaine 3 : parle ! Répète à voix haute, enregistre-toi.", "Semaine 4 : essaie d'écrire 5 phrases par jour sur ta journée."],
+    videos: [["Méthodes pour apprendre une langue seul", "comment apprendre une langue seul efficacement"]],
+    faq: [
+      ["Par où commencer ?", ["commencer", "debut", "par ou", "zero"], "Commence par les phrases que tu utiliserais vraiment : te présenter, saluer, demander ton chemin, commander à manger. Apprends des phrases entières plutôt que des listes de mots."],
+      ["Les séries en VO, ça marche ?", ["serie", "film", "vo", "netflix", "sous-titre", "musique"], "Oui, c'est excellent pour l'oreille ! Au début, mets les sous-titres en français, puis dans la langue apprise. Choisis une série que tu as déjà vue : tu comprendras plus facilement."],
+      ["J'ai peur de parler", ["peur", "parler", "timide", "accent", "honte"], "C'est hyper courant. Commence seul·e : parle à voix haute en lisant, enregistre-toi, imite les phrases d'une vidéo. Personne ne parle parfaitement au début, et les natifs sont souvent ravis qu'on essaie."],
+      ["Combien de mots par jour ?", ["combien", "mots", "vocabulaire", "par jour"], "5 à 10 mots nouveaux par jour, c'est très bien. Le plus important, c'est de les revoir : relis-les le lendemain, puis 3 jours après, puis la semaine suivante."]
+    ]
+  },
+  podcast: {
+    nom: "Coach curiosité", emoji: "🎧",
+    choix: { titre: "Quel sujet te passionne ?", options: {
+      science: ["🔬 Sciences", ["vulgarisation scientifique youtube", "science expliquée simplement"]],
+      histoire: ["🏛️ Histoire", ["histoire expliquée simplement", "documentaire histoire court"]],
+      argent: ["💶 Argent & budget", ["gérer son argent jeune budget", "comprendre l'épargne simplement"]],
+      psycho: ["🧠 Psychologie", ["psychologie expliquée simplement", "comprendre ses émotions"]],
+      espace: ["🚀 Espace", ["astronomie vulgarisation", "l'univers expliqué simplement"]],
+      tech: ["🤖 Tech & IA", ["intelligence artificielle expliquée simplement", "comment fonctionne internet"]]
+    } },
+    plan: ["Semaine 1 : un contenu court par jour (10-15 min) sur ton sujet préféré.", "Semaine 2 : note une idée à retenir à chaque fois.", "Semaine 3 : explore un sujet totalement nouveau.", "Semaine 4 : raconte à quelqu'un la chose la plus folle que tu as apprise."],
+    videos: [],
+    faq: [
+      ["Où trouver des bons contenus ?", ["ou trouver", "quel podcast", "chaine", "conseil", "recommand"], "Cherche « vulgarisation » + ton sujet sur YouTube ou dans ton appli de podcasts. Choisis des créateurs qui citent leurs sources. Clique sur « Vidéos pour m'aider » pour des recherches prêtes."],
+      ["Comment retenir ce que j'écoute ?", ["retenir", "oublie", "memoire"], "Après chaque épisode, écris une phrase : « Aujourd'hui j'ai appris que… ». Et raconte-le à quelqu'un dans la journée : c'est la meilleure façon de s'en souvenir."],
+      ["Comment savoir si une info est fiable ?", ["fiable", "vrai", "fake", "source", "croire"], "Bonne question ! Vérifie si la personne cite ses sources, si l'info se retrouve sur plusieurs sites sérieux, et méfie-toi des titres trop choquants. Dans le doute, cherche l'info sur un média reconnu."]
+    ]
+  },
+  "mot-du-jour": {
+    nom: "Coach vocabulaire", emoji: "🔤",
+    plan: ["Semaine 1 : un mot par jour, note-le avec sa définition et un exemple.", "Semaine 2 : réutilise chaque mot dans une vraie conversation ou un message.", "Semaine 3 : relis tous tes mots chaque dimanche.", "Semaine 4 : écris un petit texte qui utilise 10 de tes mots."],
+    videos: [["Enrichir son vocabulaire", "enrichir son vocabulaire français"], ["Mots rares et utiles", "mots français rares et utiles à connaître"]],
+    faq: [
+      ["Où trouver des mots nouveaux ?", ["ou trouver", "trouver", "quel mot", "idee", "source"], "Dans tes lectures, les sous-titres, les articles, ou en cherchant « mot du jour » sur internet. Note chaque mot que tu ne connais pas quand tu le croises : tu n'en manqueras jamais."],
+      ["Comment ne pas oublier les mots ?", ["oublie", "retenir", "memoire", "souvenir"], "Utilise la répétition espacée : revois le mot le lendemain, puis 3 jours après, puis une semaine après. Et surtout, utilise-le dans une phrase à toi, c'est ce qui l'ancre."],
+      ["Ça compte si c'est dans une autre langue ?", ["langue", "anglais", "etranger", "compte"], "Oui, totalement ! Un mot nouveau, dans n'importe quelle langue, c'est un mot appris."]
+    ]
+  }
+};
+// Réponses communes à tous les coachs
+const COACH_GENERAL = [
+  [["motiv", "flemme", "envie", "abandon", "lacher", "arreter", "decourag"], "C'est normal d'avoir des jours sans. Fais la version mini aujourd'hui : 5 minutes seulement. Ce qui compte, c'est de garder le fil, pas d'être parfait·e. Et rappelle-toi pourquoi tu as commencé 🔥"],
+  [["pas le temps", "temps", "occupe", "debord", "cours", "travail"], "Accroche ton challenge à une habitude que tu as déjà : dans les transports, après le dîner, avant de dormir. 10 à 20 minutes, ça se trouve presque toujours, surtout si tu les prends sur le temps de scroll."],
+  [["oublie hier", "rate", "loupe", "manque un jour", "pas fait"], "Un jour raté n'efface rien ! Ta progression est toujours là. La règle d'or : ne jamais rater deux jours d'affilée. Reprends aujourd'hui, même en version courte."],
+  [["difficile", "dur", "trop compliqu", "comprends pas", "j'y arrive pas", "y arrive pas"], "Si c'est trop dur, réduis la marche : un exercice plus simple, un tuto plus débutant, ou moins de temps. Mieux vaut avancer petit que s'arrêter. Tu veux que je te montre des vidéos pour débutants ?"],
+  [["ennui", "ennuie", "lassant", "repetitif"], "Change de format ! Une autre source, un autre support, un autre moment de la journée. Et fixe-toi un mini-projet concret : avoir un objectif rend l'apprentissage beaucoup plus fun."],
+  [["merci", "top", "super", "genial", "cool"], "Avec plaisir ! Je suis là si tu as d'autres questions. Continue comme ça 🔥"],
+  [["bonjour", "salut", "hello", "coucou", "yo"], "Salut ! Pose-moi ta question, ou choisis un sujet dans les propositions juste en dessous 👇"]
+];
+
+S.coach = charger("coach", {}); // { idChallenge: { choix, messages: [{ de: "coach"|"moi", html }] } }
+let coachActuel = null;
+const etatCoach = idc => (S.coach[idc] ||= { choix: null, messages: [] });
+
+function videosCoach(idc) {
+  const c = COACH[idc], e = etatCoach(idc);
+  const perso = c.choix && e.choix ? c.choix.options[e.choix][1].map(q => [q.charAt(0).toUpperCase() + q.slice(1), q]) : [];
+  return [...perso, ...c.videos];
+}
+const htmlVideos = liste => `<div class="videos">${liste.map(([titre, q]) => `<a class="video" href="${yt(q)}" target="_blank" rel="noopener">
+    <span class="yt">▶</span><span><b>${echapper(titre)}</b><small>Ouvrir la recherche sur YouTube ↗</small></span></a>`).join("")}</div>`;
+
+// texte = version brute du message (envoyée à l'IA) ; idc permet d'enregistrer même si le coach a été fermé entre-temps
+function ajouterMessage(de, html, texte, idc = coachActuel) {
+  const e = etatCoach(idc);
+  e.messages.push({ de, html, ...(texte != null ? { texte } : {}) });
+  e.messages = e.messages.slice(-40);
+  sauver("coach");
+  if (idc === coachActuel) rendreMessages();
+}
+const montrerEcrit = () => {
+  $("#coach-messages").insertAdjacentHTML("beforeend", `<div class="bulle-chat lui ecrit" id="coach-ecrit"><span></span><span></span><span></span></div>`);
+  $("#coach-messages").scrollTop = $("#coach-messages").scrollHeight;
+};
+function rendreMessages() {
+  const e = etatCoach(coachActuel);
+  $("#coach-messages").innerHTML = e.messages.map(m => `<div class="bulle-chat ${m.de === "moi" ? "moi" : "lui"}">${m.html}</div>`).join("");
+  const zone = $("#coach-messages"); zone.scrollTop = zone.scrollHeight;
+}
+function coachRepond(html, delai = 550) {
+  const idc = coachActuel;
+  montrerEcrit();
+  setTimeout(() => { $("#coach-ecrit")?.remove(); ajouterMessage("coach", html, undefined, idc); if (coachActuel === idc) rendrePropositions(); }, delai);
+}
+function rendrePropositions() {
+  const c = COACH[coachActuel], e = etatCoach(coachActuel);
+  let props;
+  if (c.choix && !e.choix) props = Object.entries(c.choix.options).map(([k, [nom]]) => `<button class="puce" data-coach-choix="${k}">${nom}</button>`);
+  else props = [
+    `<button class="puce" data-coach-act="videos">▶ Vidéos pour m'aider</button>`,
+    `<button class="puce" data-coach-act="plan">🗓️ Mon plan sur 4 semaines</button>`,
+    ...c.faq.map((f, i) => `<button class="puce" data-coach-q="${i}">${f[0]}</button>`),
+    `<button class="puce" data-coach-act="motivation">🔥 J'ai plus la motivation</button>`,
+    ...(c.choix ? [`<button class="puce" data-coach-act="changer">↺ Changer de ${coachActuel === "langue" ? "langue" : coachActuel === "podcast" ? "sujet" : "compétence"}</button>`] : [])
+  ];
+  $("#coach-props").innerHTML = props.join("");
+}
+
+function ouvrirCoach(idc) {
+  coachActuel = idc;
+  const c = COACH[idc], ch = defi(idc), e = etatCoach(idc);
+  fermerFeuille();
+  $("#coach").innerHTML = `<div class="coach-cadre">
+    <div class="coach-entete">
+      <button class="btn contour petit" data-coach-act="fermer" aria-label="Retour">←</button>
+      <div class="avatar" style="background:var(--miel-clair);font-size:20px">${c.emoji}</div>
+      <div style="flex:1;min-width:0"><b>${c.nom}</b><div class="petit doux" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${echapper(ch.titre)} · ${COACH_IA_URL ? "assistant IA" : "coach guidé"}</div></div>
+      <button class="petit doux" data-coach-act="effacer">Effacer</button>
+    </div>
+    <div class="coach-messages" id="coach-messages"></div>
+    <div class="coach-bas">
+      <div class="puces" id="coach-props"></div>
+      <form class="ligne" id="coach-form"><input class="champ" id="coach-champ" maxlength="300" placeholder="Pose ta question…" autocomplete="off">
+        <button class="btn" type="submit" aria-label="Envoyer">➤</button></form>
+      <p class="petit doux" style="text-align:center;font-size:11px">${COACH_IA_URL ? "Réponses générées par une IA : vérifie les infos importantes." : "Coach guidé : réponses préparées et recherches YouTube. Pour une question précise, demande aussi à la communauté !"}</p>
+    </div></div>`;
+  $("#coach").classList.add("visible"); document.body.style.overflow = "hidden";
+  rendreMessages();
+  if (!e.messages.length) {
+    const pseudo = echapper(S.profil?.pseudo || "");
+    coachRepond(`Salut ${pseudo} ! Je suis ton ${c.nom.toLowerCase()} ${c.emoji} Je suis là pour t'aider à réussir « ${echapper(ch.titre)} ».${c.choix ? `<br><br><b>${c.choix.titre}</b>` : COACH_IA_URL ? "<br><br>Écris-moi ce que tu veux : une question, un blocage, ton avancée… je te réponds 💬" : "<br><br>Pose-moi une question ou choisis un sujet ci-dessous 👇"}`, 300);
+  } else rendrePropositions();
+  $("#coach-form").addEventListener("submit", e => { e.preventDefault(); questionLibre(); });
+}
+function fermerCoach() { $("#coach").classList.remove("visible"); $("#coach").innerHTML = ""; document.body.style.overflow = ""; coachActuel = null; }
+
+// Cherche la meilleure réponse préparée pour une question libre
+function reponseGuidee(idc, question) {
+  const q = " " + sansAccents(question) + " ";
+  const score = mots => mots.filter(m => q.includes(sansAccents(m))).length;
+  let meilleure = null, best = 0;
+  COACH[idc].faq.forEach(([, mots, rep]) => { const s = score(mots); if (s > best) { best = s; meilleure = rep; } });
+  COACH_GENERAL.forEach(([mots, rep]) => { const s = score(mots); if (s > best) { best = s; meilleure = rep; } });
+  if (/vid(e|é)o|youtube|tuto|montre/.test(q)) return { videos: true };
+  return meilleure;
+}
+// Envoie la conversation au serveur IA (voir le dossier coach-serveur). Renvoie { texte } ou { erreur }.
+async function reponseIA(idc) {
+  if (!COACH_IA_URL) return null;
+  const e = etatCoach(idc), c = defi(idc);
+  const part = S.parts.find(p => p.challenge === idc && p.statut === "actif");
+  // Version texte propre d'un message affiché (sans balises, sans boutons vidéo, caractères décodés)
+  const enTexte = html => { const d = document.createElement("div"); d.innerHTML = html; d.querySelectorAll(".videos").forEach(v => v.remove()); return d.textContent.replace(/\s+/g, " ").trim(); };
+  const messages = e.messages.slice(-12).map(m => ({
+    role: m.de === "moi" ? "user" : "assistant",
+    content: m.texte ?? enTexte(m.html)
+  }));
+  try {
+    const r = await fetch(COACH_IA_URL, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        challenge: c.titre,
+        choix: e.choix && COACH[idc].choix ? COACH[idc].choix.options[e.choix][0] : null,
+        progression: part ? `jour ${nbChecks(part)}/${c.duree}` : "pas encore commencé",
+        messages
+      })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) return { erreur: j.erreur || "Le coach IA est indisponible." };
+    return j.reponse ? { texte: j.reponse } : { erreur: "Réponse vide du coach IA." };
+  } catch { return { erreur: "Impossible de joindre le coach IA." }; }
+}
+// Met en forme la réponse de l'IA : texte sécurisé, **gras**, et lignes [VIDEO: …] transformées en recherches YouTube
+function htmlReponseIA(texte) {
+  const videos = [], lignes = [];
+  texte.split("\n").forEach(l => {
+    const m = l.match(/^\s*\[VIDEO:\s*(.+?)\]\s*$/i);
+    if (m) videos.push([m[1], m[1]]); else lignes.push(l);
+  });
+  let html = echapper(lignes.join("\n").trim()).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+  if (videos.length) html += htmlVideos(videos.slice(0, 3));
+  return html;
+}
+async function questionLibre() {
+  const champ = $("#coach-champ"), question = champ.value.trim(), idc = coachActuel;
+  if (!question || questionLibre.enCours) return;
+  champ.value = "";
+  ajouterMessage("moi", echapper(question), question);
+  let note = "";
+  if (COACH_IA_URL) {
+    questionLibre.enCours = true; montrerEcrit();
+    const ia = await reponseIA(idc);
+    questionLibre.enCours = false; $("#coach-ecrit")?.remove();
+    if (ia?.texte) {
+      ajouterMessage("coach", htmlReponseIA(ia.texte), ia.texte, idc);
+      if (coachActuel === idc) rendrePropositions();
+      return;
+    }
+    if (coachActuel !== idc) return;
+    note = `<span class="petit doux">${echapper(ia?.erreur || "Coach IA indisponible.")} Voici la réponse du coach guidé :</span><br>`;
+  }
+  const rep = reponseGuidee(coachActuel, question);
+  if (note) return coachRepond(note + (rep?.videos ? `Voici des vidéos qui peuvent t'aider 👇${htmlVideos(videosCoach(coachActuel))}` : rep || `Voici une recherche YouTube sur ta question 👇${htmlVideos([[question, question]])}`));
+  if (rep?.videos) return coachRepond(`Voici des vidéos qui peuvent t'aider 👇${htmlVideos(videosCoach(coachActuel))}`);
+  if (rep) return coachRepond(rep);
+  coachRepond(`Je n'ai pas de réponse préparée pour ça 🤔 Voici une recherche YouTube sur ta question, et tu peux aussi la poser à la communauté : quelqu'un a sûrement vécu la même chose !${htmlVideos([[question, question]])}`);
+}
+
+$("#coach").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || !coachActuel) return;
+  const d = b.dataset, c = COACH[coachActuel], etat = etatCoach(coachActuel);
+  if (d.coachChoix) {
+    etat.choix = d.coachChoix; sauver("coach");
+    ajouterMessage("moi", c.choix.options[d.coachChoix][0]);
+    return coachRepond(`Excellent choix ! Voici de quoi bien démarrer 👇${htmlVideos(videosCoach(coachActuel))}<br>Tu peux aussi me demander ton plan sur 4 semaines.`);
+  }
+  if (d.coachQ) { const [q, , rep] = c.faq[+d.coachQ]; ajouterMessage("moi", echapper(q)); return coachRepond(rep); }
+  switch (d.coachAct) {
+    case "fermer": return fermerCoach();
+    case "videos": ajouterMessage("moi", "Tu peux me montrer des vidéos ?"); return coachRepond(`Voici des vidéos pour t'aider 👇${htmlVideos(videosCoach(coachActuel))}`);
+    case "plan": ajouterMessage("moi", "Quel est mon plan ?"); return coachRepond(`Voici ton plan pour réussir 🗓️<ol class="plan">${c.plan.map(p => `<li>${p}</li>`).join("")}</ol>`);
+    case "motivation": ajouterMessage("moi", "J'ai plus la motivation…"); return coachRepond(COACH_GENERAL[0][1]);
+    case "changer": etat.choix = null; sauver("coach"); ajouterMessage("moi", "Je veux changer"); return coachRepond(`Pas de souci ! <b>${c.choix.titre}</b>`);
+    case "effacer": S.coach[coachActuel] = { choix: null, messages: [] }; sauver("coach"); return ouvrirCoach(coachActuel);
+  }
+});
+
+/* =====================================================================
+   PAGE : PROGRÈS
+   ===================================================================== */
+let moisCal = new Date(); moisCal.setDate(1);
+function anneau(pct, couleur, texte) {
+  const r = 27, c = 2 * Math.PI * r;
+  return `<div class="anneau"><svg width="64" height="64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--fond)" stroke-width="7"/>
+    <circle cx="32" cy="32" r="${r}" fill="none" stroke="${couleur}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - pct)}"/></svg><b>${texte}</b></div>`;
+}
+function graphique(act) {
+  // 14 derniers jours : barres en SVG
+  const jours = Array.from({ length: 14 }, (_, i) => decaler(new Date(), i - 13));
+  const vals = jours.map(d => act[cle(d)] || 0);
+  const max = Math.max(3, ...vals), L = 600, H = 170, bas = 140, larg = L / 14;
+  const barres = vals.map((v, i) => {
+    const h = v / max * 110, x = i * larg + larg * .22, w = larg * .56;
+    return `<rect x="${x}" y="${bas - Math.max(h, 3)}" width="${w}" height="${Math.max(h, 3)}" rx="${w / 2 > 8 ? 8 : w / 2}" fill="${v ? (i === 13 ? "url(#degrade-feu)" : "var(--sauge)") : "var(--bord)"}"><title>${v} validation${v > 1 ? "s" : ""}</title></rect>
+      ${v ? `<text x="${x + w / 2}" y="${bas - h - 6}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--texte)">${v}</text>` : ""}
+      <text x="${x + w / 2}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--doux)">${LETTRES[jours[i].getDay()]}</text>`;
+  }).join("");
+  return `<svg viewBox="0 0 ${L} ${H}" width="100%" role="img" aria-label="Validations des 14 derniers jours"><defs><linearGradient id="degrade-feu" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3dc8"/><stop offset=".55" stop-color="#b23dff"/><stop offset="1" stop-color="#4b6bff"/></linearGradient></defs>${barres}</svg>`;
+}
+RENDUS.progres = () => {
+  const s = stats(), act = s.act;
+  const debutMois = new Date(moisCal), decalage = (debutMois.getDay() + 6) % 7;
+  const nbJours = new Date(moisCal.getFullYear(), moisCal.getMonth() + 1, 0).getDate();
+  let cal = ["L", "M", "M", "J", "V", "S", "D"].map(j => `<div class="js">${j}</div>`).join("");
+  for (let i = 0; i < decalage; i++) cal += `<div class="case hors"></div>`;
+  for (let j = 1; j <= nbJours; j++) {
+    const k = cle(new Date(moisCal.getFullYear(), moisCal.getMonth(), j)), n = act[k] || 0;
+    cal += `<div class="case ${n >= 3 ? "n3" : n === 2 ? "n2" : n === 1 ? "n1" : ""} ${k === AUJ() ? "auj" : ""}" title="${n} validation${n > 1 ? "s" : ""}">${j}</div>`;
+  }
+  const actives = partsActives(), finis = S.parts.filter(p => p.statut === "termine").sort((a, b) => (b.fin || "").localeCompare(a.fin || ""));
+  const regularite = p => {
+    const ecoules = Math.min(defi(p.challenge).duree, Math.round((depuisCle(AUJ()) - depuisCle(p.debut)) / 86400000) + 1);
+    return ecoules ? Math.round(nbChecks(p) / ecoules * 100) : 0;
+  };
+  $("#page-progres").innerHTML = `
+    <div class="entete-page"><div><div class="sur-titre">Ton évolution</div><h1>Progrès</h1></div></div>
+    <div class="stats">
+      <div class="carte stat"><div class="v">${s.serie} 🔥</div><div class="petit doux">série actuelle</div></div>
+      <div class="carte stat"><div class="v">${s.meilleure}</div><div class="petit doux">meilleure série</div></div>
+      <div class="carte stat"><div class="v">${s.joursActifs}</div><div class="petit doux">jours actifs</div></div>
+      <div class="carte stat"><div class="v">${s.termines}</div><div class="petit doux">challenges terminés</div></div>
+    </div>
+
+    <div class="carte">
+      <div class="entre" style="margin-bottom:6px"><h2>14 derniers jours</h2><span class="petit doux">${s.totalChecks} validations au total</span></div>
+      ${graphique(act)}
+    </div>
+
+    <div class="carte">
+      <div class="entre" style="margin-bottom:14px">
+        <button class="btn contour petit" data-mois="-1" aria-label="Mois précédent">‹</button>
+        <h2 style="text-transform:capitalize">${fmtMois.format(moisCal)}</h2>
+        <button class="btn contour petit" data-mois="1" aria-label="Mois suivant">›</button>
+      </div>
+      <div class="calendrier">${cal}</div>
+      <div class="ligne petit doux" style="margin-top:12px;justify-content:flex-end;gap:6px">moins
+        <span style="width:14px;height:14px;border-radius:4px;background:var(--fond)"></span><span style="width:14px;height:14px;border-radius:4px;background:rgba(180,92,255,.28)"></span>
+        <span style="width:14px;height:14px;border-radius:4px;background:rgba(178,61,255,.6)"></span><span style="width:14px;height:14px;border-radius:4px;background:var(--feu)"></span>plus</div>
+    </div>
+
+    <div class="carte">
+      <h2 style="margin-bottom:12px">Challenges en cours</h2>
+      ${actives.length ? actives.map(p => { const c = defi(p.challenge), n = nbChecks(p); return `<button class="tache" style="width:100%;text-align:left" data-ouvrir-defi="${c.id}">
+        ${anneau(n / c.duree, CATEGORIES[c.cat].c, Math.round(n / c.duree * 100) + "%")}
+        <div class="texte"><b>${c.emoji} ${echapper(c.titre)}</b><span class="doux petit">${n}/${c.duree} jours · régularité ${regularite(p)} %</span></div></button>`; }).join("")
+        : `<p class="doux petit">Aucun challenge en cours.</p>`}
+    </div>
+
+    <div class="carte">
+      <h2 style="margin-bottom:4px">Badges</h2><p class="petit doux" style="margin-bottom:14px">${S.badges.length}/${BADGES.length} débloqués</p>
+      <div class="badges">${BADGES.map(b => `<div class="badge ${S.badges.includes(b.id) ? "obtenu" : "verrou"}"><div class="e">${b.e}</div><b>${b.nom}</b><small>${b.desc}</small></div>`).join("")}</div>
+    </div>
+
+    <div class="carte">
+      <h2 style="margin-bottom:10px">Historique</h2>
+      ${finis.length ? finis.map(p => { const c = defi(p.challenge); return `<div class="tache"><div class="icone" style="background:var(--miel-clair)">🏅</div>
+        <div class="texte"><b>${echapper(c.titre)}</b><span class="doux petit">Terminé le ${depuisCle(p.fin).toLocaleDateString("fr-FR")}</span></div></div>`; }).join("")
+        : `<p class="doux petit">Tes challenges terminés apparaîtront ici. Le premier est le plus important 💪</p>`}
+    </div>`;
+};
+
+/* =====================================================================
+   PAGE : PROFIL
+   ===================================================================== */
+RENDUS.profil = () => {
+  const s = stats(), mesPosts = S.posts.filter(p => p.auteur === "moi").sort((a, b) => b.date - a.date);
+  $("#page-profil").innerHTML = `
+    <div class="carte" style="text-align:center">
+      <div class="avatar grand" style="background:var(--sauge-clair);margin:0 auto">${echapper((S.profil.pseudo || "?")[0])}</div>
+      <h1 style="margin-top:10px;font-size:24px">${echapper(S.profil.pseudo)}</h1>
+      <p class="doux petit">${S.profil.age} ans · ${S.profil.interets.map(k => CATEGORIES[k].emoji).join(" ")}</p>
+      <p style="margin-top:8px">${S.profil.bio ? echapper(S.profil.bio) : `<span class="doux">Ajoute une bio pour te présenter</span>`}</p>
+      <div class="grille-2" style="grid-template-columns:repeat(3,1fr);margin-top:16px;gap:8px">
+        <div><b style="font-size:20px">${s.serie}</b><div class="petit doux">série</div></div>
+        <div><b style="font-size:20px">${S.badges.length}</b><div class="petit doux">badges</div></div>
+        <div><b style="font-size:20px">${S.reglages.calme ? "–" : S.abos.length}</b><div class="petit doux">abonnements</div></div>
+      </div>
+      <div class="ligne" style="justify-content:center;margin-top:16px;flex-wrap:wrap">
+        <button class="btn contour petit" data-action="modifier-profil">Modifier le profil</button>
+        <button class="btn contour petit" data-action="modifier-interets">Mes centres d'intérêt</button>
+      </div>
+    </div>
+
+    <div class="carte">
+      <div class="entre">
+        <div><h3>Mode calme</h3><p class="petit doux">Masque tous les compteurs (réactions, participants, abonnements) pour avancer sans comparaison.</p></div>
+        <button class="interrupteur ${S.reglages.calme ? "on" : ""}" data-action="mode-calme" aria-label="Mode calme"></button>
+      </div>
+    </div>
+
+    <div class="carte">
+      <h3>Qui peut voir ma journée ?</h3>
+      <p class="petit doux" style="margin:2px 0 12px">Tes amis autorisés voient tes challenges du jour et ce que tu as accompli ou non.</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        ${[["personne", "🔒", "Personne", "Ta journée reste privée"], ["amis", "👥", "Tous mes amis", `${S.amis.length} ami${S.amis.length > 1 ? "s" : ""}`], ["selection", "✅", "Amis sélectionnés", "Uniquement les personnes que tu choisis"]]
+          .map(([v, e, t, s]) => `<button class="option-conf ${S.reglages.journee === v ? "active" : ""}" data-journee-mode="${v}"><span class="rond"></span>
+            <span style="flex:1"><b>${e} ${t}</b><span class="petit doux" style="display:block">${s}</span></span></button>`).join("")}
+      </div>
+      ${S.reglages.journee === "selection" ? `<div style="margin-top:14px"><div class="sur-titre" style="margin-bottom:4px">Choisis qui peut voir</div>
+        ${S.amis.length ? S.amis.map(u => { const d = DEMO_USERS[u], on = S.reglages.journeeSelection.includes(u); return `<div class="tache">
+          <div class="avatar" style="background:${d.couleur}">${d.nom[0]}</div><div class="texte"><b>${d.nom}</b><span class="doux petit">${on ? "Peut voir ta journée" : "Ne voit pas ta journée"}</span></div>
+          <button class="interrupteur ${on ? "on" : ""}" data-selection-ami="${u}" aria-label="Autoriser ${d.nom}"></button></div>`; }).join("")
+          : `<p class="petit doux">Tu n'as pas encore d'amis. <button style="color:var(--sauge);font-weight:650" data-action="voir-amis">Ajouter des amis →</button></p>`}</div>` : ""}
+      ${S.amis.length ? `<div class="ligne" style="margin-top:14px;flex-wrap:wrap"><span class="petit doux">Aperçu côté :</span>
+        ${S.amis.map(u => `<button class="btn contour petit" data-apercu="${u}">${DEMO_USERS[u].nom}</button>`).join("")}</div>` : ""}
+    </div>
+
+    <div><h2 style="margin:4px 2px 10px">Mes publications</h2>
+      <div style="display:flex;flex-direction:column;gap:12px">${mesPosts.map(htmlPost).join("") || `<div class="carte vide"><div class="emoji">📣</div>Partage ta première réussite dans la communauté.</div>`}</div></div>
+
+    <div class="carte">
+      <h3>À propos</h3>
+      <p class="petit doux" style="margin-top:6px">ÉLAN est accessible à partir de 16 ans. Tes données (challenges, objectifs, photos) sont enregistrées uniquement sur cet appareil.</p>
+      <button class="btn contour petit" style="margin-top:12px;color:#ff6b6b" data-action="reinitialiser">Effacer toutes mes données</button>
+    </div>`;
+};
+
+/* =====================================================================
+   FEUILLE (fenêtre du bas)
+   ===================================================================== */
+function ouvrirFeuille(html) {
+  $("#feuille").innerHTML = `<div class="poignee"></div>${html}`;
+  $("#voile").classList.add("visible");
+  document.body.style.overflow = "hidden";
+}
+function fermerFeuille() { $("#voile").classList.remove("visible"); document.body.style.overflow = ""; }
+$("#voile").addEventListener("click", e => { if (e.target.id === "voile") fermerFeuille(); });
+document.addEventListener("keydown", e => {
+  const lecteur = $("#lecteur-story").classList.contains("visible");
+  if (e.key === "Escape" && coachActuel) return fermerCoach();
+  if (e.key === "Escape") return lecteur ? fermerStories() : fermerFeuille();
+  if (lecteur && e.key === "ArrowRight") { LS.i++; afficherStory(); }
+  if (lecteur && e.key === "ArrowLeft") { LS.i = Math.max(0, LS.i - 1); afficherStory(); }
+});
+
+/* =====================================================================
+   ACTIONS (un seul gestionnaire de clics pour toute l'app)
+   ===================================================================== */
+function cocherPart(pid) {
+  const p = S.parts.find(x => x.id === pid); if (!p) return;
+  const c = defi(p.challenge), auj = AUJ(), serieAvant = serieActuelle();
+  if (p.checks[auj]) delete p.checks[auj];
+  else {
+    p.checks[auj] = true;
+    if (nbChecks(p) >= c.duree) {
+      p.statut = "termine"; p.fin = auj;
+      sauver("parts");
+      feter("🏅", "Challenge terminé !", `${c.titre} : ${c.duree} jours validés. Tu peux être fier·e.`);
+      setTimeout(() => proposerPartage(p), 2300);
+      verifierBadges(); rafraichir(); return;
+    }
+    const serie = serieActuelle();
+    if (serie > serieAvant) toast(`🔥 Série : ${serie} jour${serie > 1 ? "s" : ""} — jour ${nbChecks(p)}/${c.duree}`);
+    else toast(`✓ Jour ${nbChecks(p)}/${c.duree} validé`);
+  }
+  sauver("parts"); verifierBadges(); rafraichir();
+}
+function proposerPartage(p) {
+  const c = defi(p.challenge);
+  ouvrirFeuille(`<div style="text-align:center"><div style="font-size:52px">🏅</div><h1 style="font-size:24px;margin-top:6px">Bravo, challenge réussi !</h1>
+    <p class="doux" style="margin-top:6px">${echapper(c.titre)} terminé. Partage ta réussite pour inspirer les autres ?</p></div>
+    <textarea class="champ" id="texte-reussite" style="margin-top:16px" maxlength="500">J'ai terminé le challenge « ${c.titre} » ! ${c.duree} jours validés 🏅</textarea>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+      <button class="btn large" data-publier-reussite="${p.id}">Publier dans la communauté</button>
+      <button class="btn contour" data-partager-defi="${p.id}">Partager sur mes réseaux ↗</button>
+      <button class="btn contour" data-fermer>Plus tard</button></div>`);
+}
+
+document.addEventListener("click", async e => {
+  const t = e.target.closest("button, [data-aller]");
+  if (!t || t.closest("#coach")) return; // le coach a son propre gestionnaire
+  if (t.dataset.coach) return ouvrirCoach(t.dataset.coach);
+  const d = t.dataset;
+
+  if (d.aller) return aller(d.aller);
+
+  // ----- Amis -----
+  if (d.demandeAmi) { envoyerDemande(d.demandeAmi); if ("fermer" in d) fermerFeuille(); return rafraichir(); }
+  if (d.accepter || d.refuser) {
+    const u = d.accepter || d.refuser;
+    S.demandesRecues = S.demandesRecues.filter(x => x !== u); sauver("demandesRecues");
+    if (d.accepter) { if (!S.amis.includes(u)) S.amis.push(u); sauver("amis"); toast(`🎉 Toi et ${DEMO_USERS[u].nom} êtes maintenant amis`); }
+    else toast("Demande refusée");
+    if ("fermer" in d) fermerFeuille();
+    majNotifs(); return rafraichir();
+  }
+  if (d.retirerAmi) {
+    const u = d.retirerAmi;
+    if (!confirm(`Retirer ${DEMO_USERS[u].nom} de tes amis ? Il/elle ne verra plus ta journée ni tes stories.`)) return;
+    S.amis = S.amis.filter(x => x !== u); S.reglages.journeeSelection = S.reglages.journeeSelection.filter(x => x !== u);
+    sauver("amis"); sauver("reglages"); fermerFeuille(); return rafraichir();
+  }
+  if (d.journeeAmi) return voirJourneeAmi(d.journeeAmi);
+  if (d.apercu) return apercuPour(d.apercu);
+  if (d.journeeMode) {
+    S.reglages.journee = d.journeeMode; sauver("reglages");
+    toast({ personne: "🔒 Ta journée est privée", amis: "👥 Tous tes amis voient ta journée", selection: "✅ Choisis les amis qui peuvent voir" }[d.journeeMode]);
+    return rafraichir();
+  }
+  if (d.selectionAmi) {
+    const u = d.selectionAmi, sel = S.reglages.journeeSelection;
+    S.reglages.journeeSelection = sel.includes(u) ? sel.filter(x => x !== u) : [...sel, u];
+    sauver("reglages"); return rafraichir();
+  }
+
+  // ----- Stories -----
+  if (d.voirStory) return ouvrirStories(d.voirStory);
+  if (d.fondStory) { brouillonStory.fond = +d.fondStory; brouillonStory.image = null; return editeurStory(); }
+  if (d.supprimerStory) {
+    S.stories = S.stories.filter(s => s.id !== d.supprimerStory); sauver("stories");
+    LS.file = LS.file.filter(s => s.id !== d.supprimerStory); toast("Story supprimée"); return afficherStory();
+  }
+  if (d.checkPart) { cocherPart(d.checkPart); if ("fermer" in d) fermerFeuille(); return; }
+  if (d.checkObj) {
+    const o = S.objectifs.find(x => x.id === d.checkObj); o.checks ||= {};
+    const auj = AUJ(), avant = serieActuelle();
+    o.checks[auj] ? delete o.checks[auj] : (o.checks[auj] = true);
+    sauver("objectifs");
+    if (o.checks[auj] && serieActuelle() > avant) toast(`🔥 Série : ${serieActuelle()} jour${serieActuelle() > 1 ? "s" : ""}`);
+    verifierBadges(); return rafraichir();
+  }
+  if (d.atteindre) {
+    const o = S.objectifs.find(x => x.id === d.atteindre);
+    o.atteint = true; o.checks ||= {}; o.checks[AUJ()] = true; sauver("objectifs");
+    feter("🎯", "Objectif atteint !", o.texte); verifierBadges(); return rafraichir();
+  }
+  if (d.ouvrirDefi) return ouvrirDefi(d.ouvrirDefi);
+  if (d.rejoindre) {
+    const c = defi(d.rejoindre);
+    S.parts.push({ id: id(), challenge: c.id, debut: AUJ(), checks: {}, statut: "actif" });
+    sauver("parts"); fermerFeuille(); verifierBadges();
+    toast(`${c.emoji} C'est parti ! Valide ta première journée`); return aller("aujourdhui");
+  }
+  if (d.abandonner) {
+    const p = S.parts.find(x => x.id === d.abandonner);
+    if (!confirm("Mettre ce challenge en pause ? Ta progression reste dans ton historique de jours actifs.")) return;
+    p.statut = "pause"; sauver("parts"); fermerFeuille(); toast("Challenge mis en pause. Tu pourras le recommencer quand tu veux 🌱");
+    return rafraichir();
+  }
+  if (d.partagerDefi) return partagerProgression(d.partagerDefi);
+  if (d.publierReussite) {
+    const texte = $("#texte-reussite").value.trim();
+    if (texte && publier(texte, d.publierReussite)) { fermerFeuille(); toast("Publié 🎉"); aller("communaute"); }
+    return;
+  }
+  if ("fermer" in d) return fermerFeuille();
+  if (d.cat) { filtreCat = d.cat; return RENDUS.challenges(); }
+  if (d.niveau) { filtreNiveau = +d.niveau; return RENDUS.challenges(); }
+  if (d.fil) { ongletFil = d.fil; return RENDUS.communaute(); }
+  if (d.mois) { moisCal.setMonth(moisCal.getMonth() + +d.mois); return RENDUS.progres(); }
+  if (d.voirUser) return voirUtilisateur(d.voirUser);
+  if (d.suivre) {
+    const u = d.suivre;
+    S.abos = S.abos.includes(u) ? S.abos.filter(x => x !== u) : [...S.abos, u];
+    sauver("abos"); toast(S.abos.includes(u) ? `Tu suis ${DEMO_USERS[u].nom} 🌿` : `Tu ne suis plus ${DEMO_USERS[u].nom}`);
+    return rafraichir();
+  }
+  if (d.reagir) {
+    const p = S.posts.find(x => x.id === d.reagir), em = d.e;
+    if (p.mesReactions.includes(em)) { p.mesReactions = p.mesReactions.filter(x => x !== em); p.reactions[em] = Math.max(0, (p.reactions[em] || 1) - 1); }
+    else { p.mesReactions.push(em); p.reactions[em] = (p.reactions[em] || 0) + 1; if (p.auteur !== "moi") { S.encouragements++; sauver("encouragements"); } }
+    sauver("posts"); verifierBadges();
+    t.classList.toggle("active", p.mesReactions.includes(em));
+    const n = t.querySelector("span"); if (n) n.textContent = p.reactions[em] || 0;
+    return;
+  }
+  if (d.commentaires) { const b = $("#com-" + d.commentaires); b.style.display = b.style.display === "none" ? "flex" : "none"; b.querySelector("input")?.focus(); return; }
+  if (d.envoyerCom) {
+    const champ = $(`[data-champ-com="${d.envoyerCom}"]`), texte = champ.value.trim();
+    if (!texte) return champ.focus();
+    const p = S.posts.find(x => x.id === d.envoyerCom);
+    p.commentaires.push({ auteur: "moi", texte });
+    if (p.auteur !== "moi") { S.encouragements++; sauver("encouragements"); }
+    sauver("posts"); verifierBadges(); rafraichir();
+    $("#com-" + p.id).style.display = "flex"; return;
+  }
+  if (d.supprimerPost) {
+    if (!confirm("Supprimer cette publication ?")) return;
+    S.posts = S.posts.filter(p => p.id !== d.supprimerPost); sauver("posts"); return rafraichir();
+  }
+
+  if (d.choixInteret) {
+    const k = d.choixInteret;
+    interetsBrouillon = interetsBrouillon.includes(k) ? interetsBrouillon.filter(x => x !== k) : [...interetsBrouillon, k];
+    return ouvrirFeuille(htmlInterets());
+  }
+
+  switch (d.action) {
+    case "nouvelle-story":
+      Object.assign(brouillonStory, { texte: "", fond: 0, image: null }); return editeurStory();
+    case "photo-story":
+      if (brouillonStory.image) { brouillonStory.image = null; return editeurStory(); }
+      return $("#fichier-story").click();
+    case "publier-story": {
+      const texte = $("#texte-story").value.trim();
+      if (!texte && !brouillonStory.image) return $("#texte-story").focus();
+      S.stories.push({ id: id(), texte, fond: brouillonStory.fond, image: brouillonStory.image, date: Date.now() });
+      S.stories = mesStories(); // on supprime au passage les stories de plus de 24 h
+      if (!sauver("stories")) { S.stories.pop(); return; }
+      fermerFeuille(); toast(S.amis.length ? `Story publiée pour tes ${S.amis.length} ami·e(s) 🔥` : "Story publiée 🔥 Ajoute des amis pour qu'ils la voient");
+      return rafraichir();
+    }
+    case "fermer-story": return fermerStories();
+    case "story-suiv": LS.i++; return afficherStory();
+    case "story-prec": LS.i = Math.max(0, LS.i - 1); return afficherStory();
+    case "voir-amis": ongletFil = "amis"; return aller("communaute");
+    case "ajouter-image": return $("#fichier-image").click();
+    case "retirer-image": { const tx = $("#nouveau-post").value; brouillonImage = null; RENDUS.communaute(); $("#nouveau-post").value = tx; return; }
+    case "publier": {
+      const texte = $("#nouveau-post").value.trim();
+      if (!texte && !brouillonImage) return $("#nouveau-post").focus();
+      if (publier(texte, $("#post-defi").value, brouillonImage)) { brouillonImage = null; toast("Publié 🌿"); RENDUS.communaute(); }
+      return;
+    }
+    case "nouvel-objectif":
+      return ouvrirFeuille(`<h2>Nouvel objectif</h2><p class="doux petit" style="margin:4px 0 14px">Un objectif clair et réaliste, c'est déjà la moitié du chemin.</p>
+        <label class="etiquette">Mon objectif</label><input class="champ" id="obj-texte" maxlength="80" placeholder="Ex : courir 5 km sans m'arrêter">
+        <label class="etiquette" style="margin-top:14px">Type</label>
+        <div class="grille-2"><button class="interet active" data-type-obj="unique"><span>⭐</span>À atteindre</button><button class="interet" data-type-obj="quotidien"><span>🔁</span>Chaque jour</button></div>
+        <button class="btn large" style="margin-top:18px" data-action="creer-objectif">Ajouter</button>`);
+    case "creer-objectif": {
+      const texte = $("#obj-texte").value.trim(); if (!texte) return $("#obj-texte").focus();
+      const type = $("[data-type-obj].active").dataset.typeObj;
+      S.objectifs.push({ id: id(), texte, type, checks: {}, atteint: false }); sauver("objectifs");
+      fermerFeuille(); toast("Objectif ajouté 🎯"); return rafraichir();
+    }
+    case "mode-calme":
+      S.reglages.calme = !S.reglages.calme; sauver("reglages");
+      toast(S.reglages.calme ? "Mode calme activé 🍃" : "Mode calme désactivé"); return rafraichir();
+    case "modifier-profil":
+      return ouvrirFeuille(`<h2 style="margin-bottom:14px">Modifier le profil</h2>
+        <label class="etiquette">Pseudo</label><input class="champ" id="edit-pseudo" maxlength="20" value="${echapper(S.profil.pseudo)}">
+        <label class="etiquette" style="margin-top:12px">Bio</label><textarea class="champ" id="edit-bio" maxlength="120" placeholder="Ce qui te motive en ce moment…">${echapper(S.profil.bio || "")}</textarea>
+        <button class="btn large" style="margin-top:16px" data-action="sauver-profil">Enregistrer</button>`);
+    case "modifier-interets":
+      interetsBrouillon = [...mesInterets()];
+      return ouvrirFeuille(htmlInterets());
+    case "sauver-interets":
+      if (!interetsBrouillon.length) return toast("Choisis au moins un thème 🙂");
+      S.profil.interets = interetsBrouillon; sauver("profil"); fermerFeuille();
+      toast("Tes challenges sont mis à jour 🔥"); return rafraichir();
+    case "sauver-profil": {
+      const p = $("#edit-pseudo").value.trim(); if (!p) return $("#edit-pseudo").focus();
+      S.profil.pseudo = p; S.profil.bio = $("#edit-bio").value.trim(); sauver("profil"); fermerFeuille(); return rafraichir();
+    }
+    case "reinitialiser":
+      if (!confirm("Effacer définitivement toutes tes données ÉLAN sur cet appareil ? Cette action est irréversible.")) return;
+      Object.keys(localStorage).filter(k => k.startsWith("elan-")).forEach(k => localStorage.removeItem(k));
+      return location.reload();
+  }
+  if (d.typeObj) { $$("[data-type-obj]").forEach(b => b.classList.toggle("active", b === t)); }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.dataset?.champCom) $(`[data-envoyer-com="${e.target.dataset.champCom}"]`).click();
+});
+
+/* =====================================================================
+   PARTAGE SUR LES RÉSEAUX (image story 1080×1920)
+   ===================================================================== */
+function partagerProgression(pid) {
+  const p = S.parts.find(x => x.id === pid), c = defi(p.challenge), n = nbChecks(p), s = stats();
+  const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const x = cv.getContext("2d"), police = '"Segoe UI", system-ui, sans-serif';
+  const fond = x.createLinearGradient(0, 0, W, H);
+  fond.addColorStop(0, "#120a1c"); fond.addColorStop(.55, "#140a24"); fond.addColorStop(1, "#0a0c26");
+  x.fillStyle = fond; x.fillRect(0, 0, W, H);
+  x.fillStyle = "rgba(170,90,255,.16)";
+  x.beginPath(); x.arc(900, 260, 260, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "rgba(178,61,255,.18)"; x.beginPath(); x.arc(140, 1700, 220, 0, Math.PI * 2); x.fill();
+  const feu = x.createLinearGradient(0, 0, W, 0); feu.addColorStop(0, "#ff3dc8"); feu.addColorStop(.55, "#b23dff"); feu.addColorStop(1, "#4b6bff");
+  if ("letterSpacing" in x) x.letterSpacing = "16px";
+  x.fillText("ÉLAN", W / 2 + 8, 200);
+  if ("letterSpacing" in x) x.letterSpacing = "0px";
+  // anneau de progression
+  const cx = W / 2, cy = 720, r = 260, pct = Math.min(1, n / c.duree);
+  x.lineWidth = 46; x.lineCap = "round";
+  x.strokeStyle = "rgba(255,255,255,.1)"; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.stroke();
+  x.shadowColor = "#b23dff"; x.shadowBlur = 40; x.strokeStyle = feu; x.beginPath(); x.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(.01, pct)); x.stroke();
+  x.shadowBlur = 0; x.font = `140px ${police}`; x.fillText(c.emoji, cx, cy - 10);
+  x.fillStyle = "#ffffff"; x.font = `800 64px ${police}`; x.fillText(`${n}/${c.duree} jours`, cx, cy + 110);
+  // titre
+  x.font = `800 72px ${police}`;
+  const mots = c.titre.split(" "), lignes = []; let l = "";
+  for (const m of mots) { const e = l ? l + " " + m : m; if (x.measureText(e).width > 880 && l) { lignes.push(l); l = m; } else l = e; }
+  lignes.push(l);
+  lignes.forEach((t, i) => x.fillText(t, cx, 1160 + i * 90));
+  const y = 1160 + lignes.length * 90 + 30;
+  x.fillStyle = "#b9b3c9"; x.font = `600 44px ${police}`;
+  x.fillText(p.statut === "termine" ? "Challenge terminé 🏅" : `Jour ${n} : je continue 🌿`, cx, y);
+  x.fillStyle = "rgba(255,255,255,.08)"; x.beginPath(); x.roundRect(240, y + 80, 600, 120, 60); x.fill();
+  x.fillStyle = "#ffffff"; x.font = `700 46px ${police}`; x.fillText(`🔥 Série de ${s.serie} jour${s.serie > 1 ? "s" : ""}`, cx, y + 158);
+  x.fillStyle = feu; x.font = `600 40px ${police}`; x.fillText("Rejoins-moi sur ÉLAN ✦", cx, H - 140);
+
+  cv.toBlob(blob => {
+    const f = new File([blob], "elan-progression.png", { type: "image/png" }), url = URL.createObjectURL(blob);
+    const peutPartager = navigator.canShare && navigator.canShare({ files: [f] });
+    ouvrirFeuille(`<h2 style="margin-bottom:12px">Partager ma progression</h2>
+      <img src="${url}" alt="Aperçu" style="max-height:55vh;margin:0 auto;border-radius:18px;border:1px solid var(--bord)">
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+        ${peutPartager ? `<button class="btn large" id="btn-partage-natif">Partager sur TikTok, Insta, Snap…</button>` : ""}
+        <a class="btn ${peutPartager ? "contour" : "large"}" href="${url}" download="elan-progression.png">Télécharger l'image</a>
+        <p class="petit doux" style="text-align:center">Format story 1080×1920, prêt à poster.</p></div>`);
+    $("#btn-partage-natif")?.addEventListener("click", () => navigator.share({ files: [f], title: "Ma progression ÉLAN", text: `${c.titre} : ${n}/${c.duree} jours 🌿` }).catch(() => {}));
+  }, "image/png");
+}
+
+/* =====================================================================
+   ONBOARDING (16 ans minimum, pas d'âge maximum)
+   ===================================================================== */
+const onb = { etape: 0, pseudo: "", age: "", interets: [] };
+function rendreOnboarding() {
+  const o = $("#onboarding"), etapes = `<div class="etapes">${[0, 1, 2].map(i => `<i class="${i <= onb.etape ? "on" : ""}"></i>`).join("")}</div>`;
+  if (onb.etape === 0) o.innerHTML = `<div class="onb">
+      <div class="bulles"><span></span><span></span><span></span><em>🔥</em></div>
+      <div class="onb-logo">ÉLAN</div>
+      <h1 style="text-align:center;font-size:26px">Deviens ta meilleure version,<br>un jour à la fois.</h1>
+      <p class="doux" style="text-align:center">Des challenges pour prendre de bonnes habitudes, suivre tes progrès et avancer avec une communauté bienveillante.</p>
+      <button class="btn large" id="onb-suivant">Commencer</button>
+      <p class="petit doux" style="text-align:center">Accessible dès 16 ans</p></div>`;
+  if (onb.etape === 1) o.innerHTML = `<div class="onb">${etapes}
+      <h1>Faisons connaissance</h1>
+      <div><label class="etiquette">Ton pseudo</label><input class="champ" id="onb-pseudo" maxlength="20" placeholder="Ex : lea.go" value="${echapper(onb.pseudo)}"></div>
+      <div><label class="etiquette">Ton âge</label><input class="champ" id="onb-age" type="number" inputmode="numeric" min="10" max="120" placeholder="Ex : 19" value="${echapper(onb.age)}"></div>
+      <p class="petit" id="onb-erreur" style="color:#ff6b6b;min-height:20px"></p>
+      <button class="btn large" id="onb-suivant">Continuer</button></div>`;
+  if (onb.etape === 2) o.innerHTML = `<div class="onb">${etapes}
+      <h1>Qu'est-ce qui te motive ?</h1><p class="doux" style="margin-top:-8px">Choisis au moins un thème, on te proposera des challenges adaptés.</p>
+      <div class="interets">${Object.entries(CATEGORIES).map(([k, c]) => `<button class="interet ${onb.interets.includes(k) ? "active" : ""}" data-interet="${k}"><span>${c.emoji}</span>${c.nom}</button>`).join("")}</div>
+      <button class="btn large" id="onb-suivant" ${onb.interets.length ? "" : "disabled"}>C'est parti 🌿</button></div>`;
+  if (onb.etape === 9) o.innerHTML = `<div class="onb" style="text-align:center">
+      <div style="font-size:56px">🌱</div><h1>ÉLAN est accessible à partir de 16 ans</h1>
+      <p class="doux">Reviens nous voir pour tes 16 ans, on t'attend ! En attendant, prends soin de toi 🔥</p>
+      <button class="btn contour" id="onb-retour">Revenir</button></div>`;
+
+  $("#onb-suivant")?.addEventListener("click", () => {
+    if (onb.etape === 1) {
+      onb.pseudo = $("#onb-pseudo").value.trim(); onb.age = $("#onb-age").value;
+      const age = parseInt(onb.age, 10);
+      if (!onb.pseudo) return $("#onb-erreur").textContent = "Choisis un pseudo 🙂";
+      if (!age) return $("#onb-erreur").textContent = "Indique ton âge";
+      if (age > 120) return $("#onb-erreur").textContent = "Vérifie ton âge 🙂";
+      if (age < 16) { onb.etape = 9; return rendreOnboarding(); } // 16 ans minimum, pas d'âge maximum
+    }
+    if (onb.etape === 2) {
+      S.profil = { pseudo: onb.pseudo, age: parseInt(onb.age, 10), interets: onb.interets, bio: "" };
+      sauver("profil"); sauver("posts");
+      o.style.display = "none"; aller("aujourdhui");
+      return toast(`Bienvenue ${S.profil.pseudo} 🌿 Choisis ton premier challenge !`);
+    }
+    onb.etape++; rendreOnboarding();
+  });
+  $("#onb-retour")?.addEventListener("click", () => { onb.etape = 1; onb.age = ""; rendreOnboarding(); });
+  $$("[data-interet]").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.interet;
+    onb.interets = onb.interets.includes(k) ? onb.interets.filter(x => x !== k) : [...onb.interets, k];
+    rendreOnboarding();
+  }));
+  o.querySelector("input")?.focus();
+}
+
+/* =====================================================================
+   ÉCRAN DE LANCEMENT : message de motivation qui apparaît mot par mot
+   ===================================================================== */
+const MESSAGES_LANCEMENT = [
+  "Aujourd'hui, tu fais un pas de plus vers la meilleure version de toi.",
+  "Personne ne le fera à ta place. Allume ta flamme.",
+  "Chaque jour compte. Celui-ci aussi.",
+  "Tu es plus fort·e que tes excuses.",
+  "Petit à petit, tu deviens inarrêtable.",
+  "La discipline d'aujourd'hui, c'est la fierté de demain.",
+  "Ton futur toi te regarde. Rends-le fier."
+];
+(function lancement() {
+  const ecran = $("#lancement");
+  const message = MESSAGES_LANCEMENT[Math.floor(Math.random() * MESSAGES_LANCEMENT.length)];
+  $("#message-lancement").innerHTML = message.split(" ")
+    .map((m, i) => `<span style="animation-delay:${.6 + i * .09}s">${echapper(m)}</span>`).join(" ");
+  // étincelles qui montent du bas de l'écran
+  for (let i = 0; i < 22; i++) {
+    const e = document.createElement("i");
+    e.className = "etincelle";
+    e.style.cssText = `left:${Math.random() * 100}%;--dx:${(Math.random() - .5) * 120}px;animation-duration:${2 + Math.random() * 2.2}s;animation-delay:${Math.random() * 1.8}s;background:${["#ffb020", "#c77dff", "#b23dff", "#6c7bff"][i % 4]}`;
+    ecran.appendChild(e);
+  }
+  setTimeout(() => { document.body.classList.remove("en-lancement"); ecran.classList.add("part"); }, 3000);
+  setTimeout(() => ecran.remove(), 3700);
+})();
+
+/* =====================================================================
+   DÉMARRAGE
+   ===================================================================== */
+if (!S.profil) { $("#onboarding").style.display = "flex"; rendreOnboarding(); }
+else aller("aujourdhui");
+// Démo : les demandes envoyées avant de fermer le site sont acceptées à la réouverture
+S.demandesEnvoyees.slice().forEach(u => setTimeout(() => accepterDemandeEnvoyee(u), 4500));
+</script>
+</body>
+</html>
