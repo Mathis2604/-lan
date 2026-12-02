@@ -166,13 +166,45 @@
   /* ---------- Challenges ---------- */
   .grille-challenges { display: grid; grid-template-columns: 1fr; gap: 12px; }
   @media (min-width: 560px) { .grille-challenges { grid-template-columns: 1fr 1fr; } }
-  .challenge { text-align: left; display: flex; flex-direction: column; gap: 10px; padding: 16px; transition: transform .2s, box-shadow .2s; }
+  .challenge { text-align: left; display: flex; flex-direction: column; gap: 12px; padding: 12px; transition: transform .2s, box-shadow .2s, border-color .2s; }
   .challenge:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255, 61, 110, .18); border-color: rgba(255, 122, 61, .35); }
-  .challenge .vignette { height: 86px; border-radius: 16px; display: grid; place-items: center; font-size: 38px; position: relative; }
-  .challenge .vignette .tag { position: absolute; top: 8px; right: 8px; background: rgba(0, 0, 0, .5); color: #fff; }
-  .niveau { display: inline-flex; gap: 3px; }
-  .niveau i { width: 6px; height: 6px; border-radius: 50%; background: var(--bord); }
+  .challenge .vignette {
+    height: 86px; border-radius: 16px; position: relative; overflow: hidden;
+    display: flex; align-items: center; gap: 12px; padding: 0 14px;
+  }
+  .challenge .vignette::after { /* léger reflet en haut à droite */
+    content: ""; position: absolute; width: 120px; height: 120px; right: -40px; top: -50px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, .10), transparent 70%);
+  }
+  .challenge .bulle-emoji {
+    width: 54px; height: 54px; border-radius: 16px; flex-shrink: 0; display: grid; place-items: center;
+    font-size: 30px; background: rgba(0, 0, 0, .28); border: 1px solid rgba(255, 255, 255, .08);
+  }
+  .challenge .vignette .cat-nom { font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+  .challenge .vignette .duree-gros { font-size: 22px; font-weight: 800; letter-spacing: -.5px; line-height: 1.1; color: var(--texte); }
+  .challenge .vignette .duree-gros small { font-size: 13px; font-weight: 600; color: var(--doux); letter-spacing: 0; }
+  .challenge .vignette .tag { position: absolute; top: 10px; right: 10px; z-index: 1; background: rgba(0, 0, 0, .45); color: #fff; }
+  .challenge .corps { display: flex; flex-direction: column; gap: 8px; padding: 0 4px 4px; }
+  .challenge h3 { line-height: 1.3; }
+  .challenge .infos { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--doux); }
+  .challenge .infos > span { display: inline-flex; align-items: center; gap: 6px; }
+  .challenge .suivi { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 650; }
+  .challenge .suivi .mini-barre { flex: 1; margin-top: 0; height: 6px; }
+  /* Niveau : 3 barres de hauteur croissante */
+  .niveau { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+  .niveau i { width: 4px; border-radius: 2px; background: rgba(255, 255, 255, .16); }
+  .niveau i:nth-child(1) { height: 5px; } .niveau i:nth-child(2) { height: 8px; } .niveau i:nth-child(3) { height: 12px; }
   .niveau i.on { background: var(--texte); }
+  /* Filtres de la page Challenges */
+  .segments {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px;
+    background: var(--surface); border: 1px solid var(--bord); border-radius: 14px;
+  }
+  .segments button { padding: 8px 0; border-radius: 10px; font-size: 13px; font-weight: 650; color: var(--doux); transition: all .2s; }
+  .segments button.active { background: rgba(255, 255, 255, .09); color: var(--texte); }
+  .groupe-titre { display: flex; align-items: baseline; justify-content: space-between; margin: 6px 2px 10px; }
+  .groupe-titre h2 { display: flex; align-items: center; gap: 8px; }
+  .groupe-titre .pastille { width: 8px; height: 8px; border-radius: 50%; }
   .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; color: var(--doux); align-items: center; }
 
   /* ---------- Feuille (modale) ---------- */
@@ -592,7 +624,127 @@ const CHALLENGES = [
     action: "Journée de demain planifiée", conseils: ["3 tâches maximum, pas plus.", "Commence par la plus importante le matin.", "Coche-les au fur et à mesure : c'est satisfaisant."] },
   { id: "rangement", titre: "10 minutes de rangement", cat: "routine", duree: 7, niveau: 1, emoji: "🧹", participants: 1460,
     desc: "Ranger ta chambre ou ton espace de travail 10 minutes par jour.",
-    action: "10 min de rangement", conseils: ["Mets un minuteur et une playlist.", "Un espace rangé, c'est un esprit plus clair.", "Commence par ce qui se voit le plus."] }
+    action: "10 min de rangement", conseils: ["Mets un minuteur et une playlist.", "Un espace rangé, c'est un esprit plus clair.", "Commence par ce qui se voit le plus."] },
+
+  /* =====================================================================
+     DÉFIS AJOUTÉS : au moins 3 challenges Facile, 3 Moyen et 3 Difficile par thème
+     ===================================================================== */
+
+  /* ----- Santé & nutrition ----- */
+  { id: "sans-grignotage", titre: "21 jours sans grignoter", cat: "sante", duree: 21, niveau: 3, emoji: "🍪", participants: 1130,
+    desc: "Manger uniquement pendant les repas et un goûter prévu. Aucun grignotage entre les deux, même devant une série.",
+    action: "Aucun grignotage aujourd'hui", conseils: ["Mange assez aux repas : la faim entraîne le grignotage.", "Bois un verre d'eau quand l'envie arrive, elle passe souvent.", "Ne garde pas de paquets de biscuits à portée de main."] },
+  { id: "eau-seulement", titre: "30 jours : seulement de l'eau", cat: "sante", duree: 30, niveau: 3, emoji: "🫗", participants: 860,
+    desc: "Comme boissons : uniquement de l'eau, du lait ou des infusions sans sucre. Pas de jus, de soda, de thé glacé ni de boisson énergisante.",
+    action: "Seulement de l'eau (ou lait, infusion)", conseils: ["Aromatise ton eau avec du citron, de la menthe ou des fruits.", "L'eau pétillante aide pour l'envie de bulles.", "Commande une carafe d'eau au resto au lieu d'un soda."] },
+
+  /* ----- Sport ----- */
+  { id: "pompes", titre: "Pompes progressives", cat: "sport", duree: 21, niveau: 2, emoji: "🏋️", participants: 1870,
+    desc: "Commence à 5 pompes et ajoute 1 pompe chaque jour. Pompes sur les genoux acceptées au début.",
+    action: "Pompes du jour faites", conseils: ["Corps bien aligné, des épaules aux pieds.", "Descends lentement, remonte plus vite.", "Tu peux faire tes pompes en 2 ou 3 séries."] },
+  { id: "velo-marche", titre: "Trajets courts à pied ou à vélo", cat: "sport", duree: 21, niveau: 2, emoji: "🚲", participants: 1310,
+    desc: "Tous les trajets de moins de 2 km se font à pied, à vélo ou en trottinette, sans moteur.",
+    action: "Trajets courts faits sans moteur", conseils: ["Pars 10 minutes plus tôt pour ne pas être pressé·e.", "Prévois un K-way dans ton sac pour la pluie.", "Casque obligatoire à vélo, même pour 5 minutes."] },
+  { id: "course", titre: "Courir 30 minutes", cat: "sport", duree: 21, niveau: 3, emoji: "🏃", participants: 980,
+    desc: "Courir 30 minutes chaque jour. Alterner course et marche rapide est autorisé les premiers jours.",
+    action: "30 min de course", conseils: ["Cours à un rythme où tu peux encore parler.", "De bonnes chaussures évitent les douleurs.", "Échauffe-toi 5 minutes et étire-toi après."] },
+
+  /* ----- Détox digitale ----- */
+  { id: "tel-repas", titre: "Pas de téléphone à table", cat: "digital", duree: 14, niveau: 1, emoji: "🍽️", participants: 1720,
+    desc: "Pendant tous les repas, le téléphone reste dans une autre pièce ou retourné, en silencieux.",
+    action: "Repas sans téléphone", conseils: ["Propose le défi à toute la famille ou à tes potes.", "Profite-en pour vraiment savourer ce que tu manges.", "Pose ton téléphone avant de t'asseoir."] },
+  { id: "tri-numerique", titre: "Grand tri numérique", cat: "digital", duree: 7, niveau: 1, emoji: "🗂️", participants: 940,
+    desc: "Chaque jour, faire du tri : supprimer des applis inutiles, des photos en double, se désabonner de comptes qui ne t'apportent rien.",
+    action: "Tri numérique du jour fait", conseils: ["Commence par les applis que tu n'as pas ouvertes depuis un mois.", "Désabonne-toi des comptes qui te font te sentir mal.", "Libère de la place : ton téléphone ira aussi plus vite."] },
+  { id: "zero-scroll", titre: "Zéro scroll infini", cat: "digital", duree: 21, niveau: 3, emoji: "🛑", participants: 780,
+    desc: "Aucun format à scroll infini : ni TikTok, ni Reels, ni Shorts. Les messages et les vidéos choisies restent possibles.",
+    action: "Aucun scroll infini aujourd'hui", conseils: ["Supprime les applis concernées pour 3 semaines.", "Prépare une liste d'activités pour les moments d'ennui.", "Remarque à quel point ta concentration revient."] },
+  { id: "une-heure-ecran", titre: "1 heure d'écran maximum", cat: "digital", duree: 14, niveau: 3, emoji: "⌛", participants: 640,
+    desc: "Pas plus d'une heure par jour sur ton téléphone (hors appels, cours et travail).",
+    action: "Moins d'1 h d'écran", conseils: ["Active une limite de temps dans les réglages.", "Laisse ton téléphone dans ton sac quand tu es avec des gens.", "Garde une seule appli de messages sur l'écran d'accueil."] },
+
+  /* ----- Apprendre ----- */
+  { id: "flashcards", titre: "20 flashcards par jour", cat: "apprendre", duree: 21, niveau: 2, emoji: "🗃️", participants: 1150,
+    desc: "Réviser 20 cartes de mémorisation chaque jour : cours, vocabulaire, dates, formules…",
+    action: "20 flashcards révisées", conseils: ["Une question d'un côté, la réponse de l'autre, pas plus.", "Révise plus souvent les cartes que tu rates.", "Des applis gratuites font la répétition espacée pour toi."] },
+  { id: "cours-en-ligne", titre: "Suivre un cours en ligne", cat: "apprendre", duree: 30, niveau: 2, emoji: "💻", participants: 990,
+    desc: "Choisir un cours en ligne gratuit (code, design, finance, histoire…) et suivre une leçon par jour jusqu'au bout.",
+    action: "Leçon du jour suivie", conseils: ["Choisis un cours court : tu iras jusqu'au bout.", "Prends des notes à la main.", "Mets en pratique tout de suite ce que tu apprends."] },
+  { id: "livre-semaine", titre: "Un livre par semaine", cat: "apprendre", duree: 28, niveau: 3, emoji: "📚", participants: 610,
+    desc: "Finir 4 livres en 4 semaines, soit environ 40 pages par jour.",
+    action: "40 pages lues", conseils: ["Choisis des livres qui te passionnent vraiment.", "Lis dans les transports et avant de dormir.", "Les livres audio comptent aussi."] },
+  { id: "code-quotidien", titre: "1 heure de code par jour", cat: "apprendre", duree: 30, niveau: 3, emoji: "👩‍💻", participants: 720,
+    desc: "Programmer au moins une heure par jour et construire un petit projet de A à Z en 30 jours.",
+    action: "1 h de code", conseils: ["Choisis un projet concret : un site, un jeu, un bot.", "Bloqué·e ? Explique ton problème à voix haute.", "Publie ton projet à la fin pour le montrer."] },
+  { id: "immersion", titre: "Immersion en langue étrangère", cat: "apprendre", duree: 30, niveau: 3, emoji: "🗣️", participants: 830,
+    desc: "45 minutes par jour dans une langue étrangère et 5 phrases écrites ou dites à voix haute.",
+    action: "45 min + 5 phrases", conseils: ["Regarde tes séries sans sous-titres français.", "Parle tout·e seul·e : ça marche vraiment.", "Trouve un partenaire d'échange linguistique."] },
+
+  /* ----- Routine ----- */
+  { id: "routine-matin", titre: "Routine du matin", cat: "routine", duree: 21, niveau: 2, emoji: "☀️", participants: 1580,
+    desc: "Chaque matin, enchaîner les 3 mêmes habitudes : par exemple un verre d'eau, 5 minutes d'étirements et ton lit fait.",
+    action: "Routine du matin faite", conseils: ["Choisis 3 habitudes rapides, 15 minutes en tout.", "Toujours dans le même ordre.", "Prépare tout la veille."] },
+  { id: "lever-fixe", titre: "Même heure de lever, même le week-end", cat: "routine", duree: 30, niveau: 3, emoji: "⏰", participants: 690,
+    desc: "Se lever chaque jour à la même heure, week-ends et vacances compris.",
+    action: "Levé·e à l'heure fixe", conseils: ["Choisis une heure réaliste, pas trop tôt.", "La lumière du jour au réveil aide ton corps à s'adapter.", "Le week-end, fais une sieste courte plutôt que de traîner au lit."] },
+  { id: "douche-froide", titre: "Finir sa douche à l'eau froide", cat: "routine", duree: 21, niveau: 3, emoji: "🚿", participants: 740,
+    desc: "Terminer chaque douche par 30 secondes d'eau froide pour un réveil express.",
+    action: "30 s d'eau froide", conseils: ["Commence par 10 secondes sur les jambes.", "Respire lentement et profondément.", "En cas de problème de cœur ou de santé, demande d'abord l'avis d'un médecin."] },
+  { id: "tache-difficile", titre: "La tâche la plus dure avant midi", cat: "routine", duree: 21, niveau: 3, emoji: "🐸", participants: 820,
+    desc: "Chaque jour, faire en premier la tâche que tu as le plus envie de repousser.",
+    action: "Tâche difficile faite", conseils: ["Choisis-la la veille au soir.", "Découpe-la en petites étapes.", "Téléphone en mode avion pendant que tu la fais."] },
+
+  /* ----- Mental ----- */
+  { id: "zero-plainte", titre: "Zéro plainte", cat: "mental", duree: 14, niveau: 2, emoji: "🤐", participants: 1060,
+    desc: "Une journée entière sans te plaindre. Si tu craques, transforme la plainte en solution.",
+    action: "Journée sans plainte", conseils: ["« Il pleut » plutôt que « il pleut encore, c'est nul ».", "Exprimer un vrai problème à quelqu'un, ce n'est pas se plaindre.", "Note ce qui t'a fait craquer pour mieux comprendre."] },
+  { id: "nature", titre: "20 minutes dehors", cat: "mental", duree: 21, niveau: 2, emoji: "🌳", participants: 1390,
+    desc: "Passer au moins 20 minutes dehors chaque jour, idéalement dans un parc ou au calme.",
+    action: "20 min dehors", conseils: ["Sans écouteurs une fois de temps en temps.", "Profite de la pause de midi.", "Observe 3 détails que tu n'avais jamais remarqués."] },
+  { id: "meditation-20", titre: "20 minutes de méditation", cat: "mental", duree: 30, niveau: 3, emoji: "🧘", participants: 690,
+    desc: "Méditer 20 minutes chaque jour pendant un mois. Idéal après le défi des 5 minutes.",
+    action: "20 min de méditation", conseils: ["Toujours au même endroit, au même moment.", "Tu peux couper en 2 fois 10 minutes au début.", "Une méditation guidée aide les jours difficiles."] },
+  { id: "temps-seul", titre: "30 minutes avec toi-même", cat: "mental", duree: 21, niveau: 3, emoji: "🪞", participants: 560,
+    desc: "30 minutes par jour sans écran, sans musique, sans personne : marcher, réfléchir, écrire, rêvasser.",
+    action: "30 min seul·e sans écran", conseils: ["Les premières fois, l'ennui est normal : laisse-le passer.", "Garde un carnet pour noter tes idées.", "C'est souvent là que viennent les meilleures idées."] },
+
+  /* ----- Encore plus de défis (2 par thème) ----- */
+  { id: "legumes-midi", titre: "Des légumes à chaque repas", cat: "sante", duree: 14, niveau: 1, emoji: "🥕", participants: 1560,
+    desc: "Mettre au moins une portion de légumes dans ton assiette à chaque déjeuner et dîner.",
+    action: "Légumes à chaque repas", conseils: ["Les légumes surgelés sont aussi bons et plus rapides.", "Ajoute-les dans ce que tu aimes déjà : pâtes, pizza maison, omelette.", "Essaie un légume nouveau chaque semaine."] },
+  { id: "gouter-sain", titre: "Goûter sans produits industriels", cat: "sante", duree: 21, niveau: 2, emoji: "🍎", participants: 1240,
+    desc: "Remplacer les gâteaux et barres industrielles du goûter par un fruit, un yaourt, des oléagineux ou une tartine.",
+    action: "Goûter sain pris", conseils: ["Prépare ton goûter le matin pour ne pas craquer au distributeur.", "Pomme + quelques amandes : simple et rassasiant.", "Le chocolat noir, un ou deux carrés, c'est permis."] },
+  { id: "abdos", titre: "5 minutes d'abdos", cat: "sport", duree: 14, niveau: 1, emoji: "🔥", participants: 2050,
+    desc: "Une petite séance de 5 minutes d'abdos chaque jour : crunchs, gainage, relevés de jambes.",
+    action: "5 min d'abdos", conseils: ["Suis une vidéo de 5 minutes pour ne pas réfléchir.", "Expire quand tu contractes.", "Mieux vaut lent et contrôlé que rapide."] },
+  { id: "corde", titre: "Corde à sauter", cat: "sport", duree: 21, niveau: 2, emoji: "🪢", participants: 870,
+    desc: "Sauter à la corde 10 minutes par jour, en enchaînant des séries courtes avec des pauses.",
+    action: "10 min de corde à sauter", conseils: ["Saute sur la pointe des pieds, genoux souples.", "Commence par 30 secondes de saut, 30 secondes de pause.", "Choisis une corde à ta taille."] },
+  { id: "musique-sans-ecran", titre: "Musique sans écran", cat: "digital", duree: 7, niveau: 1, emoji: "🎶", participants: 760,
+    desc: "Écouter de la musique ou un podcast 20 minutes sans rien regarder : allongé·e, en marchant, en dessinant.",
+    action: "20 min d'écoute sans écran", conseils: ["Lance une playlist puis retourne ton téléphone.", "Ferme les yeux et écoute vraiment.", "Parfait pour se détendre avant de dormir."] },
+  { id: "chambre-sans-tel", titre: "Chambre sans téléphone", cat: "digital", duree: 21, niveau: 2, emoji: "🚪", participants: 1080,
+    desc: "Le téléphone dort en dehors de ta chambre toutes les nuits.",
+    action: "Téléphone hors de la chambre", conseils: ["Installe un chargeur dans le salon ou la cuisine.", "Achète un petit réveil pas cher.", "Tu t'endormiras plus vite, promis."] },
+  { id: "resume-jour", titre: "Résumer ce que tu as appris", cat: "apprendre", duree: 14, niveau: 1, emoji: "📝", participants: 1190,
+    desc: "Chaque soir, écrire en 3 lignes ce que tu as appris dans la journée : en cours, dans une vidéo, dans une discussion.",
+    action: "3 lignes de résumé écrites", conseils: ["Une seule note dans ton téléphone suffit.", "Même une petite chose compte.", "Relis tout à la fin : tu seras surpris·e."] },
+  { id: "documentaire", titre: "Un documentaire par semaine", cat: "apprendre", duree: 28, niveau: 2, emoji: "🎬", participants: 940,
+    desc: "Regarder un documentaire par semaine et prendre 10 minutes par jour pour approfondir le sujet.",
+    action: "10 min sur le sujet de la semaine", conseils: ["Varie les sujets : science, histoire, nature, société.", "Cherche un article ou une vidéo sur ce qui t'a marqué.", "Parles-en autour de toi pour mieux retenir."] },
+  { id: "eau-reveil", titre: "Un grand verre d'eau au réveil", cat: "routine", duree: 7, niveau: 1, emoji: "🥛", participants: 2310,
+    desc: "Boire un grand verre d'eau dès le réveil, avant tout le reste.",
+    action: "Verre d'eau bu au réveil", conseils: ["Prépare le verre sur ta table de nuit la veille.", "C'est la plus simple des habitudes à ajouter.", "Enchaîne avec une autre habitude du matin."] },
+  { id: "soir-prepare", titre: "Préparer ses affaires la veille", cat: "routine", duree: 21, niveau: 2, emoji: "🎒", participants: 1120,
+    desc: "Chaque soir, préparer ton sac, tes vêtements et ce dont tu as besoin pour le lendemain.",
+    action: "Affaires prêtes pour demain", conseils: ["5 minutes suffisent, juste après le dîner.", "Fais une liste fixe à cocher.", "Des matins plus calmes, c'est une journée plus sereine."] },
+  { id: "pensee-positive", titre: "Remplacer une pensée négative", cat: "mental", duree: 14, niveau: 2, emoji: "🌈", participants: 1270,
+    desc: "Chaque jour, repérer une pensée négative sur toi et l'écrire de façon plus juste et bienveillante.",
+    action: "Une pensée reformulée", conseils: ["« Je suis nul·le » devient « je n'ai pas encore réussi ».", "Parle-toi comme tu parlerais à ton meilleur ami.", "Si les pensées négatives sont trop lourdes, parles-en à quelqu'un de confiance."] },
+  { id: "acte-gentil", titre: "Un acte de gentillesse par jour", cat: "mental", duree: 14, niveau: 1, emoji: "🤝", participants: 1650,
+    desc: "Faire chaque jour un petit geste gentil pour quelqu'un : aider, tenir la porte, envoyer un message sympa.",
+    action: "Acte de gentillesse fait", conseils: ["Les petits gestes comptent autant que les grands.", "Pas besoin que ça se voie.", "Remarque comment tu te sens après."] }
 ];
 
 const CITATIONS = [
@@ -866,14 +1018,23 @@ function carteChallenge(c) {
   const cat = CATEGORIES[c.cat];
   const part = S.parts.find(p => p.challenge === c.id && p.statut === "actif");
   const fait = S.parts.some(p => p.challenge === c.id && p.statut === "termine");
+  const niveau = `<span class="niveau">${[1, 2, 3].map(i => `<i class="${i <= c.niveau ? "on" : ""}"></i>`).join("")}</span>`;
+  // Ligne du bas : progression si en cours, badge si terminé, sinon niveau + participants
+  const bas = part
+    ? `<div class="suivi" style="color:${cat.c}"><span>En cours</span>
+        <div class="mini-barre"><span style="width:${nbChecks(part) / c.duree * 100}%;background:${cat.c}"></span></div>
+        <span style="color:var(--texte)">${nbChecks(part)}/${c.duree}</span></div>`
+    : `<div class="infos"><span>${niveau} ${NIVEAUX[c.niveau]}</span>
+        ${fait ? `<span class="tag" style="background:var(--miel-clair);color:#ffcf8a">🏅 Terminé</span>`
+          : `<span>${S.reglages.calme ? "Rejoins la communauté" : `👥 ${fmt(c.participants)}`}</span>`}</div>`;
   return `<button class="carte challenge" data-ouvrir-defi="${c.id}">
-    <div class="vignette" style="background:${cat.cc}">${c.emoji}${c.collectif ? `<span class="tag">🌍 Collectif</span>` : ""}</div>
-    <h3>${echapper(c.titre)}</h3>
-    <div class="meta"><span>${cat.emoji} ${cat.nom}</span><span>${c.duree} jours</span>
-      <span class="niveau" title="${NIVEAUX[c.niveau]}">${[1, 2, 3].map(i => `<i class="${i <= c.niveau ? "on" : ""}"></i>`).join("")}</span></div>
-    ${part ? `<span class="tag" style="background:var(--sauge-clair);color:var(--sauge);align-self:flex-start">En cours · ${nbChecks(part)}/${c.duree}</span>`
-      : fait ? `<span class="tag" style="background:var(--miel-clair);color:#ffcf8a;align-self:flex-start">🏅 Terminé</span>`
-      : `<span class="petit doux">${S.reglages.calme ? "Rejoins la communauté" : `${fmt(c.participants)} participant·es`}</span>`}
+    <div class="vignette" style="background:${cat.cc}">
+      <span class="bulle-emoji">${c.emoji}</span>
+      <div><div class="cat-nom" style="color:${cat.c}">${cat.emoji} ${cat.nom}</div>
+        <div class="duree-gros">${c.duree} <small>jours</small></div></div>
+      ${c.collectif ? `<span class="tag">🌍 Collectif</span>` : ""}
+    </div>
+    <div class="corps"><h3>${echapper(c.titre)}</h3>${bas}</div>
   </button>`;
 }
 // Seules les catégories choisies à l'inscription (ou dans le profil) sont proposées
@@ -891,20 +1052,34 @@ RENDUS.challenges = () => {
   const ordreCat = Object.keys(CATEGORIES);
   const liste = CHALLENGES.filter(c => pourMoi(c) && (filtreCat === "tous" || c.cat === filtreCat) && (!filtreNiveau || c.niveau === filtreNiveau))
     .sort((a, b) => ordreCat.indexOf(a.cat) - ordreCat.indexOf(b.cat) || a.niveau - b.niveau);
+  const enCours = c => S.parts.some(p => p.challenge === c.id && p.statut === "actif");
+  const grille = l => `<div class="grille-challenges">${l.map(carteChallenge).join("")}</div>`;
+  const titreGroupe = (pastille, titre, n) => `<div class="groupe-titre">
+      <h2><span class="pastille" style="background:${pastille}"></span>${titre}</h2>
+      <span class="petit doux">${n} challenge${n > 1 ? "s" : ""}</span></div>`;
+  // Les challenges en cours d'abord, puis le reste rangé par thème
+  const actifs = liste.filter(enCours), autres = liste.filter(c => !enCours(c));
+  const groupes = ordreCat.filter(k => autres.some(c => c.cat === k))
+    .map(k => ({ k, l: autres.filter(c => c.cat === k) }));
+  const contenu = !liste.length
+    ? `<div class="vide carte"><div class="emoji">🔍</div>Aucun challenge avec ces filtres.</div>`
+    : `${actifs.length ? `<div>${titreGroupe("var(--feu)", "En cours", actifs.length)}${grille(actifs)}</div>` : ""}
+       ${groupes.map(g => `<div>${titreGroupe(CATEGORIES[g.k].c, `${CATEGORIES[g.k].emoji} ${CATEGORIES[g.k].nom}`, g.l.length)}${grille(g.l)}</div>`).join("")}`;
+
   $("#page-challenges").innerHTML = `
-    <div class="entete-page"><div><div class="sur-titre">Sélectionnés pour toi</div><h1>Challenges</h1></div></div>
-    <div class="entre" style="margin-top:-8px;align-items:flex-start">
-      <p class="doux">Les défis qui correspondent à tes centres d'intérêt : ${interets.map(k => CATEGORIES[k].emoji + " " + CATEGORIES[k].nom).join(", ")}.</p>
-      <button class="btn clair petit" style="flex-shrink:0" data-action="modifier-interets">Modifier</button>
+    <div class="entete-page">
+      <div><div class="sur-titre">Sélectionnés pour toi</div><h1>Challenges</h1></div>
+      <button class="btn clair petit" style="flex-shrink:0" data-action="modifier-interets">⚙️ Mes thèmes</button>
     </div>
     ${interets.length > 1 ? `<div class="puces">
-      <button class="puce ${filtreCat === "tous" ? "active" : ""}" data-cat="tous">Pour toi</button>
+      <button class="puce ${filtreCat === "tous" ? "active" : ""}" data-cat="tous">✨ Tout</button>
       ${interets.map(k => `<button class="puce ${filtreCat === k ? "active" : ""}" data-cat="${k}">${CATEGORIES[k].emoji} ${CATEGORIES[k].nom}</button>`).join("")}
     </div>` : ""}
-    <div class="puces">
-      ${["Tous niveaux", "Facile", "Moyen", "Difficile"].map((n, i) => `<button class="puce ${filtreNiveau === i ? "active" : ""}" data-niveau="${i}">${n}</button>`).join("")}
+    <div class="segments">
+      ${["Tous", "Facile", "Moyen", "Difficile"].map((n, i) => `<button class="${filtreNiveau === i ? "active" : ""}" data-niveau="${i}">${n}</button>`).join("")}
     </div>
-    <div class="grille-challenges">${liste.map(carteChallenge).join("") || `<div class="vide carte">Aucun challenge avec ces filtres.</div>`}</div>
+    <p class="petit doux" style="margin:-4px 2px 0">${liste.length} challenge${liste.length > 1 ? "s" : ""} pour toi</p>
+    ${contenu}
   `;
 };
 
