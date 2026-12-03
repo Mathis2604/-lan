@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0809">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="ÉLAN — challenges, habitudes et communauté bienveillante, dès 16 ans.">
+<meta name="description" content="ÉLAN — challenges, habitudes et rencontres entre membres vérifiés, dès 18 ans.">
 <title>ÉLAN — deviens ta meilleure version</title>
 <style>
   /* Palette « feu » sur fond noir. Les noms de variables d'origine sont gardés :
@@ -100,15 +100,16 @@
   /* ---------- Navigation ---------- */
   nav.barre {
     position: fixed; z-index: 40; left: 50%; bottom: 14px; transform: translateX(-50%);
-    width: calc(100% - 28px); max-width: 520px; display: grid; grid-template-columns: repeat(5, 1fr);
+    width: calc(100% - 20px); max-width: 560px; display: grid; grid-template-columns: repeat(5, 1fr);
     padding: 6px; background: rgba(22, 17, 19, .86); backdrop-filter: blur(18px);
     border: 1px solid var(--bord); border-radius: 26px; box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
   }
   nav.barre button {
     display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0;
-    border-radius: 20px; font-size: 11px; font-weight: 650; color: var(--doux); transition: all .2s;
+    border-radius: 20px; font-size: 10.5px; font-weight: 650; color: var(--doux); transition: all .2s;
+    min-width: 0; white-space: nowrap; letter-spacing: -.2px; overflow: hidden;
   }
-  nav.barre button svg { width: 22px; height: 22px; }
+  nav.barre button svg { width: 22px; height: 22px; flex-shrink: 0; }
   nav.barre button.active { color: #fff; background: var(--feu); }
   .logo-nav { display: none; }
 
@@ -278,6 +279,77 @@
   .commentaire { font-size: 14px; background: var(--fond); padding: 8px 12px; border-radius: 14px; }
   .commentaire b { margin-right: 6px; }
   .bandeau { font-size: 13px; padding: 10px 14px; border-radius: 14px; background: var(--miel-clair); color: #ffcf8a; }
+
+  /* ---------- Rencontres ---------- */
+  .rencontre-intro { text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+  .rencontre-intro .gros-emoji { font-size: 44px; }
+  .zone { display: flex; flex-direction: column; gap: 12px; }
+  .profil-r { display: flex; flex-direction: column; gap: 12px; }
+  .profil-r .tete { display: flex; align-items: center; gap: 12px; }
+  .profil-r .tete .avatar { width: 50px; height: 50px; font-size: 18px; }
+  .compat {
+    flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-width: 58px; padding: 6px 8px; border-radius: 14px; background: var(--sauge-clair); color: var(--sauge); line-height: 1.1;
+  }
+  .compat b { font-size: 18px; font-weight: 800; }
+  .compat small { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+  .compat.zero { background: rgba(255, 255, 255, .06); color: var(--doux); }
+  .chips-defis { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip-defi {
+    display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 650;
+    background: rgba(255, 255, 255, .06); color: var(--doux); max-width: 100%;
+  }
+  .chip-defi.commun { background: var(--feu); color: #fff; }
+  .chip-defi.conseil { background: var(--miel-clair); color: #ffcf8a; }
+  .profil-r .actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
+  .profil-r .actions .btn { padding: 10px 12px; font-size: 13px; }
+  .segments.six { grid-template-columns: repeat(3, 1fr); }
+  .segments.six button { font-size: 12.5px; }
+  .avatar-r {
+    width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; overflow: hidden;
+    font-weight: 750; font-size: 20px; color: var(--texte); box-shadow: 0 0 0 2px var(--fond), 0 0 0 4px rgba(255, 122, 61, .55);
+  }
+  .avatar-r img { width: 100%; height: 100%; object-fit: cover; }
+  .avatar-r.grand { width: 96px; height: 96px; font-size: 36px; margin: 0 auto; }
+  /* Pastille d'affinité : anneau qui se remplit selon le % */
+  .affinite {
+    --p: 50; flex-shrink: 0; width: 62px; height: 62px; border-radius: 50%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; line-height: 1;
+    background: radial-gradient(closest-side, var(--surface) 78%, transparent 80%),
+                conic-gradient(#ff7a3d calc(var(--p) * 1%), rgba(255, 255, 255, .08) 0);
+  }
+  .affinite b { font-size: 16px; font-weight: 800; }
+  .affinite small { font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--doux); margin-top: 2px; }
+  .affinite.grande { width: 78px; height: 78px; }
+  .affinite.grande b { font-size: 20px; }
+  .explication { font-size: 13.5px; font-weight: 600; color: #ffcf8a; }
+  .liste-points { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; font-size: 14px; }
+  .liste-points li::before { content: "✓ "; color: var(--sauge); font-weight: 800; }
+  /* ---------- Questionnaire d'affinités ---------- */
+  .questionnaire { display: flex; flex-direction: column; gap: 18px; min-height: calc(100vh - 190px); }
+  .q-haut { display: flex; align-items: center; gap: 12px; }
+  .q-retour { width: 38px; height: 38px; border-radius: 50%; background: var(--surface); border: 1px solid var(--bord); font-size: 18px; flex-shrink: 0; }
+  .q-progression { flex: 1; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+  .q-progression span { display: block; height: 100%; background: var(--feu); border-radius: 6px; transition: width .35s; }
+  .q-corps { display: flex; flex-direction: column; gap: 14px; animation: qEntree .3s ease; }
+  @keyframes qEntree { from { opacity: 0; transform: translateX(16px); } }
+  .q-section {
+    align-self: flex-start; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: rgba(255, 122, 61, .14); color: #ffb38a;
+  }
+  .q-titre { font-size: 26px; line-height: 1.15; letter-spacing: -.6px; }
+  .q-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .q-options.un { grid-template-columns: 1fr; }
+  .q-option {
+    display: flex; align-items: center; gap: 10px; text-align: left; padding: 13px 14px; border-radius: 16px;
+    background: var(--surface); border: 1.5px solid var(--bord); font-size: 14.5px; font-weight: 650; transition: all .15s;
+  }
+  .q-option span { font-size: 20px; line-height: 1; }
+  .q-option:active { transform: scale(.97); }
+  .q-option.active { border-color: #ff7a3d; background: rgba(255, 122, 61, .14); }
+  .q-photo { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 10px 0; }
+  .q-bas { margin-top: auto; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
+  .q-bas .btn { padding: 14px; }
   .apercu-image { position: relative; margin-top: 10px; border-radius: 14px; overflow: hidden; max-height: 240px; }
   .apercu-image button { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; }
 
@@ -356,6 +428,142 @@
   .fonds-story button.active { border-color: #fff; }
   .apercu-story { height: 220px; border-radius: 18px; display: grid; place-items: center; padding: 20px; text-align: center; color: #fff; font-weight: 800; font-size: 20px; position: relative; overflow: hidden; }
   .apercu-story img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------- Messages ---------- */
+  /* Liste des discussions */
+  .msg-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 2px; }
+  .msg-tete h1 { display: flex; align-items: center; gap: 6px; }
+  .icone-rond {
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
+    background: var(--surface); border: 1px solid var(--bord); color: var(--texte);
+  }
+  .icone-rond svg { width: 20px; height: 20px; }
+  .recherche-msg {
+    display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 14px;
+    background: var(--surface); border: 1px solid var(--bord); color: var(--doux);
+  }
+  .recherche-msg input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: var(--texte); font: inherit; font-size: 15px; }
+  .rangee-amis { display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: none; }
+  .rangee-amis::-webkit-scrollbar { display: none; }
+  .ami-rond { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 68px; flex-shrink: 0; font-size: 12px; color: var(--doux); }
+  .ami-rond span.nom { max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pp { position: relative; flex-shrink: 0; display: inline-grid; }
+  .pp .avatar { width: 56px; height: 56px; font-size: 20px; }
+  .pp.grand .avatar { width: 64px; height: 64px; font-size: 24px; }
+  .pp.petit .avatar { width: 28px; height: 28px; font-size: 11px; }
+  .pp.anneau { padding: 2.5px; border-radius: 50%; background: var(--feu); }
+  .pp.anneau .avatar { border: 2.5px solid var(--fond); }
+  .pp .en-ligne { position: absolute; right: 1px; bottom: 1px; width: 15px; height: 15px; border-radius: 50%; background: #3ddc84; border: 3px solid var(--fond); }
+  .pp.petit .en-ligne { width: 10px; height: 10px; border-width: 2px; right: -1px; bottom: -1px; }
+  .titre-liste { display: flex; justify-content: space-between; align-items: baseline; margin: 2px 2px -4px; }
+  .titre-liste b { font-size: 16px; }
+  .convs { display: flex; flex-direction: column; margin: 0 -6px; }
+  .conv-ligne { position: relative; display: flex; align-items: center; border-radius: 16px; transition: background .15s; }
+  .conv-ligne:hover { background: rgba(255, 255, 255, .03); }
+  .conv { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; text-align: left; padding: 9px 6px; }
+  .conv .texte { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .conv .texte b { font-weight: 600; font-size: 15px; }
+  .conv .apercu { font-size: 13.5px; color: var(--doux); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .conv.non-lu .texte b, .conv.non-lu .apercu { color: var(--texte); font-weight: 750; }
+  .point-non-lu { width: 9px; height: 9px; border-radius: 50%; background: #ff5b7f; flex-shrink: 0; margin-right: 4px; }
+  .conv-menu { width: 36px; height: 36px; border-radius: 50%; color: var(--doux); font-size: 20px; line-height: 1; flex-shrink: 0; }
+  .conv-menu:hover { background: rgba(255, 255, 255, .06); color: var(--texte); }
+  .action-feuille { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: var(--fond); margin-top: 14px; }
+  .action-feuille button { padding: 15px; font-size: 15px; font-weight: 650; text-align: center; }
+  .action-feuille button + button { border-top: 1px solid var(--bord); }
+  .action-feuille .danger { color: #ff5b7f; }
+
+  /* Discussion */
+  .discussion-tete {
+    position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 10px 0;
+    margin: -4px -2px 0; background: rgba(12, 9, 10, .88); backdrop-filter: blur(16px); border-bottom: 1px solid var(--bord);
+  }
+  .discussion-tete .retour { width: 34px; height: 34px; font-size: 22px; flex-shrink: 0; }
+  .discussion-tete .qui { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; text-align: left; }
+  .discussion-tete .qui b { display: block; font-size: 15.5px; }
+  .discussion-tete .qui small { font-size: 12px; color: var(--doux); }
+  .intro-conv { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 22px 0 18px; text-align: center; }
+  .intro-conv .pp .avatar { width: 88px; height: 88px; font-size: 34px; }
+  .intro-conv h2 { margin-top: 8px; }
+  .fil-messages { display: flex; flex-direction: column; gap: 2px; padding: 4px 0 10px; min-height: calc(100vh - 290px); }
+  .ligne-msg { display: flex; align-items: flex-end; gap: 8px; }
+  .ligne-msg.moi { justify-content: flex-end; }
+  .ligne-msg .place-pp { width: 28px; flex-shrink: 0; }
+  .bulle {
+    position: relative; max-width: 74%; padding: 9px 14px; border-radius: 22px; font-size: 15px; line-height: 1.35;
+    white-space: pre-wrap; word-wrap: break-word; background: #26201f; user-select: none; -webkit-user-select: none;
+  }
+  .ligne-msg.moi .bulle { background: linear-gradient(135deg, #ff7a3d, #ff3d6e 55%, #b84dff); color: #fff; }
+  /* coins arrondis comme une suite de messages */
+  .ligne-msg.lui.suite-avant .bulle { border-top-left-radius: 6px; }
+  .ligne-msg.lui.suite-apres .bulle { border-bottom-left-radius: 6px; }
+  .ligne-msg.moi.suite-avant .bulle { border-top-right-radius: 6px; }
+  .ligne-msg.moi.suite-apres .bulle { border-bottom-right-radius: 6px; }
+  .ligne-msg:not(.suite-avant) { margin-top: 8px; }
+  .bulle.emoji-seul { background: none !important; font-size: 40px; padding: 0 4px; }
+  .bulle .coeur {
+    position: absolute; bottom: -10px; font-size: 12px; padding: 1px 5px; border-radius: 10px;
+    background: #26201f; border: 2px solid var(--fond); animation: pop .3s;
+  }
+  .ligne-msg.lui .bulle .coeur { right: 6px; } .ligne-msg.moi .bulle .coeur { left: 6px; }
+  .ligne-msg.a-coeur { margin-bottom: 12px; }
+  @keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.3); } }
+  .heure-sep { align-self: center; font-size: 11.5px; font-weight: 600; color: var(--doux); padding: 14px 0 6px; }
+  .vu { align-self: flex-end; font-size: 11.5px; color: var(--doux); padding: 3px 4px 0; }
+  .ecrit { display: inline-flex; gap: 4px; padding: 13px 14px; border-radius: 22px; background: #26201f; }
+  .ecrit i { width: 7px; height: 7px; border-radius: 50%; background: var(--doux); animation: points 1.2s infinite; }
+  .ecrit i:nth-child(2) { animation-delay: .15s; } .ecrit i:nth-child(3) { animation-delay: .3s; }
+  @keyframes points { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+  .zone-saisie {
+    position: sticky; bottom: 92px; display: flex; align-items: center; gap: 6px; padding: 5px 5px 5px 6px; border-radius: 26px;
+    background: rgba(26, 21, 22, .95); backdrop-filter: blur(14px); border: 1px solid var(--bord);
+  }
+  .zone-saisie .camera { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--feu); color: #fff; flex-shrink: 0; }
+  .zone-saisie .camera svg { width: 18px; height: 18px; }
+  .zone-saisie input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: var(--texte); font: inherit; font-size: 15px; padding: 6px 4px; }
+  .zone-saisie .envoyer { font-weight: 750; color: #ff8a5c; padding: 0 12px; display: none; }
+  .zone-saisie .rapide { font-size: 22px; padding: 0 6px; }
+  .zone-saisie.a-texte .envoyer { display: block; }
+  .zone-saisie.a-texte .rapide { display: none; }
+  .astuce-msg { text-align: center; font-size: 11.5px; color: var(--doux); padding: 4px 0 8px; }
+  @media (min-width: 900px) { .zone-saisie { bottom: 16px; } }
+
+  /* ---------- Vérification d'identité ---------- */
+  .grille-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grille-photos.un { grid-template-columns: 1fr; }
+  .photo-verif {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    min-height: 150px; padding: 12px; border-radius: 18px; border: 2px dashed var(--bord); background: var(--fond); overflow: hidden;
+  }
+  .photo-verif img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; }
+  .photo-verif b, .photo-verif small, .photo-verif span { position: relative; }
+  .photo-verif small { font-size: 11.5px; color: var(--doux); }
+  .photo-verif.ok { border-style: solid; border-color: #3ddc84; }
+  .roue-verif { width: 54px; height: 54px; margin: 0 auto; border-radius: 50%; border: 5px solid rgba(255, 255, 255, .1); border-top-color: #ff7a3d; animation: tourne .9s linear infinite; }
+  @keyframes tourne { to { transform: rotate(360deg); } }
+  .badge-verifie { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 750; background: rgba(61, 220, 132, .14); color: #3ddc84; vertical-align: middle; }
+
+  /* ---------- Paramètres ---------- */
+  .param-tete { display: flex; align-items: center; gap: 12px; margin: 4px 0 2px; }
+  .param-tete .icone-rond { font-size: 24px; line-height: 1; }
+  .param-tete h1 { font-size: 26px; }
+  .param-liste { padding: 6px 0; display: flex; flex-direction: column; }
+  .param-liste button { display: flex; align-items: center; gap: 14px; padding: 14px 18px; width: 100%; }
+  .param-liste button + button { border-top: 1px solid var(--bord); }
+  .param-emoji { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 19px; background: rgba(255, 255, 255, .06); flex-shrink: 0; }
+  .param-groupe { display: flex; flex-direction: column; gap: 12px; }
+  .param-info { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--bord); font-size: 15px; }
+  .param-ligne { gap: 14px; }
+  .param-ligne p { margin-top: 2px; }
+  .param-raccourci { display: flex; align-items: center; gap: 14px; width: 100%; }
+  .param-icone { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--feu); color: #fff; flex-shrink: 0; }
+  .param-icone svg, .icone-rond svg { width: 20px; height: 20px; }
+  .resume-zone {
+    display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; border-radius: 18px; text-align: left;
+    background: var(--surface); border: 1px solid var(--bord); font-size: 14px;
+  }
+  .resume-zone .reglages { margin-left: auto; display: flex; align-items: center; gap: 6px; color: #ff8a5c; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+  .resume-zone .reglages svg { width: 18px; height: 18px; }
 
   /* ---------- Amis & confidentialité ---------- */
   .notif { position: absolute; top: 4px; right: calc(50% - 20px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #ff3d6e; color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
@@ -465,12 +673,12 @@
   <button data-page="challenges">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4M4 4h12l-2 4 2 4H4"/></svg>
     Challenges</button>
-  <button data-page="communaute">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.3 0 4 1.5 4.6 4"/></svg>
-    Communauté</button>
-  <button data-page="progres">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16v-4M11 16V8M16 16v-6M21 16V5"/></svg>
-    Progrès</button>
+  <button data-page="rencontres">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3.2"/><circle cx="16" cy="9" r="3.2"/><path d="M2.5 19c.6-3 3-4.8 5.5-4.8 1.6 0 3 .6 4 1.7 1-1.1 2.4-1.7 4-1.7 2.5 0 4.9 1.8 5.5 4.8"/></svg>
+    Rencontres</button>
+  <button data-page="messages">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+    Messages</button>
   <button data-page="profil">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
     Profil</button>
@@ -481,20 +689,19 @@
   <section class="page active" id="page-aujourdhui"></section>
   <!-- ======================= CHALLENGES ======================= -->
   <section class="page" id="page-challenges"></section>
-  <!-- ======================= COMMUNAUTÉ ======================= -->
-  <section class="page" id="page-communaute"></section>
-  <!-- ======================= PROGRÈS ======================= -->
-  <section class="page" id="page-progres"></section>
+  <!-- ======================= RENCONTRES ======================= -->
+  <section class="page" id="page-rencontres"></section>
+  <!-- ======================= MESSAGES ======================= -->
+  <section class="page" id="page-messages"></section>
   <!-- ======================= PROFIL ======================= -->
   <section class="page" id="page-profil"></section>
+  <!-- ======================= PARAMÈTRES ======================= -->
+  <section class="page" id="page-parametres"></section>
 </main>
 
 <div class="voile" id="voile"><div class="feuille" id="feuille"></div></div>
 <div id="fete"></div>
 <div id="toast"></div>
-<input type="file" id="fichier-image" accept="image/*" hidden>
-<input type="file" id="fichier-story" accept="image/*" hidden>
-<div id="lecteur-story"></div>
 <div id="coach"></div>
 
 <script>
@@ -773,35 +980,42 @@ const BADGES = [
   { id: "trois-defis",  e: "🏆", nom: "Inarrêtable",        desc: "Terminer 3 challenges",      test: s => s.termines >= 3 },
   { id: "explorateur",  e: "🧭", nom: "Explorateur·rice",   desc: "Challenges dans 3 catégories", test: s => s.categories >= 3 },
   { id: "objectif",     e: "🎯", nom: "Visionnaire",        desc: "Atteindre un objectif perso", test: s => s.objectifsAtteints >= 1 },
-  { id: "partage",      e: "📣", nom: "Inspirant·e",        desc: "Publier ta première réussite", test: s => s.mesPosts >= 1 },
-  { id: "soutien",      e: "🤝", nom: "Bienveillant·e",     desc: "Encourager 10 fois",         test: s => s.encouragements >= 10 },
+  { id: "partage",      e: "🤝", nom: "Faire équipe",       desc: "Avoir un·e premier·e ami·e", test: s => s.amis >= 1 },
+  { id: "soutien",      e: "💬", nom: "Bienveillant·e",     desc: "Envoyer 10 messages",        test: s => s.messagesEnvoyes >= 10 },
   { id: "collectif",    e: "🌍", nom: "Esprit d'équipe",    desc: "Rejoindre un défi collectif", test: s => s.collectifs >= 1 },
   { id: "cent",         e: "💎", nom: "Centurion",          desc: "100 validations au total",   test: s => s.totalChecks >= 100 }
 ];
 
-const REACTIONS = [["💪", "Force"], ["🔥", "Bravo"], ["👏", "Respect"], ["🌱", "Courage"]];
+
 
 // Comptes fictifs pour la démo de la communauté (clairement signalés dans l'interface)
+// defis = challenges en cours · termines = challenges déjà réalisés
 const DEMO_USERS = {
-  "lina.moves":  { nom: "Lina",  age: 19, couleur: "var(--terre-clair)",   bio: "Danse, course et smoothies 🍓", defis: ["sport-30", "hydratation"] },
-  "theo.lit":    { nom: "Théo",  age: 22, couleur: "var(--miel-clair)",    bio: "Objectif : 30 livres cette année 📚", defis: ["lecture", "ecran-soir"] },
-  "sana.zen":    { nom: "Sana",  age: 17, couleur: "var(--lavande-clair)", bio: "Je reprends confiance, un jour à la fois.", defis: ["meditation", "gratitude"] },
-  "noah.run":    { nom: "Noah",  age: 24, couleur: "var(--ciel-clair)",    bio: "Prépa semi-marathon 🏃‍♂️", defis: ["pas", "sans-soda"] },
-  "ines.draws":  { nom: "Inès",  age: 20, couleur: "var(--rose-clair)",    bio: "J'apprends le dessin digital 🎨", defis: ["competence", "journal"] },
-  "adam.early":  { nom: "Adam",  age: 18, couleur: "var(--sauge-clair)",   bio: "Team lève-tôt 🌅", defis: ["reveil", "lit"] }
+  "lina.moves":  { nom: "Lina",  age: 19, couleur: "var(--terre-clair)",   bio: "Danse, course et smoothies 🍓", defis: ["sport-30", "hydratation"], termines: ["pas"] },
+  "theo.lit":    { nom: "Théo",  age: 22, couleur: "var(--miel-clair)",    bio: "Objectif : 30 livres cette année 📚", defis: ["lecture", "ecran-soir"], termines: ["mot-du-jour"] },
+  "sana.zen":    { nom: "Sana",  age: 19, couleur: "var(--lavande-clair)", bio: "Je reprends confiance, un jour à la fois.", defis: ["meditation", "gratitude"], termines: ["respiration"] },
+  "noah.run":    { nom: "Noah",  age: 24, couleur: "var(--ciel-clair)",    bio: "Prépa semi-marathon 🏃‍♂️", defis: ["pas", "sans-soda"], termines: ["sport-30", "etirements"] },
+  "ines.draws":  { nom: "Inès",  age: 20, couleur: "var(--rose-clair)",    bio: "J'apprends le dessin digital 🎨", defis: ["competence", "journal"], termines: ["gratitude"] },
+  "adam.early":  { nom: "Adam",  age: 18, couleur: "var(--sauge-clair)",   bio: "Team lève-tôt 🌅", defis: ["reveil", "lit"], termines: ["eau-reveil"] },
+  // Profils d'exemple supplémentaires pour la démo des Rencontres
+  "jade.green":  { nom: "Jade",   age: 21, couleur: "var(--sauge-clair)",   bio: "Cuisine maison et zéro fast-food 🥕", defis: ["fait-maison", "sans-fastfood"], termines: ["sans-soda"] },
+  "karim.fit":   { nom: "Karim",  age: 26, couleur: "var(--terre-clair)",   bio: "Pompes, gainage et bonne humeur 💪", defis: ["pompes", "gainage"], termines: ["sport-30"] },
+  "lou.reads":   { nom: "Lou",    age: 23, couleur: "var(--miel-clair)",    bio: "Un livre par semaine, j'y crois 📚", defis: ["livre-semaine", "mot-du-jour"], termines: ["lecture"] },
+  "maelys.art":  { nom: "Maëlys", age: 18, couleur: "var(--lavande-clair)", bio: "Dessin, musique et méditation 🎧", defis: ["meditation", "musique-sans-ecran"], termines: ["gratitude"] },
+  "yanis.code":  { nom: "Yanis",  age: 20, couleur: "var(--ciel-clair)",    bio: "Je code mon premier jeu 🎮", defis: ["code-quotidien", "flashcards"], termines: ["notifs"] },
+  "clara.zen":   { nom: "Clara",  age: 29, couleur: "var(--lavande-clair)", bio: "Méditation et lever à heure fixe ☀️", defis: ["meditation-20", "lever-fixe"], termines: ["meditation", "respiration"] },
+  "hugo.run":    { nom: "Hugo",   age: 25, couleur: "var(--terre-clair)",   bio: "Je cours pour me vider la tête 🏃", defis: ["course", "sommeil"], termines: ["pas"] },
+  "emma.lang":   { nom: "Emma",   age: 19, couleur: "var(--rose-clair)",    bio: "Español todos los días 🇪🇸", defis: ["immersion", "langue"], termines: [] },
+  "rayan.detox": { nom: "Rayan",  age: 21, couleur: "var(--ciel-clair)",    bio: "Moins d'écran, plus de vie 📵", defis: ["zero-scroll", "chambre-sans-tel"], termines: ["sans-reseaux"] },
+  "lea.early":   { nom: "Léa",    age: 18, couleur: "var(--miel-clair)",    bio: "Routine du matin et sport 🌅", defis: ["routine-matin", "abdos"], termines: ["lit"] }
 };
-function postsDemo() {
-  const il = min => Date.now() - min * 60000;
-  return [
-    { id: "d1", auteur: "lina.moves", challenge: "sport-30", jour: 12, texte: "Jour 12 ✅ Je ne pensais pas tenir aussi longtemps. Ce matin j'ai couru 3 km sans m'arrêter pour la première fois de ma vie 🥹", date: il(35), reactions: { "💪": 24, "🔥": 31, "👏": 12, "🌱": 6 }, commentaires: [{ auteur: "noah.run", texte: "Énorme !! La suite c'est 5 km 😏" }] },
-    { id: "d2", auteur: "sana.zen", challenge: "gratitude", jour: 5, texte: "Mes 3 gratitudes du jour :\n1. Le soleil sur le chemin du lycée\n2. Ma pote qui m'a fait rire en cours\n3. Avoir osé lever la main 🙈", date: il(95), reactions: { "💪": 8, "🔥": 6, "👏": 15, "🌱": 22 }, commentaires: [{ auteur: "ines.draws", texte: "Le 3 c'est une vraie victoire 🌱" }] },
-    { id: "d3", auteur: "theo.lit", challenge: "lecture", jour: 30, texte: "CHALLENGE TERMINÉ 📖 30 jours, 4 livres, et surtout l'habitude de lire avant de dormir au lieu de scroller. Je recommence direct.", date: il(220), reactions: { "💪": 19, "🔥": 44, "👏": 38, "🌱": 9 }, commentaires: [] },
-    { id: "d4", auteur: "adam.early", challenge: "reveil", jour: 8, texte: "6h45 ce matin. Le plus dur c'est pas de se lever, c'est d'aller dormir plus tôt 😅 Des conseils ?", date: il(400), reactions: { "💪": 11, "🔥": 4, "👏": 3, "🌱": 10 }, commentaires: [{ auteur: "lina.moves", texte: "Téléphone dans une autre pièce, ça change tout !" }] },
-    { id: "d5", auteur: "ines.draws", challenge: "competence", jour: 18, texte: "Jour 1 vs jour 18 de mon apprentissage du dessin digital. Je vois enfin la différence ✨ Si vous hésitez à commencer quelque chose : commencez.", date: il(1300), reactions: { "💪": 27, "🔥": 52, "👏": 33, "🌱": 14 }, commentaires: [] },
-    { id: "d6", auteur: "noah.run", challenge: "sans-soda", jour: 21, texte: "3 semaines sans soda. Je dors mieux et j'ai économisé 42 € 💸 Petit bilan qui fait plaisir.", date: il(2600), reactions: { "💪": 15, "🔥": 20, "👏": 18, "🌱": 5 }, commentaires: [] }
-  ].map(p => ({ ...p, mesReactions: [] }));
-}
-
+// Démo des Rencontres : distance (km) de chaque profil d'exemple par rapport à toi.
+// Avec un vrai serveur, chaque membre aurait sa propre position approximative.
+const DEMO_DISTANCES_KM = {
+  "jade.green": 4, "lina.moves": 6, "sana.zen": 9, "maelys.art": 12, "theo.lit": 14, "karim.fit": 18, "lou.reads": 27,
+  "noah.run": 33, "yanis.code": 41, "ines.draws": 48, "clara.zen": 55, "adam.early": 72, "hugo.run": 88, "lea.early": 95,
+  "emma.lang": 130, "rayan.detox": 230
+};
 /* =====================================================================
    OUTILS
    ===================================================================== */
@@ -823,6 +1037,7 @@ function sauver(k) {
 const fmtJour = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long" });
 const fmtMois = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric" });
 const LETTRES = ["D", "L", "M", "M", "J", "V", "S"];
+const ICONE_REGLAGES = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>`;
 const COCHE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
 function ilYa(t) {
   const m = Math.round((Date.now() - t) / 60000);
@@ -854,16 +1069,18 @@ const S = {
   profil: charger("profil", null),          // { pseudo, age, interets[], bio }
   parts: charger("parts", []),              // participations : { id, challenge, debut, checks{}, statut, fin }
   objectifs: charger("objectifs", []),      // { id, texte, type: "quotidien"|"unique", checks{}, atteint }
-  posts: charger("posts", null) || postsDemo(),
-  abos: charger("abos", []),
   reglages: charger("reglages", { calme: false }),
   badges: charger("badges", []),
-  encouragements: charger("encouragements", 0),
   amis: charger("amis", []),
   demandesRecues: charger("demandesRecues", ["sana.zen", "adam.early"]), // la démo commence avec 2 demandes reçues
   demandesEnvoyees: charger("demandesEnvoyees", []),
-  stories: charger("stories", []),            // mes stories : { id, texte, image, fond, date } (24 h)
-  storiesVues: charger("storiesVues", [])
+  // Rencontres : ville approximative, rayon de recherche (km, null = aucune limite), visibilité, profils masqués
+  rencontre: charger("rencontre", { ville: null, lat: null, lon: null, rayon: 50, visible: true, masques: [] }),
+  affinites: charger("affinites", { reponses: {}, fini: false }),
+  // Discussions avec les amis : { pseudo: [{ de: "moi" | "lui", texte, h (horodatage), lu }] }
+  messages: charger("messages", {}),
+  // Résultat de la vérification d'identité (jamais les photos) : { statut: "verifie", date, document }
+  verification: charger("verification", null)
 };
 // Confidentialité de « ma journée » : privée par défaut
 S.reglages.journee ||= "personne";             // "personne" | "amis" | "selection"
@@ -904,8 +1121,8 @@ function stats() {
     termines: S.parts.filter(p => p.statut === "termine").length,
     categories: new Set(S.parts.map(p => defi(p.challenge)?.cat)).size,
     objectifsAtteints: S.objectifs.filter(o => o.atteint).length,
-    mesPosts: S.posts.filter(p => p.auteur === "moi").length,
-    encouragements: S.encouragements,
+    amis: S.amis.length,
+    messagesEnvoyes: Object.values(S.messages || {}).flat().filter(m => m.de === "moi").length,
     collectifs: S.parts.filter(p => defi(p.challenge)?.collectif).length
   };
 }
@@ -1125,91 +1342,6 @@ function ouvrirDefi(idc) {
     </div>`);
 }
 
-/* =====================================================================
-   PAGE : COMMUNAUTÉ
-   ===================================================================== */
-let ongletFil = "pourtoi", brouillonImage = null;
-function auteurInfo(a) {
-  if (a === "moi") return { nom: S.profil?.pseudo || "Moi", pseudo: "toi", couleur: "var(--sauge-clair)" };
-  const u = DEMO_USERS[a]; return { nom: u.nom, pseudo: a, couleur: u.couleur };
-}
-function htmlPost(p) {
-  const a = auteurInfo(p.auteur), c = p.challenge && defi(p.challenge);
-  const total = Object.values(p.reactions).reduce((x, y) => x + y, 0);
-  return `<article class="carte post">
-    <div class="ligne">
-      <button class="avatar" style="background:${a.couleur}" ${p.auteur !== "moi" ? `data-voir-user="${p.auteur}"` : ""}>${echapper(a.nom[0])}</button>
-      <div style="flex:1;min-width:0"><b>${echapper(a.nom)}</b> <span class="petit doux">@${echapper(a.pseudo)} · ${ilYa(p.date)}</span>
-        ${c ? `<div class="petit" style="color:var(--sauge);font-weight:650">${c.emoji} ${echapper(c.titre)}${p.jour ? ` · jour ${p.jour}/${c.duree}` : ""}</div>` : ""}</div>
-      ${p.auteur === "moi" ? `<button class="petit doux" data-supprimer-post="${p.id}" aria-label="Supprimer">✕</button>`
-        : !S.abos.includes(p.auteur) ? `<button class="btn clair petit" data-suivre="${p.auteur}">Suivre</button>` : ""}
-    </div>
-    ${p.texte ? `<p class="texte">${echapper(p.texte)}</p>` : ""}
-    ${p.image ? `<div class="image"><img src="${p.image}" alt="Photo de progression" loading="lazy"></div>` : ""}
-    <div class="reactions">
-      ${REACTIONS.map(([e, nom]) => `<button class="reaction ${p.mesReactions.includes(e) ? "active" : ""}" data-reagir="${p.id}" data-e="${e}" title="${nom}">${e}${S.reglages.calme ? "" : ` <span>${p.reactions[e] || 0}</span>`}</button>`).join("")}
-      <button class="reaction" data-commentaires="${p.id}">💬 ${p.commentaires.length || ""}</button>
-    </div>
-    <div class="commentaires" id="com-${p.id}" style="display:none">
-      ${p.commentaires.map(cm => `<div class="commentaire"><b>${echapper(auteurInfo(cm.auteur).nom)}</b>${echapper(cm.texte)}</div>`).join("")}
-      <div class="ligne"><input class="champ" style="padding:10px 14px" placeholder="Écris un mot d'encouragement…" maxlength="200" data-champ-com="${p.id}">
-        <button class="btn petit" data-envoyer-com="${p.id}">Envoyer</button></div>
-    </div>
-  </article>`;
-}
-RENDUS.communaute = () => {
-  const actives = partsActives();
-  let fil = S.posts.slice().sort((a, b) => b.date - a.date);
-  if (ongletFil === "abos") fil = fil.filter(p => p.auteur === "moi" || S.abos.includes(p.auteur));
-  const collectifs = CHALLENGES.filter(c => c.collectif && pourMoi(c));
-  $("#page-communaute").innerHTML = `
-    <div class="entete-page"><div><div class="sur-titre">Ensemble, on va plus loin</div><h1>Communauté</h1></div></div>
-
-    ${htmlStories()}
-
-    <div class="puces">
-      <button class="puce ${ongletFil === "pourtoi" ? "active" : ""}" data-fil="pourtoi">Pour toi</button>
-      <button class="puce ${ongletFil === "abos" ? "active" : ""}" data-fil="abos">Abonnements${S.abos.length ? ` · ${S.abos.length}` : ""}</button>
-      <button class="puce ${ongletFil === "amis" ? "active" : ""}" data-fil="amis">Amis${S.demandesRecues.length ? ` <span class="tag" style="background:#ff3d6e;color:#fff;padding:1px 7px">${S.demandesRecues.length}</span>` : S.amis.length ? ` · ${S.amis.length}` : ""}</button>
-    </div>
-
-    ${ongletFil === "amis" ? htmlAmis() + `<p class="bandeau">👋 Démo : les comptes d'exemple acceptent tes demandes automatiquement. Avec un vrai serveur, ce seraient de vraies personnes.</p>` : `
-    <div class="carte">
-      <div class="ligne" style="align-items:flex-start">
-        <div class="avatar" style="background:var(--sauge-clair)">${echapper((S.profil?.pseudo || "?")[0])}</div>
-        <div style="flex:1">
-          <textarea class="champ" id="nouveau-post" maxlength="500" placeholder="Partage une victoire, un progrès, une galère surmontée…"></textarea>
-          ${brouillonImage ? `<div class="apercu-image"><img src="${brouillonImage}" alt=""><button data-action="retirer-image" aria-label="Retirer">✕</button></div>` : ""}
-          <div class="entre" style="margin-top:10px;flex-wrap:wrap">
-            <div class="ligne" style="flex-wrap:wrap">
-              <button class="btn contour petit" data-action="ajouter-image">📷 Photo</button>
-              <select class="champ" id="post-defi" style="width:auto;padding:8px 12px;font-size:13px">
-                <option value="">Sans challenge</option>
-                ${actives.map(p => `<option value="${p.id}">${defi(p.challenge).emoji} ${echapper(defi(p.challenge).titre)}</option>`).join("")}
-              </select>
-            </div>
-            <button class="btn petit" data-action="publier">Publier</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div>
-      <h2 style="margin:4px 2px 10px">Défis collectifs</h2>
-      <div class="puces">${collectifs.map(c => {
-        const inscrit = S.parts.some(p => p.challenge === c.id && p.statut === "actif");
-        return `<button class="carte" style="flex-shrink:0;width:210px;text-align:left;padding:14px" data-ouvrir-defi="${c.id}">
-          <div style="font-size:26px">${c.emoji}</div><b style="display:block;margin-top:4px;line-height:1.3">${echapper(c.titre)}</b>
-          <span class="petit" style="color:${inscrit ? "var(--sauge)" : "var(--doux)"};font-weight:600">${inscrit ? "✓ Tu participes" : S.reglages.calme ? "Rejoindre" : `${fmt(c.participants)} participant·es`}</span></button>`;
-      }).join("") || `<p class="petit doux">Pas encore de défi collectif dans tes thèmes.</p>`}</div>
-    </div>
-
-    <p class="bandeau">👋 Version de démonstration : Lina, Théo, Sana, Noah, Inès et Adam sont des comptes d'exemple. Tes publications restent sur ton appareil tant que le site n'est pas relié à un serveur.</p>
-    ${fil.map(htmlPost).join("") || `<div class="carte vide"><div class="emoji">🌿</div>Abonne-toi à des membres pour voir leurs progrès ici.</div>`}
-    `}
-  `;
-};
-
 // Réduit une photo à 900 px max (pour garder de la place sur l'appareil)
 function reduireImage(fichier) {
   return new Promise((ok, ko) => {
@@ -1227,39 +1359,19 @@ function reduireImage(fichier) {
     lecteur.onerror = ko; lecteur.readAsDataURL(fichier);
   });
 }
-$("#fichier-image").addEventListener("change", async e => {
-  const f = e.target.files[0]; e.target.value = "";
-  if (!f) return;
-  if (!f.type.startsWith("image/")) return toast("Seules les photos sont acceptées pour l'instant");
-  const texte = $("#nouveau-post")?.value || "";
-  try { brouillonImage = await reduireImage(f); } catch { return toast("Impossible de lire cette image"); }
-  RENDUS.communaute(); $("#nouveau-post").value = texte;
-});
-
-function publier(texte, partId, image) {
-  const part = S.parts.find(p => p.id === partId);
-  S.posts.push({ id: id(), auteur: "moi", texte, image: image || null, challenge: part?.challenge || null,
-    jour: part ? nbChecks(part) : null, date: Date.now(), reactions: {}, mesReactions: [], commentaires: [] });
-  if (!sauver("posts")) { S.posts.pop(); return false; }
-  verifierBadges();
-  return true;
-}
-
 function voirUtilisateur(u) {
-  const d = DEMO_USERS[u], suivi = S.abos.includes(u);
-  const sesPosts = S.posts.filter(p => p.auteur === u).length;
+  const d = DEMO_USERS[u];
   ouvrirFeuille(`
     <div style="text-align:center">
       <div class="avatar grand" style="background:${d.couleur};margin:0 auto">${d.nom[0]}</div>
       <h2 style="margin-top:10px">${d.nom}, ${d.age} ans</h2><p class="doux petit">@${u} · compte d'exemple</p>
       <p style="margin-top:8px">${d.bio}</p>
-      ${S.reglages.calme ? "" : `<p class="petit doux" style="margin-top:6px">${sesPosts} publication${sesPosts > 1 ? "s" : ""}</p>`}
       <div class="ligne" style="justify-content:center;margin-top:14px;flex-wrap:wrap">
+        ${statutAmi(u) === "ami" ? `<button class="btn" data-ouvrir-conv="${u}" data-fermer>💬 Message</button>` : ""}
         ${{ ami: `<button class="btn clair" data-journee-ami="${u}">${JOURNEE_PRIVEE_DEMO.includes(u) ? "🔒 Journée privée" : "Voir sa journée"}</button>`,
             envoyee: `<button class="btn contour" disabled>Demande envoyée</button>`,
             recue: `<button class="btn" data-accepter="${u}" data-fermer>Accepter sa demande</button>`,
             aucun: `<button class="btn" data-demande-ami="${u}" data-fermer>+ Ajouter en ami</button>` }[statutAmi(u)]}
-        <button class="btn contour" data-suivre="${u}" data-fermer>${suivi ? "Ne plus suivre" : "Suivre"}</button>
       </div>
       ${statutAmi(u) === "ami" ? `<p class="petit doux" style="margin-top:10px">${peutVoirMaJournee(u) ? `👀 ${d.nom} peut voir ta journée` : `🔒 ${d.nom} ne voit pas ta journée`} · <button class="petit" style="color:var(--sauge);font-weight:650" data-apercu="${u}">Aperçu</button></p>
         <button class="petit doux" style="margin-top:6px" data-retirer-ami="${u}">Retirer des amis</button>` : ""}
@@ -1269,7 +1381,9 @@ function voirUtilisateur(u) {
       // on ne propose de rejoindre que les défis qui sont dans tes thèmes
       return pourMoi(c)
         ? `<button class="tache" style="text-align:left;padding:10px 0" data-ouvrir-defi="${c.id}">${icone}<div class="texte"><b>${echapper(c.titre)}</b><span class="doux petit">Rejoins-le·la →</span></div></button>`
-        : `<div class="tache" style="padding:10px 0;opacity:.6">${icone}<div class="texte"><b>${echapper(c.titre)}</b><span class="doux petit">Hors de tes thèmes</span></div></div>`; }).join("")}</div>`);
+        : `<div class="tache" style="padding:10px 0;opacity:.6">${icone}<div class="texte"><b>${echapper(c.titre)}</b><span class="doux petit">Hors de tes thèmes</span></div></div>`; }).join("")}</div>
+    ${d.termines?.length ? `<h3 style="margin-top:18px">Déjà réalisés 🏅</h3>
+      <div class="chips-defis" style="margin-top:8px">${d.termines.map(x => defi(x)).filter(Boolean).map(c => `<span class="chip-defi">${c.emoji} ${echapper(c.titre)}</span>`).join("")}</div>` : ""}`);
 }
 
 /* =====================================================================
@@ -1345,124 +1459,623 @@ function accepterDemandeEnvoyee(u) {
   if (!S.amis.includes(u)) S.amis.push(u);
   sauver("demandesEnvoyees"); sauver("amis");
   toast(`🎉 ${DEMO_USERS[u].nom} a accepté ta demande d'ami`);
-  majNotifs(); if (pageActuelle === "communaute" || pageActuelle === "profil") rafraichir();
+  majNotifs(); if (pageActuelle === "messages" || pageActuelle === "profil") rafraichir();
 }
 function majNotifs() {
-  const b = $('#nav [data-page="communaute"]'); b.querySelector(".notif")?.remove();
-  if (S.demandesRecues.length) b.insertAdjacentHTML("beforeend", `<span class="notif">${S.demandesRecues.length}</span>`);
+  // badge de l'onglet Messages = messages non lus + demandes d'amis reçues
+  const m = $('#nav [data-page="messages"]'); m.querySelector(".notif")?.remove();
+  const nl = (typeof nbNonLus === "function" ? nbNonLus() : 0) + S.demandesRecues.length;
+  if (nl) m.insertAdjacentHTML("beforeend", `<span class="notif">${nl}</span>`);
+}
+
+/* =====================================================================
+   PAGE : MESSAGES (discussions privées entre amis uniquement)
+   ===================================================================== */
+let convActive = null;                // ami dont la discussion est ouverte (null = liste)
+const enTrainDEcrire = new Set();      // amis « en train d'écrire… » (démo)
+// Démo : les comptes d'exemple répondent automatiquement (avec un serveur, ce seraient de vraies personnes)
+const REPONSES_DEMO = ["Haha carrément 😄", "Trop bien ! Tu en es où de ton défi ?", "Je suis chaud·e, on se motive ensemble 💪",
+  "Ah oui ? Raconte-moi !", "Grave, ça me parle 🙌", "On pourrait se caler une séance ensemble cette semaine ?",
+  "Merci, ça fait plaisir 🧡", "Pareil pour moi, c'est pas toujours facile mais on lâche rien 🔥", "Bonne idée ! Je te redis ça ce soir"];
+const nbNonLus = () => Object.entries(S.messages).reduce((n, [u, l]) => n + (S.amis.includes(u) ? l.filter(m => m.de === "lui" && !m.lu).length : 0), 0);
+const heureCourte = h => {
+  const d = new Date(h), auj = new Date();
+  if (d.toDateString() === auj.toDateString()) return d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  const hier = new Date(); hier.setDate(hier.getDate() - 1);
+  return d.toDateString() === hier.toDateString() ? "Hier" : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+};
+
+// Démo : statut « en ligne » inventé mais stable pour chaque compte d'exemple
+const graine = u => [...u].reduce((s, c) => s + c.charCodeAt(0), 0);
+// Réciprocité (comme sur les grands réseaux) : si je masque mon statut ou mes « Vu », je ne vois pas non plus ceux des autres
+const voirPresence = () => S.reglages.enLigne !== false, voirVu = () => S.reglages.vuMsg !== false;
+const enLigne = u => voirPresence() && graine(u) % 3 !== 0;
+const statutPresence = u => enTrainDEcrire.has(u) ? "écrit…" : !voirPresence() ? "Ami·e sur ÉLAN" : enLigne(u) ? "En ligne" : `En ligne il y a ${graine(u) % 9 + 1} h`;
+const depuisMsg = h => { const m = Math.floor((Date.now() - h) / 60000);
+  return m < 1 ? "à l'instant" : m < 60 ? `${m} min` : m < 1440 ? `${Math.floor(m / 60)} h` : `${Math.floor(m / 1440)} j`; };
+const ppAmi = (u, cls = "", anneau = false) => { const d = DEMO_USERS[u];
+  return `<span class="pp ${cls} ${anneau ? "anneau" : ""}"><span class="avatar" style="background:${d.couleur}">${d.nom[0]}</span>${enLigne(u) ? `<span class="en-ligne"></span>` : ""}</span>`; };
+const iconeCrayon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>`;
+const minuteursConv = {}; // réponses automatiques en attente, par ami
+
+// Accès aux amis depuis Messages (liste, demandes reçues, suggestions)
+let vueAmisMsg = false;
+const boutonAmisMsg = () => `<button class="resume-zone" data-action="voir-amis">
+    <span>👥 <b>Mes amis</b> · ${S.amis.length}</span>
+    ${S.demandesRecues.length ? `<span class="tag" style="background:#ff3d6e;color:#fff">${S.demandesRecues.length} demande${S.demandesRecues.length > 1 ? "s" : ""}</span>` : ""}
+    <span class="reglages">Gérer ›</span></button>`;
+
+RENDUS.messages = () => {
+  if (!estVerifie()) return $("#page-messages").innerHTML = htmlVerificationRequise("Messages", "aux Messages");
+  if (convActive && !S.amis.includes(convActive)) convActive = null;
+  if (vueAmisMsg) {
+    $("#page-messages").innerHTML = `<div class="param-tete"><button class="icone-rond" data-action="retour-convs" aria-label="Retour">‹</button><h1>Mes amis</h1></div>
+      ${htmlAmis()}<p class="bandeau">👋 Démo : les comptes d'exemple acceptent tes demandes automatiquement.</p>`;
+    return;
+  }
+  const brouillon = $("#champ-message")?.value || "", focus = document.activeElement?.id === "champ-message";
+  $("#page-messages").innerHTML = convActive ? htmlDiscussion(convActive) : htmlListeConvs();
+  if (convActive) { // on garde ce qui était en cours d'écriture et on descend en bas de la discussion
+    const champ = $("#champ-message"); champ.value = brouillon; $("#form-message").classList.toggle("a-texte", !!brouillon.trim());
+    if (focus) champ.focus();
+    window.scrollTo({ top: document.body.scrollHeight });
+  }
+};
+
+function htmlListeConvs() {
+  const avecMsg = S.amis.filter(u => S.messages[u]?.length)
+    .sort((a, b) => S.messages[b].at(-1).h - S.messages[a].at(-1).h);
+  const nl = nbNonLus();
+  const ligne = u => {
+    const d = DEMO_USERS[u], l = S.messages[u], der = l.at(-1), nonLu = l.some(m => m.de === "lui" && !m.lu);
+    const apercu = enTrainDEcrire.has(u) ? `<span style="color:#ff8a5c">écrit…</span>`
+      : der.de === "moi" ? `${der.vu && voirVu() ? "Vu" : "Envoyé"} · ${depuisMsg(der.h)}`
+      : `${echapper(der.texte)} · ${depuisMsg(der.h)}`;
+    return `<div class="conv-ligne" data-nom="${echapper(d.nom.toLowerCase())}">
+      <button class="conv ${nonLu ? "non-lu" : ""}" data-ouvrir-conv="${u}">
+        ${ppAmi(u, "", nonLu)}
+        <span class="texte"><b>${d.nom}</b><span class="apercu">${apercu}</span></span>
+        ${nonLu ? `<span class="point-non-lu"></span>` : ""}
+      </button>
+      <button class="conv-menu" data-menu-conv="${u}" aria-label="Options de la discussion avec ${d.nom}">⋯</button>
+    </div>`;
+  };
+  return `<div class="msg-tete">
+      <div><div class="sur-titre">Entre amis</div><h1>Messages</h1></div>
+      ${S.amis.length ? `<button class="icone-rond" data-action="nouveau-message" aria-label="Nouveau message">${iconeCrayon}</button>` : ""}
+    </div>
+    ${!S.amis.length ? `<div class="carte vide"><div class="emoji">💬</div>Tu n'as pas encore d'amis à qui écrire.<br>Ajoute des personnes depuis la Communauté ou les Rencontres.
+        <div class="ligne" style="justify-content:center;margin-top:14px;flex-wrap:wrap">
+          <button class="btn" data-aller="rencontres">📍 Rencontres</button><button class="btn contour" data-action="voir-amis">👥 Trouver des amis</button></div></div>
+      ${S.demandesRecues.length ? boutonAmisMsg() : ""}`
+    : `<label class="recherche-msg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="recherche-msg" placeholder="Rechercher" autocomplete="off" aria-label="Rechercher une discussion"></label>
+      ${boutonAmisMsg()}
+      <div class="rangee-amis">${[...S.amis].sort((a, b) => enLigne(b) - enLigne(a)).map(u => `<button class="ami-rond" data-ouvrir-conv="${u}">${ppAmi(u, "grand")}<span class="nom">${DEMO_USERS[u].nom}</span></button>`).join("")}</div>
+      <div class="titre-liste"><b>Discussions</b>${nl ? `<span class="petit" style="color:#ff8a5c;font-weight:700">${nl} non lu${nl > 1 ? "s" : ""}</span>` : ""}</div>
+      ${avecMsg.length ? `<div class="convs">${avecMsg.map(ligne).join("")}</div>
+        <p class="petit doux" id="aucun-resultat" style="display:none;text-align:center">Aucune discussion trouvée</p>`
+        : `<div class="vide" style="text-align:center;padding:26px 0"><div class="emoji">✉️</div><p class="doux">Aucune discussion pour l'instant.<br>Touche un·e ami·e ci-dessus pour lui écrire.</p></div>`}`}
+    <p class="petit doux" style="margin:4px 2px 0;text-align:center">🔒 Seuls tes amis peuvent t'écrire · Démo : réponses automatiques</p>`;
+}
+
+const estEmojiSeul = t => /^(\p{Extended_Pictographic}|️|‍|\p{Emoji_Modifier}|\s){1,12}$/u.test(t) && [...t.trim()].length <= 8;
+function htmlDiscussion(u) {
+  const d = DEMO_USERS[u], l = S.messages[u] || [], CINQ_MIN = 5 * 60000;
+  const memeGroupe = (a, b) => a && b && a.de === b.de && Math.abs(b.h - a.h) < CINQ_MIN;
+  const libelleSep = h => { const c = heureCourte(h), t = new Date(h).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    return c.includes(":") ? `Aujourd'hui ${t}` : `${c} ${t}`; };
+  const bulles = l.map((m, i) => {
+    const av = l[i - 1], ap = l[i + 1];
+    const sep = !av || m.h - av.h > 30 * 60000 ? `<div class="heure-sep">${libelleSep(m.h)}</div>` : "";
+    const suiteAvant = !sep && memeGroupe(av, m), suiteApres = memeGroupe(m, ap) && !(ap.h - m.h > 30 * 60000);
+    const cls = `${m.de === "moi" ? "moi" : "lui"} ${suiteAvant ? "suite-avant" : ""} ${suiteApres ? "suite-apres" : ""} ${m.coeur ? "a-coeur" : ""}`;
+    const pp = m.de === "lui" ? `<span class="place-pp">${suiteApres ? "" : ppAmi(u, "petit")}</span>` : "";
+    return `${sep}<div class="ligne-msg ${cls}">${pp}<div class="bulle ${estEmojiSeul(m.texte) ? "emoji-seul" : ""}" data-msg="${i}" title="Appuie deux fois pour aimer">${echapper(m.texte)}${m.coeur ? `<span class="coeur">❤️</span>` : ""}</div></div>`;
+  }).join("");
+  const der = l.at(-1);
+  const statut = der?.de === "moi" ?`<div class="vu">${der.vu && voirVu() ? `Vu${der.vuA ? " " + depuisMsg(der.vuA).replace(/^(\d)/, "il y a $1") : ""}` : "Envoyé"}</div>` : "";
+  return `<div class="discussion-tete">
+      <button class="retour" data-action="retour-convs" aria-label="Retour aux discussions">‹</button>
+      <button class="qui" data-voir-user="${u}">${ppAmi(u, "petit")}<span style="min-width:0"><b>${d.nom}</b><small style="${enTrainDEcrire.has(u) ? "color:#ff8a5c" : ""}">${statutPresence(u)}</small></span></button>
+      <button class="icone-rond" style="width:36px;height:36px" data-menu-conv="${u}" aria-label="Options de la discussion">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg></button>
+    </div>
+    <div class="fil-messages">
+      <div class="intro-conv">
+        ${ppAmi(u)}
+        <h2>${d.nom}</h2>
+        <p class="petit doux">@${u} · ${d.age} ans · ami·e sur ÉLAN</p>
+        <button class="btn clair petit" style="margin-top:8px" data-voir-user="${u}">Voir le profil</button>
+      </div>
+      ${l.length ? `<p class="astuce-msg">Appuie deux fois sur un message pour l'aimer ❤️</p>` : ""}
+      ${bulles}
+      ${statut}
+      ${enTrainDEcrire.has(u) ? `<div class="ligne-msg lui" style="margin-top:8px"><span class="place-pp">${ppAmi(u, "petit")}</span><div class="ecrit" aria-label="${d.nom} est en train d'écrire"><i></i><i></i><i></i></div></div>` : ""}
+    </div>
+    <form class="zone-saisie" id="form-message" autocomplete="off">
+      <input id="champ-message" maxlength="500" placeholder="Votre message…" aria-label="Message">
+      <button class="rapide" type="button" data-envoi-rapide="❤️" aria-label="Envoyer un cœur">❤️</button>
+      <button class="envoyer" type="submit">Envoyer</button>
+    </form>`;
+}
+
+function ouvrirConversation(u) {
+  if (!S.amis.includes(u)) return toast("Tu peux écrire uniquement à tes amis 🔒");
+  convActive = u;
+  (S.messages[u] || []).forEach(m => { if (m.de === "lui") m.lu = true; }); sauver("messages");
+  if (pageActuelle !== "messages") aller("messages"); else rafraichir();
+  majNotifs(); setTimeout(() => $("#champ-message")?.focus(), 50);
+}
+const discussionOuverte = u => pageActuelle === "messages" && (convActive === u || convActive === null);
+
+function envoyerMessage(texteForce) {
+  const champ = $("#champ-message"), texte = (texteForce || champ?.value || "").trim(), u = convActive;
+  if (!texte || !u) return;
+  (S.messages[u] ||= []).push({ de: "moi", texte, h: Date.now(), vu: false }); sauver("messages");
+  if (!texteForce) champ.value = "";
+  rafraichir();
+  // Démo : l'ami voit le message, écrit, puis répond (si on renvoie un message, on relance la séquence)
+  (minuteursConv[u] || []).forEach(clearTimeout);
+  const t1 = 900 + Math.random() * 600, t2 = t1 + 700, t3 = t2 + 1800 + Math.random() * 1500;
+  minuteursConv[u] = [
+    setTimeout(() => { // « Vu »
+      const ouverte = convActive === u && pageActuelle === "messages";
+      (S.messages[u] || []).forEach(m => { if (m.de === "moi" && !m.vu) { m.vu = true; m.vuA = Date.now(); } });
+      sauver("messages"); if (discussionOuverte(u)) rafraichir();
+    }, t1),
+    setTimeout(() => { enTrainDEcrire.add(u); if (discussionOuverte(u)) rafraichir(); }, t2), // « écrit… »
+    setTimeout(() => { // réponse
+      enTrainDEcrire.delete(u);
+      if (!S.messages[u]) return; // discussion supprimée entre-temps
+      const ouverte = pageActuelle === "messages" && convActive === u;
+      S.messages[u].push({ de: "lui", texte: REPONSES_DEMO[Math.floor(Math.random() * REPONSES_DEMO.length)], h: Date.now(), lu: ouverte });
+      sauver("messages"); majNotifs();
+      if (pageActuelle === "messages") rafraichir(); else toast(`💬 Nouveau message de ${DEMO_USERS[u].nom}`);
+    }, t3)];
+}
+document.addEventListener("submit", e => { if (e.target.id === "form-message") { e.preventDefault(); envoyerMessage(); } });
+document.addEventListener("input", e => {
+  if (e.target.id === "champ-message") $("#form-message").classList.toggle("a-texte", !!e.target.value.trim());
+  if (e.target.id === "recherche-msg") { // filtre la liste sans la redessiner
+    const q = e.target.value.trim().toLowerCase(); let n = 0;
+    $$(".conv-ligne").forEach(x => { const ok = x.dataset.nom.includes(q); x.style.display = ok ? "" : "none"; n += ok; });
+    const vide = $("#aucun-resultat"); if (vide) vide.style.display = n ? "none" : "";
+  }
+});
+// Double-appui sur un message : ❤️
+document.addEventListener("dblclick", e => {
+  const b = e.target.closest(".bulle[data-msg]"); if (!b || !convActive) return;
+  const m = S.messages[convActive]?.[+b.dataset.msg]; if (!m) return;
+  m.coeur = !m.coeur; sauver("messages"); rafraichir();
+});
+
+// Options d'une discussion et suppression
+function menuConv(u) {
+  const d = DEMO_USERS[u], n = S.messages[u]?.length || 0;
+  ouvrirFeuille(`<div style="text-align:center">${ppAmi(u, "grand")}<h2 style="margin-top:8px">${d.nom}</h2>
+      <p class="petit doux">${statutPresence(u)} · ${n} message${n > 1 ? "s" : ""}</p></div>
+    <div class="action-feuille">
+      <button data-voir-user="${u}">👤 Voir le profil</button>
+      ${convActive !== u ? `<button data-ouvrir-conv="${u}" data-fermer>💬 Ouvrir la discussion</button>` : ""}
+      ${n ? `<button class="danger" data-action="supprimer-conv" data-u="${u}">🗑️ Supprimer la discussion</button>` : ""}
+    </div>
+    <div class="action-feuille"><button data-fermer>Annuler</button></div>`);
+}
+function confirmerSuppressionConv(u) {
+  ouvrirFeuille(`<div style="text-align:center;padding:4px 6px">
+      <div style="font-size:40px">🗑️</div>
+      <h2 style="margin-top:6px">Supprimer la discussion ?</h2>
+      <p class="doux" style="margin-top:6px">Tous les messages avec ${DEMO_USERS[u].nom} seront effacés de ton appareil. Cette action est définitive.</p></div>
+    <div class="action-feuille">
+      <button class="danger" data-supprimer-conv="${u}">Supprimer</button>
+      <button data-fermer>Annuler</button>
+    </div>`);
+}
+function supprimerConv(u) {
+  (minuteursConv[u] || []).forEach(clearTimeout); delete minuteursConv[u]; enTrainDEcrire.delete(u);
+  delete S.messages[u]; sauver("messages");
+  if (convActive === u) convActive = null;
+  fermerFeuille(); majNotifs(); toast(`Discussion avec ${DEMO_USERS[u].nom} supprimée`);
+  if (pageActuelle === "messages") rafraichir();
+}
+function nouveauMessage() {
+  ouvrirFeuille(`<h2 style="margin-bottom:4px">Nouveau message</h2><p class="petit doux">À qui veux-tu écrire ?</p>
+    <div class="convs" style="margin-top:10px">${S.amis.map(u => `<div class="conv-ligne"><button class="conv" data-ouvrir-conv="${u}" data-fermer>
+      ${ppAmi(u)}<span class="texte"><b>${DEMO_USERS[u].nom}</b><span class="apercu">@${u} · ${statutPresence(u)}</span></span></button></div>`).join("")}</div>`);
 }
 
 function htmlAmis() {
   const ligne = (u, droite) => { const d = DEMO_USERS[u]; return `<div class="tache">
     <button class="avatar" style="background:${d.couleur}" data-voir-user="${u}">${d.nom[0]}</button>
     <div class="texte"><b>${d.nom}</b><span class="doux petit">@${u}</span></div>${droite}</div>`; };
-  const suggestions = Object.keys(DEMO_USERS).filter(u => !S.amis.includes(u) && !S.demandesRecues.includes(u));
+  // 6 suggestions max (les Rencontres servent à trouver d'autres personnes)
+  const suggestions = Object.keys(DEMO_USERS).filter(u => !S.amis.includes(u) && !S.demandesRecues.includes(u)).slice(0, 6);
   return `
     ${S.demandesRecues.length ? `<div class="carte"><h2 style="margin-bottom:8px">Demandes d'ami <span class="tag" style="background:var(--feu);color:#fff">${S.demandesRecues.length}</span></h2>
       ${S.demandesRecues.map(u => ligne(u, `<div class="ligne"><button class="btn petit" data-accepter="${u}">Accepter</button><button class="btn contour petit" data-refuser="${u}">Refuser</button></div>`)).join("")}</div>` : ""}
     <div class="carte"><div class="entre" style="margin-bottom:8px"><h2>Mes amis${S.amis.length ? ` · ${S.amis.length}` : ""}</h2>
       <button class="petit doux" data-aller="profil">Qui voit ma journée ? ${libelleConf()} →</button></div>
       ${S.amis.length ? S.amis.map(u => ligne(u, `<button class="btn clair petit" data-journee-ami="${u}">${JOURNEE_PRIVEE_DEMO.includes(u) ? "🔒" : "Sa journée"}</button>`)).join("")
-        : `<p class="petit doux">Pas encore d'amis. Ajoute des membres ci-dessous pour voir leurs journées et leurs stories.</p>`}</div>
+        : `<p class="petit doux">Pas encore d'amis. Ajoute des membres ci-dessous, ou trouve des partenaires dans les Rencontres.</p>`}</div>
     ${suggestions.length ? `<div class="carte"><h2 style="margin-bottom:8px">Ajouter des amis</h2>
       ${suggestions.map(u => ligne(u, statutAmi(u) === "envoyee" ? `<span class="petit doux">Demande envoyée</span>` : `<button class="btn petit" data-demande-ami="${u}">+ Ajouter</button>`)).join("")}</div>` : ""}`;
 }
 
 /* =====================================================================
-   STORIES (visibles 24 h, uniquement entre amis)
+   RENCONTRES : partenaires de défi près de chez toi
+   (profils proposés selon les challenges en cours / réalisés et la distance)
    ===================================================================== */
-const FONDS_STORY = [
-  "linear-gradient(160deg,#ff8a00,#ff3d6e)", "linear-gradient(160deg,#ff3d6e,#b23dff)",
-  "linear-gradient(160deg,#b23dff,#4b3dff)", "linear-gradient(160deg,#ffb020,#ff4d4d)", "linear-gradient(160deg,#1c1416,#3a1830)"
-];
-const STORIES_DEMO = {
-  "lina.moves": [["Séance de 6h ✅\nQui vient courir avec moi demain ?", 0, 2], ["Jour 12/30 🔥 je lâche rien", 1, 1]],
-  "theo.lit":   [["Livre n°5 terminé 📖\nProchain : un roman de SF, des idées ?", 2, 5]],
-  "sana.zen":   [["Petit rappel : tu as le droit d'aller doucement 🌱", 4, 3]],
-  "noah.run":   [["Semi-marathon dans 3 semaines 😤", 3, 7], ["21 jours sans soda ✔️", 0, 6]],
-  "ines.draws": [["Jour 18 de dessin digital ✨\nJe progresse enfin !", 1, 9]],
-  "adam.early": [["6h30, le soleil se lève 🌅\nTeam lève-tôt", 3, 4]]
-};
-const mesStories = () => S.stories.filter(s => Date.now() - s.date < 86400000);
-function storiesDe(u) {
-  if (u === "moi") return mesStories().map(s => ({ ...s, auteur: "moi" }));
-  return (STORIES_DEMO[u] || []).map(([texte, fond, h], i) => ({ id: `${u}-${i}`, texte, fond, date: Date.now() - h * 3600000, auteur: u }));
+const VILLES = [
+  ["Paris", 48.857, 2.352], ["Marseille", 43.296, 5.370], ["Lyon", 45.764, 4.836], ["Toulouse", 43.605, 1.444],
+  ["Nice", 43.710, 7.262], ["Nantes", 47.218, -1.554], ["Montpellier", 43.611, 3.877], ["Strasbourg", 48.573, 7.752],
+  ["Bordeaux", 44.838, -0.579], ["Lille", 50.629, 3.057], ["Rennes", 48.117, -1.678], ["Reims", 49.258, 4.032],
+  ["Toulon", 43.124, 5.928], ["Saint-Étienne", 45.440, 4.387], ["Le Havre", 49.494, 0.108], ["Grenoble", 45.188, 5.724],
+  ["Dijon", 47.322, 5.041], ["Angers", 47.478, -0.563], ["Nîmes", 43.837, 4.360], ["Clermont-Ferrand", 45.778, 3.087],
+  ["Le Mans", 48.006, 0.199], ["Aix-en-Provence", 43.529, 5.447], ["Brest", 48.390, -4.486], ["Tours", 47.394, 0.685],
+  ["Amiens", 49.894, 2.296], ["Limoges", 45.834, 1.262], ["Perpignan", 42.699, 2.895], ["Metz", 49.120, 6.176],
+  ["Besançon", 47.238, 6.024], ["Orléans", 47.903, 1.909], ["Rouen", 49.443, 1.100], ["Caen", 49.182, -0.371],
+  ["Nancy", 48.692, 6.184], ["Avignon", 43.949, 4.806], ["Poitiers", 46.580, 0.340], ["Pau", 43.295, -0.371],
+  ["La Rochelle", 46.160, -1.151], ["Bruxelles", 50.850, 4.352], ["Genève", 46.204, 6.143], ["Lausanne", 46.520, 6.633],
+  ["Luxembourg", 49.611, 6.130]
+].sort((a, b) => a[0].localeCompare(b[0], "fr"));
+const RAYONS = [5, 10, 25, 50, 100, null]; // null = aucune limite
+// Filtres choisis dans Paramètres › Rencontres (gardés d'une visite à l'autre)
+let filtreRencontre = S.rencontre.filtreDefi || "tous", filtreType = S.rencontre.filtreType || "tous";
+
+// Distance à vol d'oiseau entre deux points (formule de haversine)
+function distanceKm(lat1, lon1, lat2, lon2) {
+  const r = Math.PI / 180, dLat = (lat2 - lat1) * r, dLon = (lon2 - lon1) * r;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(a));
 }
-const toutVu = u => storiesDe(u).every(s => S.storiesVues.includes(s.id));
-function htmlStories() {
-  const moi = mesStories().length;
-  const amis = S.amis.filter(u => storiesDe(u).length).sort((a, b) => toutVu(a) - toutVu(b));
-  return `<div class="stories">
-    <div class="story-bulle">
-      <button class="story-anneau ${moi ? "" : "sans"}" data-${moi ? "voir-story" : "action"}="${moi ? "moi" : "nouvelle-story"}" aria-label="Ta story">
-        <span class="avatar" style="background:var(--sauge-clair)">${echapper((S.profil?.pseudo || "?")[0])}</span></button>
-      <button class="story-plus" data-action="nouvelle-story" aria-label="Ajouter une story">+</button>Ta story</div>
-    ${amis.map(u => `<div class="story-bulle"><button class="story-anneau ${toutVu(u) ? "vue" : ""}" data-voir-story="${u}">
-      <span class="avatar" style="background:${DEMO_USERS[u].couleur}">${DEMO_USERS[u].nom[0]}</span></button>${DEMO_USERS[u].nom}</div>`).join("")}
-    ${!S.amis.length ? `<div class="story-bulle" style="justify-content:center;width:auto;max-width:190px;text-align:left;font-weight:500">Ajoute des amis pour voir leurs stories →</div>` : ""}
+const villeProche = (lat, lon) => VILLES.reduce((m, v) => { const k = distanceKm(lat, lon, v[1], v[2]); return k < m.k ? { nom: v[0], k } : m; }, { nom: "", k: Infinity }).nom;
+// Distance arrondie à 5 km : on ne révèle jamais une position précise
+const libelleDistance = km => km < 5 ? "à moins de 5 km" : `à ~${Math.round(km / 5) * 5} km`;
+// ÉLAN est réservé aux 18 ans et plus (vérifié par pièce d'identité) : par sécurité, on ne montre jamais de profil mineur
+const groupeAge = age => age < 18 ? "mineur" : "majeur";
+
+/* ---------- Questionnaire d'affinités ---------- */
+const SECTIONS_Q = {
+  A: { nom: "Passions", emoji: "🎯" }, B: { nom: "Langues & voyages", emoji: "🌍" }, C: { nom: "Objectifs", emoji: "🚀" },
+  D: { nom: "Mode de vie", emoji: "☀️" }, E: { nom: "Personnalité", emoji: "💫" }, F: { nom: "Rencontres", emoji: "🤝" }
+};
+// Option = [valeur, emoji, formulation pour expliquer un point commun]. Formulation null = réponse neutre (pas un point commun).
+const LANGUES_Q = [["Français", "🇫🇷", null], ["Anglais", "🇬🇧", "anglais"], ["Espagnol", "🇪🇸", "espagnol"], ["Arabe", "🇲🇦", "arabe"],
+  ["Allemand", "🇩🇪", "allemand"], ["Italien", "🇮🇹", "italien"], ["Portugais", "🇵🇹", "portugais"], ["Chinois", "🇨🇳", "chinois"],
+  ["Japonais", "🇯🇵", "japonais"], ["Turc", "🇹🇷", "turc"], ["Coréen", "🇰🇷", "coréen"], ["Russe", "🇷🇺", "russe"]];
+const tousDeux = debut => p => `${debut} ${p}`;
+// type : un (1 réponse) · plusieurs · texte · photo. phrase + poids : sert au calcul d'affinité.
+const QUESTIONS = [
+  { id: "sports", s: "A", type: "plusieurs", titre: "Quels sports pratiques-tu ?", sous: "Plusieurs choix possibles", poids: 3, phrase: tousDeux("vous pratiquez tous les deux"),
+    options: [["Musculation", "🏋️", "la musculation"], ["Course à pied", "🏃", "la course à pied"], ["Football", "⚽", "le foot"], ["Basket", "🏀", "le basket"],
+      ["Natation", "🏊", "la natation"], ["Vélo", "🚴", "le vélo"], ["Yoga", "🧘", "le yoga"], ["Danse", "💃", "la danse"], ["Arts martiaux", "🥋", "les arts martiaux"],
+      ["Randonnée", "🥾", "la randonnée"], ["Escalade", "🧗", "l'escalade"], ["Tennis / padel", "🎾", "le tennis ou le padel"], ["Pas encore de sport", "🛋️", null]] },
+  { id: "loisirs", s: "A", type: "plusieurs", titre: "Qu'est-ce qui te passionne ?", sous: "Jeux vidéo, lecture, cuisine, création…", poids: 2, phrase: tousDeux("vous aimez tous les deux"),
+    options: [["Jeux vidéo", "🎮", "les jeux vidéo"], ["Lecture", "📚", "lire"], ["Cuisine", "🍳", "cuisiner"], ["Photo", "📷", "la photo"], ["Art & dessin", "🎨", "l'art et le dessin"],
+      ["Jouer de la musique", "🎸", "jouer de la musique"], ["Cinéma & séries", "🎬", "le cinéma et les séries"], ["Restaurants", "🍜", "découvrir de nouveaux restaurants"],
+      ["Mode", "👗", "la mode"], ["Tech & code", "💻", "la tech"], ["Nature & animaux", "🐾", "la nature"], ["Écriture", "✍️", "écrire"]] },
+  { id: "musique", s: "A", type: "plusieurs", titre: "Quelle musique écoutes-tu ?", poids: 1, phrase: tousDeux("vous écoutez tous les deux"),
+    options: [["Rap / Hip-hop", "🎤", "du rap"], ["Pop", "🎧", "de la pop"], ["Rock", "🎸", "du rock"], ["Électro", "🎛️", "de l'électro"], ["R&B / Soul", "🎷", "du R&B"],
+      ["Classique", "🎻", "du classique"], ["Jazz", "🎺", "du jazz"], ["Afro / Latino", "🪘", "de l'afro et du latino"], ["K-pop", "💜", "de la K-pop"], ["Metal", "🤘", "du metal"],
+      ["Variété française", "🎙️", "de la variété française"]] },
+
+  { id: "langues", s: "B", type: "plusieurs", titre: "Quelles langues parles-tu ?", poids: 2, phrase: tousDeux("vous parlez tous les deux"), options: LANGUES_Q },
+  { id: "apprendre", s: "B", type: "plusieurs", titre: "Quelle langue aimerais-tu apprendre ?", options: LANGUES_Q.slice(1) },
+  { id: "voyage", s: "B", type: "un", titre: "Aimes-tu voyager ?", poids: 2, phrase: p => p,
+    options: [["J'adore", "✈️", "vous adorez voyager"], ["De temps en temps", "🧳", null], ["Pas trop", "🏡", null]] },
+
+  { id: "objectif", s: "C", type: "plusieurs", max: 3, titre: "Tes objectifs en ce moment ?", sous: "Jusqu'à 3 choix", poids: 3, phrase: tousDeux("vous voulez tous les deux"),
+    options: [["Être en forme", "💪", "être en forme"], ["Apprendre de nouvelles compétences", "🧠", "apprendre de nouvelles compétences"], ["Lancer un projet perso", "🚀", "lancer un projet perso"],
+      ["Créer une entreprise", "💼", "créer une entreprise"], ["Reprendre des études / me former", "🎓", "vous former"], ["Prendre confiance en moi", "🌱", "prendre confiance en vous"],
+      ["Développer mon réseau", "🤝", "développer votre réseau"], ["Changer de vie", "🔄", "changer de vie"], ["Mieux m'organiser", "🗓️", "mieux vous organiser"],
+      ["Prendre soin de mon mental", "🧘", "prendre soin de votre mental"]] },
+  { id: "periode", s: "C", type: "un", titre: "Es-tu dans une période de changement dans ta vie ?", poids: 2, phrase: p => p,
+    options: [["Oui, un gros changement", "🌪️", "vous traversez tous les deux une période de changement"], ["Un peu", "🌤️", null], ["Non, c'est stable", "⚓", null]] },
+  { id: "defi_annee", s: "C", type: "texte", titre: "Le plus grand défi que tu veux relever cette année ?", placeholder: "Ex : courir un semi-marathon, lancer ma boutique…" },
+
+  { id: "rythme", s: "D", type: "un", titre: "Plutôt du matin ou du soir ?", poids: 1, phrase: tousDeux("vous êtes tous les deux"),
+    options: [["Du matin", "🌅", "du matin"], ["Du soir", "🌙", "du soir"]] },
+  { id: "aventure", s: "D", type: "un", titre: "Plutôt aventurier·ère ou casanier·ère ?", poids: 1, phrase: tousDeux("vous êtes tous les deux"),
+    options: [["Aventurier·ère", "🧭", "aventuriers"], ["Casanier·ère", "🛋️", "casaniers"], ["Entre les deux", "⚖️", null]] },
+
+  { id: "sociable", s: "E", type: "un", titre: "Plutôt introverti·e ou extraverti·e ?", poids: 1, phrase: tousDeux("vous êtes tous les deux"),
+    options: [["Introverti·e", "🌙", "introvertis"], ["Extraverti·e", "☀️", "extravertis"], ["Un peu des deux", "🌗", null]] },
+  { id: "esprit", s: "E", type: "un", titre: "Plutôt créatif, analytique ou pragmatique ?", poids: 1, phrase: tousDeux("vous êtes tous les deux"),
+    options: [["Créatif·ve", "🎨", "créatifs"], ["Analytique", "🔬", "analytiques"], ["Pragmatique", "🛠️", "pragmatiques"]] },
+  { id: "valeurs", s: "E", type: "plusieurs", max: 3, titre: "Les valeurs les plus importantes pour toi ?", sous: "3 choix maximum", poids: 1.5, phrase: p => `${p} compte pour vous deux`,
+    options: [["Famille", "👨‍👩‍👧", "la famille"], ["Amitié", "🤝", "l'amitié"], ["Liberté", "🕊️", "la liberté"], ["Respect", "🙏", "le respect"], ["Ambition", "🚀", "l'ambition"],
+      ["Santé", "💚", "la santé"], ["Partage", "🍞", "le partage"], ["Authenticité", "💎", "l'authenticité"], ["Écologie", "🌍", "l'écologie"], ["Spiritualité", "✨", "la spiritualité"],
+      ["Justice", "⚖️", "la justice"]] },
+
+  // « majeur » en 4e position : choix réservé aux 18 ans et plus
+  { id: "recherche", s: "F", type: "plusieurs", obligatoire: true, titre: "Qui as-tu envie de rencontrer ?", sous: "Plusieurs choix possibles", poids: 3, phrase: tousDeux("vous cherchez tous les deux"),
+    options: [["Partenaires de sport", "🏃", "des partenaires de sport"], ["Compagnons de voyage", "✈️", "des compagnons de voyage"],
+      ["Associé·es pour entreprendre", "💼", "des personnes avec qui entreprendre"], ["Apprendre ensemble", "📚", "des personnes avec qui apprendre"],
+      ["Sortir et découvrir", "🍻", "des personnes pour sortir et découvrir"], ["Mêmes ambitions", "🚀", "des personnes ambitieuses"],
+      ["Même période de vie", "🌱", "des personnes qui vivent la même période"], ["Nouvelle amitié", "🤝", "de nouvelles amitiés"],
+      ["Échanger sur nos passions", "💬", "des échanges sur vos passions"], ["Rencontre amoureuse", "💘", "une rencontre amoureuse", "majeur"]] },
+  { id: "presentation", s: "F", type: "texte", titre: "Présente-toi en une ou deux phrases", placeholder: "Ce qui te motive, ce que tu aimes partager…" },
+  { id: "photo", s: "F", type: "photo", titre: "Ajoute une photo de profil", sous: "Facultatif. Ton profil met en avant tes affinités, pas ton apparence." }
+];
+let qIndex = null; // question affichée (null = pas de questionnaire en cours)
+const optionsVisibles = q => q.options.filter(o => o[3] !== "majeur" || groupeAge(S.profil?.age || 18) === "majeur");
+
+// Réponses des profils d'exemple (avec un serveur, ce seraient les réponses des vrais membres)
+const DEMO_AFFINITES = {
+  "lina.moves": { sports: ["Danse", "Course à pied"], loisirs: ["Cuisine", "Cinéma & séries"], musique: ["Pop", "Afro / Latino"], films: ["Comédie", "Romance"], langues: ["Français", "Anglais", "Espagnol"], apprendre: ["Italien"], voyage: "J'adore", objectif: ["Être en forme", "Prendre confiance en moi"], rythme: "Du matin", sortir: "Sortir", organisation: "Spontané·e", aventure: "Aventurier·ère", sociable: "Extraverti·e", valeurs: ["Amitié", "Santé", "Partage"], recherche: ["Partenaires de sport", "Sortir et découvrir", "Nouvelle amitié"], defi_annee: "Courir mon premier 10 km", destination: "Le Mexique" },
+  "theo.lit": { sports: ["Randonnée"], loisirs: ["Lecture", "Écriture", "Cinéma & séries"], musique: ["Rock", "Jazz"], films: ["Science-fiction", "Drame"], langues: ["Français", "Anglais"], apprendre: ["Japonais"], voyage: "De temps en temps", objectif: ["Apprendre de nouvelles compétences", "Lancer un projet perso"], rythme: "Du soir", sortir: "Rester chez moi", organisation: "Organisé·e", aventure: "Casanier·ère", sociable: "Introverti·e", valeurs: ["Authenticité", "Liberté", "Respect"], recherche: ["Apprendre ensemble", "Échanger sur nos passions", "Nouvelle amitié"], defi_annee: "Écrire ma première nouvelle", destination: "Le Japon" },
+  "sana.zen": { sports: ["Yoga", "Danse"], loisirs: ["Art & dessin", "Lecture"], musique: ["R&B / Soul", "K-pop"], films: ["Animation", "Romance"], langues: ["Français", "Anglais", "Arabe"], apprendre: ["Coréen"], voyage: "J'adore", objectif: ["Prendre confiance en moi", "Prendre soin de mon mental"], rythme: "Du soir", sortir: "Un peu des deux", organisation: "Organisé·e", aventure: "Entre les deux", sociable: "Introverti·e", valeurs: ["Famille", "Respect", "Authenticité"], recherche: ["Nouvelle amitié", "Même période de vie", "Échanger sur nos passions"], defi_annee: "Oser prendre la parole en public", destination: "La Corée du Sud" },
+  "noah.run": { sports: ["Course à pied", "Vélo", "Musculation"], loisirs: ["Tech & code", "Restaurants"], musique: ["Électro", "Rap / Hip-hop"], films: ["Action", "Thriller"], langues: ["Français", "Anglais", "Allemand"], apprendre: ["Espagnol"], voyage: "J'adore", objectif: ["Être en forme", "Créer une entreprise"], rythme: "Du matin", sortir: "Sortir", organisation: "Organisé·e", aventure: "Aventurier·ère", sociable: "Un peu des deux", freq_sport: "Tous les jours", valeurs: ["Ambition", "Santé", "Liberté"], recherche: ["Partenaires de sport", "Associé·es pour entreprendre", "Mêmes ambitions", "Compagnons de voyage"], defi_annee: "Un semi-marathon en moins de 1 h 45", destination: "La Nouvelle-Zélande" },
+  "ines.draws": { sports: ["Escalade"], loisirs: ["Art & dessin", "Photo", "Jeux vidéo"], musique: ["Pop", "Électro"], films: ["Animation", "Science-fiction"], langues: ["Français", "Anglais", "Portugais"], apprendre: ["Japonais"], voyage: "De temps en temps", objectif: ["Apprendre de nouvelles compétences", "Lancer un projet perso"], rythme: "Du soir", sortir: "Rester chez moi", organisation: "Spontané·e", aventure: "Entre les deux", sociable: "Introverti·e", esprit: "Créatif·ve", valeurs: ["Liberté", "Authenticité", "Partage"], recherche: ["Apprendre ensemble", "Échanger sur nos passions", "Nouvelle amitié", "Rencontre amoureuse"], defi_annee: "Ouvrir ma boutique d'illustrations", destination: "L'Islande" },
+  "adam.early": { sports: ["Football", "Musculation"], loisirs: ["Jeux vidéo", "Restaurants"], musique: ["Rap / Hip-hop"], films: ["Action", "Comédie"], langues: ["Français", "Arabe", "Anglais"], apprendre: ["Espagnol"], voyage: "J'adore", objectif: ["Mieux m'organiser", "Être en forme", "Créer une entreprise"], rythme: "Du matin", sortir: "Sortir", organisation: "Organisé·e", aventure: "Aventurier·ère", sociable: "Extraverti·e", valeurs: ["Famille", "Ambition", "Respect"], recherche: ["Partenaires de sport", "Mêmes ambitions", "Associé·es pour entreprendre"], defi_annee: "Lancer mon business de sneakers", destination: "Dubaï" },
+  "jade.green": { sports: ["Yoga", "Randonnée"], loisirs: ["Cuisine", "Restaurants", "Nature & animaux"], musique: ["Afro / Latino", "Pop"], films: ["Documentaire", "Comédie"], langues: ["Français", "Espagnol", "Anglais"], apprendre: ["Portugais"], voyage: "J'adore", objectif: ["Prendre soin de mon mental", "Lancer un projet perso"], rythme: "Du matin", sortir: "Un peu des deux", organisation: "Spontané·e", aventure: "Aventurier·ère", sociable: "Extraverti·e", valeurs: ["Écologie", "Partage", "Santé"], recherche: ["Compagnons de voyage", "Sortir et découvrir", "Nouvelle amitié"], defi_annee: "Ouvrir un food truck végétarien", destination: "Le Pérou" },
+  "karim.fit": { sports: ["Musculation", "Course à pied", "Arts martiaux"], loisirs: ["Tech & code", "Cuisine"], musique: ["Rap / Hip-hop", "R&B / Soul"], films: ["Action", "Documentaire"], langues: ["Français", "Arabe", "Anglais"], apprendre: ["Espagnol"], voyage: "J'adore", objectif: ["Créer une entreprise", "Développer mon réseau", "Être en forme"], rythme: "Du matin", sortir: "Sortir", organisation: "Organisé·e", aventure: "Aventurier·ère", sociable: "Extraverti·e", competition: "Très", freq_sport: "Tous les jours", valeurs: ["Ambition", "Famille", "Respect"], recherche: ["Partenaires de sport", "Associé·es pour entreprendre", "Mêmes ambitions", "Rencontre amoureuse"], defi_annee: "Lancer ma salle de sport", destination: "Le Japon" },
+  "lou.reads": { sports: ["Yoga"], loisirs: ["Lecture", "Écriture", "Photo"], musique: ["Jazz", "Classique"], films: ["Drame", "Documentaire"], langues: ["Français", "Anglais", "Italien"], apprendre: ["Allemand"], voyage: "De temps en temps", objectif: ["Reprendre des études / me former", "Apprendre de nouvelles compétences"], rythme: "Du matin", sortir: "Rester chez moi", organisation: "Organisé·e", aventure: "Casanier·ère", sociable: "Introverti·e", valeurs: ["Authenticité", "Respect", "Liberté"], recherche: ["Apprendre ensemble", "Échanger sur nos passions", "Nouvelle amitié"], defi_annee: "Reprendre un master de lettres", destination: "L'Écosse" },
+  "maelys.art": { sports: ["Danse"], loisirs: ["Art & dessin", "Jouer de la musique", "Mode"], musique: ["K-pop", "Pop"], films: ["Animation", "Comédie"], langues: ["Français", "Anglais"], apprendre: ["Coréen", "Japonais"], voyage: "J'adore", objectif: ["Prendre confiance en moi", "Apprendre de nouvelles compétences"], rythme: "Du soir", sortir: "Un peu des deux", organisation: "Spontané·e", aventure: "Entre les deux", sociable: "Introverti·e", esprit: "Créatif·ve", valeurs: ["Amitié", "Liberté", "Authenticité"], recherche: ["Nouvelle amitié", "Échanger sur nos passions", "Apprendre ensemble"], defi_annee: "Exposer mes dessins", destination: "Séoul" },
+  "yanis.code": { sports: ["Basket"], loisirs: ["Jeux vidéo", "Tech & code"], musique: ["Électro", "Rap / Hip-hop"], films: ["Science-fiction", "Action"], langues: ["Français", "Anglais", "Turc"], apprendre: ["Japonais"], voyage: "De temps en temps", objectif: ["Apprendre de nouvelles compétences", "Lancer un projet perso", "Créer une entreprise"], rythme: "Du soir", sortir: "Rester chez moi", organisation: "Organisé·e", aventure: "Casanier·ère", sociable: "Introverti·e", esprit: "Analytique", valeurs: ["Ambition", "Amitié", "Liberté"], recherche: ["Apprendre ensemble", "Mêmes ambitions", "Partenaires de sport"], defi_annee: "Publier mon jeu sur mobile", destination: "Tokyo" },
+  "clara.zen": { sports: ["Yoga", "Natation", "Randonnée"], loisirs: ["Lecture", "Nature & animaux", "Cuisine"], musique: ["Classique", "Jazz"], films: ["Documentaire", "Drame"], langues: ["Français", "Anglais", "Espagnol"], apprendre: ["Italien"], voyage: "J'adore", objectif: ["Prendre soin de mon mental", "Changer de vie"], periode: "Oui, un gros changement", rythme: "Du matin", sortir: "Un peu des deux", organisation: "Organisé·e", aventure: "Aventurier·ère", sociable: "Un peu des deux", equilibre: "C'est ma priorité", valeurs: ["Santé", "Spiritualité", "Authenticité"], recherche: ["Compagnons de voyage", "Même période de vie", "Nouvelle amitié", "Rencontre amoureuse"], defi_annee: "Partir 3 mois en Amérique du Sud", destination: "La Patagonie" },
+  "hugo.run": { sports: ["Course à pied", "Vélo", "Randonnée"], loisirs: ["Photo", "Nature & animaux"], musique: ["Rock", "Électro"], films: ["Action", "Science-fiction"], langues: ["Français", "Anglais"], apprendre: ["Espagnol"], voyage: "J'adore", objectif: ["Être en forme", "Changer de vie"], periode: "Oui, un gros changement", rythme: "Du matin", sortir: "Sortir", organisation: "Spontané·e", aventure: "Aventurier·ère", sociable: "Un peu des deux", competition: "Très", freq_sport: "Tous les jours", valeurs: ["Liberté", "Santé", "Amitié"], recherche: ["Partenaires de sport", "Compagnons de voyage", "Sortir et découvrir"], defi_annee: "Mon premier trail de 30 km", destination: "Les Dolomites" },
+  "emma.lang": { sports: ["Natation", "Danse"], loisirs: ["Cinéma & séries", "Restaurants"], musique: ["Afro / Latino", "Pop"], films: ["Romance", "Comédie"], langues: ["Français", "Anglais", "Espagnol"], apprendre: ["Portugais", "Italien"], voyage: "J'adore", cultures: "Carrément", objectif: ["Apprendre de nouvelles compétences", "Reprendre des études / me former"], rythme: "Du soir", sortir: "Sortir", organisation: "Spontané·e", aventure: "Aventurier·ère", sociable: "Extraverti·e", valeurs: ["Amitié", "Partage", "Liberté"], recherche: ["Compagnons de voyage", "Apprendre ensemble", "Sortir et découvrir", "Nouvelle amitié"], defi_annee: "Partir en Erasmus à Madrid", destination: "L'Argentine" },
+  "rayan.detox": { sports: ["Football", "Musculation"], loisirs: ["Photo", "Nature & animaux", "Lecture"], musique: ["Rap / Hip-hop", "R&B / Soul"], films: ["Documentaire", "Thriller"], langues: ["Français", "Arabe", "Anglais"], apprendre: ["Chinois"], voyage: "De temps en temps", objectif: ["Prendre soin de mon mental", "Mieux m'organiser", "Développer mon réseau"], rythme: "Du matin", sortir: "Sortir", organisation: "Organisé·e", aventure: "Entre les deux", sociable: "Un peu des deux", valeurs: ["Famille", "Respect", "Santé"], recherche: ["Partenaires de sport", "Mêmes ambitions", "Échanger sur nos passions"], defi_annee: "Moins d'1 h par jour sur mon téléphone", destination: "Le Maroc" },
+  "lea.early": { sports: ["Course à pied", "Natation"], loisirs: ["Lecture", "Cuisine"], musique: ["Pop", "Variété française"], films: ["Comédie", "Romance"], langues: ["Français", "Anglais", "Espagnol"], apprendre: ["Italien"], voyage: "J'adore", objectif: ["Être en forme", "Mieux m'organiser"], rythme: "Du matin", sortir: "Un peu des deux", organisation: "Organisé·e", aventure: "Aventurier·ère", sociable: "Extraverti·e", valeurs: ["Famille", "Amitié", "Santé"], recherche: ["Partenaires de sport", "Nouvelle amitié", "Même période de vie"], defi_annee: "Courir mon premier 10 km", destination: "La Grèce" }
+};
+
+/* ---------- Algorithme d'affinité ---------- */
+const enListe = v => v == null || v === "" ? [] : [].concat(v);
+const langueEnMots = v => (LANGUES_Q.find(l => l[0] === v)?.[2]) || v.toLowerCase();
+// Liste des points communs entre mes réponses (a) et celles d'un membre (b), du plus important au moins important
+function pointsCommuns(a, b, d) {
+  const pts = [];
+  for (const q of QUESTIONS) {
+    if (!q.phrase) continue;
+    const lb = new Set(enListe(b[q.id]));
+    for (const v of enListe(a[q.id])) {
+      const o = q.options.find(x => x[0] === v);
+      if (!lb.has(v) || !o || o[2] === null) continue;
+      pts.push({ poids: q.poids, court: `${o[1]} ${v}`, phrase: q.phrase(o[2] ?? v.toLowerCase()) });
+    }
+  }
+  // Échange de langues : il/elle parle une langue que tu veux apprendre, et inversement
+  for (const v of enListe(a.apprendre)) if (enListe(b.langues).includes(v))
+    pts.push({ poids: 2, court: `🗣️ ${v}`, phrase: `${d.nom} parle ${langueEnMots(v)}, que tu veux apprendre` });
+  for (const v of enListe(b.apprendre)) if (v !== "Français" && enListe(a.langues).includes(v))
+    pts.push({ poids: 1.5, court: `🗣️ ${v}`, phrase: `${d.nom} veut apprendre ${langueEnMots(v)}, que tu parles` });
+  // Défis ÉLAN en cours ou réalisés
+  const actifs = new Set(partsActives().map(p => p.challenge));
+  const faits = new Set(S.parts.filter(p => p.statut === "termine").map(p => p.challenge));
+  for (const x of d.defis || []) if (actifs.has(x) || faits.has(x)) { const c = defi(x); if (c) pts.push({ poids: 3, court: `${c.emoji} ${c.titre}`, phrase: `vous suivez tous les deux le défi « ${c.titre} »` }); }
+  for (const x of d.termines || []) {
+    const c = defi(x); if (!c) continue;
+    if (actifs.has(x)) pts.push({ poids: 3, court: `🏅 ${c.titre}`, phrase: `${d.nom} a déjà réussi « ${c.titre} », que tu fais en ce moment` });
+    else if (faits.has(x)) pts.push({ poids: 2, court: `🏅 ${c.titre}`, phrase: `vous avez tous les deux réussi « ${c.titre} »` });
+  }
+  return pts.sort((x, y) => y.poids - x.poids);
+}
+// Indicateur d'affinité en % (ce n'est pas une mesure scientifique : il résume les points communs)
+const pourcentageAffinite = score => Math.min(97, Math.round(25 + 72 * (1 - Math.exp(-score / 14))));
+function explicationAffinite(pts) {
+  if (!pts.length) return "Peu de points communs pour l'instant : l'occasion de découvrir d'autres horizons ✨";
+  const phrases = pts.slice(0, 4).map(p => p.phrase), reste = pts.length - phrases.length;
+  const liste = phrases.length > 1 ? phrases.slice(0, -1).join(", ") + (reste ? ", " : " et ") + phrases.at(-1) : phrases[0];
+  return `Vous avez ${pts.length} point${pts.length > 1 ? "s" : ""} commun${pts.length > 1 ? "s" : ""} : ${liste}${reste ? ` et ${reste} autre${reste > 1 ? "s" : ""}` : ""}.`;
+}
+
+function profilsRencontre() {
+  const r = S.rencontre, monGroupe = groupeAge(S.profil?.age || 18), moi = S.affinites.reponses;
+  return Object.entries(DEMO_USERS)
+    .filter(([u, d]) => groupeAge(d.age) === monGroupe && !r.masques.includes(u))
+    .map(([u, d]) => {
+      const pts = pointsCommuns(moi, DEMO_AFFINITES[u] || {}, d);
+      const score = pts.reduce((s, p) => s + p.poids, 0), km = DEMO_DISTANCES_KM[u] ?? 999;
+      // Classement : d'abord les affinités, avec un bonus pour les personnes proches
+      return { u, d, km, pts, score, pct: pourcentageAffinite(score), ordre: score + Math.max(0, 4 - km / 15) };
+    })
+    .filter(p => filtreRencontre === "tous" || [...p.d.defis, ...(p.d.termines || [])].includes(filtreRencontre))
+    .filter(p => filtreType === "tous" || enListe(DEMO_AFFINITES[p.u]?.recherche).includes(filtreType))
+    .sort((a, b) => b.ordre - a.ordre);
+}
+
+const htmlSecuriteRencontre = () => `<p class="bandeau">🛡️ ÉLAN est réservé aux 18 ans et plus, et chaque membre vérifie son identité avec une pièce officielle.
+  Ne donne jamais ton adresse et, pour une première rencontre, choisis un lieu public. 👋 Démo : profils d'exemple placés autour de toi.</p>`;
+
+/* ---------- Affichage des profils ---------- */
+const avatarRencontre = (d, photo, cls = "") => photo
+  ? `<span class="avatar-r ${cls}"><img src="${photo}" alt=""></span>`
+  : `<span class="avatar-r ${cls}" style="background:${d.couleur}">${echapper((d.nom || "?")[0])}</span>`;
+// Petites pastilles « emoji + valeur » pour une question donnée
+function chipsReponse(qid, valeurs, communs = []) {
+  const q = QUESTIONS.find(x => x.id === qid);
+  return enListe(valeurs).map(v => { const o = q?.options?.find(x => x[0] === v);
+    return `<span class="chip-defi ${communs.includes(v) ? "commun" : ""}">${o ? o[1] + " " : ""}${echapper(v)}</span>`; }).join("");
+}
+function boutonAmitie(u) {
+  return { ami: `<button class="btn clair" data-journee-ami="${u}">✓ Ami·e</button>`,
+    envoyee: `<button class="btn contour" disabled>Envoyée</button>`,
+    recue: `<button class="btn" data-accepter="${u}">Accepter</button>`,
+    aucun: `<button class="btn" data-demande-ami="${u}">+ Ajouter</button>` }[statutAmi(u)];
+}
+
+function htmlProfilRencontre({ u, d, km, pts, pct }) {
+  const a = DEMO_AFFINITES[u] || {};
+  return `<div class="carte profil-r">
+    <div class="tete">
+      <button data-voir-rencontre="${u}" aria-label="Voir le profil de ${d.nom}">${avatarRencontre(d)}</button>
+      <div style="flex:1;min-width:0"><b style="font-size:17px">${d.nom}, ${d.age} ans</b><div class="petit doux">📍 ${libelleDistance(km)}</div></div>
+      <div class="affinite" style="--p:${pct}"><b>${pct}%</b><small>affinité</small></div>
+    </div>
+    <p class="petit">${echapper(a.presentation || d.bio)}</p>
+    <p class="explication">✨ ${echapper(explicationAffinite(pts))}</p>
+    ${pts.length ? `<div class="chips-defis">${pts.slice(0, 5).map(p => `<span class="chip-defi commun">${echapper(p.court)}</span>`).join("")}</div>` : ""}
+    ${enListe(a.recherche).length ? `<div class="chips-defis"><span class="petit doux" style="align-self:center">🔎 Cherche :</span>${chipsReponse("recherche", enListe(a.recherche).slice(0, 3), enListe(S.affinites.reponses.recherche))}</div>` : ""}
+    <div class="actions">${boutonAmitie(u)}
+      <button class="btn contour" data-voir-rencontre="${u}">Voir le profil</button>
+      <button class="btn contour" data-masquer-profil="${u}" title="Ne plus voir ce profil" aria-label="Ne plus voir ce profil">✕</button>
+    </div>
   </div>`;
 }
 
-// Lecteur plein écran
-const LS = { file: [], i: 0, minuteur: null };
-function ouvrirStories(depart) {
-  const ordre = [...(mesStories().length ? ["moi"] : []), ...S.amis.filter(u => storiesDe(u).length)];
-  LS.file = ordre.slice(Math.max(0, ordre.indexOf(depart))).flatMap(storiesDe);
-  if (depart === "moi") LS.file = storiesDe("moi");
-  LS.i = 0;
-  // commencer à la première story non vue de cette personne
-  const premiere = LS.file.findIndex(s => s.auteur === depart && !S.storiesVues.includes(s.id));
-  if (premiere > 0) LS.i = premiere;
-  $("#lecteur-story").classList.add("visible"); document.body.style.overflow = "hidden";
-  afficherStory();
-}
-function afficherStory() {
-  clearTimeout(LS.minuteur);
-  const s = LS.file[LS.i];
-  if (!s) return fermerStories();
-  if (!S.storiesVues.includes(s.id)) { S.storiesVues.push(s.id); sauver("storiesVues"); }
-  const memes = LS.file.filter(x => x.auteur === s.auteur), pos = memes.indexOf(s);
-  const a = s.auteur === "moi" ? { nom: S.profil.pseudo, couleur: "var(--sauge-clair)" } : DEMO_USERS[s.auteur];
-  $("#lecteur-story").innerHTML = `<div class="ls-cadre">
-    <div class="ls-fond" style="background:${FONDS_STORY[s.fond] || FONDS_STORY[0]}">
-      ${s.image ? `<img src="${s.image}" alt="">` : ""}${s.texte ? `<div class="ls-texte">${echapper(s.texte)}</div>` : ""}</div>
-    <div class="ls-barres">${memes.map((_, i) => `<span><i style="width:${i < pos ? 100 : 0}%"></i></span>`).join("")}</div>
-    <div class="ls-entete"><span class="avatar" style="background:${a.couleur};color:var(--texte)">${echapper(a.nom[0])}</span>
-      <b>${echapper(a.nom)}</b><span class="petit" style="opacity:.75">${ilYa(s.date)}</span>
-      ${s.auteur === "moi" ? `<button class="petit" style="color:#fff;opacity:.8;margin-left:8px" data-supprimer-story="${s.id}">Supprimer</button>` : ""}
-      <button class="ls-fermer" data-action="fermer-story" aria-label="Fermer">×</button></div>
-    <button class="ls-zone g" data-action="story-prec" aria-label="Précédente"></button>
-    <button class="ls-zone d" data-action="story-suiv" aria-label="Suivante"></button></div>`;
-  const barre = $$("#lecteur-story .ls-barres i")[pos];
-  requestAnimationFrame(() => { barre.style.transition = "width 5s linear"; barre.style.width = "100%"; });
-  LS.minuteur = setTimeout(() => { LS.i++; afficherStory(); }, 5000);
-}
-function fermerStories() {
-  clearTimeout(LS.minuteur);
-  $("#lecteur-story").classList.remove("visible"); $("#lecteur-story").innerHTML = "";
-  document.body.style.overflow = "";
-  if (pageActuelle === "communaute") rafraichir();
+// Fiche complète d'un profil (ou de mon propre profil avec u = "moi")
+function voirFicheRencontre(u) {
+  const moi = u === "moi", mesRep = S.affinites.reponses;
+  const d = moi ? { nom: S.profil.pseudo, age: S.profil.age, couleur: "var(--sauge-clair)", bio: S.profil.bio || "", defis: partsActives().map(p => p.challenge), termines: [] } : DEMO_USERS[u];
+  const a = moi ? mesRep : (DEMO_AFFINITES[u] || {});
+  const pts = moi ? [] : pointsCommuns(mesRep, a, d);
+  const communs = qid => moi ? [] : enListe(a[qid]).filter(v => enListe(mesRep[qid]).includes(v));
+  const bloc = (titre, contenu) => contenu ? `<h3 style="margin-top:18px">${titre}</h3><div class="chips-defis" style="margin-top:8px">${contenu}</div>` : "";
+  const km = DEMO_DISTANCES_KM[u];
+  ouvrirFeuille(`
+    <div style="text-align:center">
+      ${avatarRencontre(d, moi ? mesRep.photo : null, "grand")}
+      <h2 style="margin-top:10px">${echapper(d.nom)}, ${d.age} ans</h2>
+      <p class="petit doux">${moi ? `📍 ${echapper(S.rencontre.ville || "Ville non renseignée")} · voici comment les autres te voient` : `📍 ${libelleDistance(km)} · compte d'exemple`}</p>
+      ${moi ? "" : `<div class="affinite grande" style="--p:${pourcentageAffinite(pts.reduce((s, p) => s + p.poids, 0))};margin:12px auto 0"><b>${pourcentageAffinite(pts.reduce((s, p) => s + p.poids, 0))}%</b><small>affinité</small></div>`}
+      ${a.presentation || d.bio ? `<p style="margin-top:10px">${echapper(a.presentation || d.bio)}</p>` : ""}
+    </div>
+    ${moi ? "" : `<div class="carte" style="margin-top:16px;padding:14px;box-shadow:none;background:var(--sauge-clair);border:none">
+      <b>✨ ${pts.length ? `${pts.length} point${pts.length > 1 ? "s" : ""} commun${pts.length > 1 ? "s" : ""}` : "Peu de points communs"}</b>
+      ${pts.length ? `<ul class="liste-points">${pts.map(p => `<li>${echapper(p.phrase.charAt(0).toUpperCase() + p.phrase.slice(1))}</li>`).join("")}</ul>` : `<p class="petit doux">L'occasion de découvrir d'autres horizons.</p>`}
+    </div>`}
+    ${bloc("🔎 Envie de rencontrer", chipsReponse("recherche", a.recherche, communs("recherche")))}
+    ${bloc("🚀 Objectifs actuels", chipsReponse("objectif", a.objectif, communs("objectif")) + (a.defi_annee ? `<span class="chip-defi">🎯 ${echapper(a.defi_annee)}</span>` : ""))}
+    ${bloc("🏅 Défis ÉLAN", [...(d.defis || []), ...(d.termines || [])].map(x => defi(x)).filter(Boolean).map(c => `<span class="chip-defi">${c.emoji} ${echapper(c.titre)}</span>`).join(""))}
+    ${bloc("🏃 Passions et activités", chipsReponse("sports", a.sports, communs("sports")) + chipsReponse("loisirs", a.loisirs, communs("loisirs")))}
+    ${bloc("🎧 Musique", chipsReponse("musique", a.musique, communs("musique")))}
+    ${bloc("🗣️ Langues", chipsReponse("langues", a.langues, communs("langues")) + enListe(a.apprendre).map(v => `<span class="chip-defi">📖 Apprend ${echapper(langueEnMots(v))}</span>`).join(""))}
+    ${bloc("✈️ Voyages", a.voyage ? chipsReponse("voyage", a.voyage, communs("voyage")) : "")}
+    ${bloc("☀️ Mode de vie et personnalité", ["rythme", "aventure", "sociable", "esprit", "periode"].map(q => chipsReponse(q, a[q], communs(q))).join(""))}
+    ${bloc("💎 Valeurs", chipsReponse("valeurs", a.valeurs, communs("valeurs")))}
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:20px">
+      ${moi ? `<button class="btn large" data-action="refaire-questionnaire" data-fermer>✏️ Modifier mes réponses</button>`
+        : `${boutonAmitie(u).replace('class="btn', 'class="btn large')}
+          <button class="btn contour" data-masquer-profil="${u}" data-fermer>Ne plus voir ce profil</button>`}
+    </div>`);
 }
 
-// Création d'une story
-const brouillonStory = { texte: "", fond: 0, image: null };
-function editeurStory() {
-  ouvrirFeuille(`<h2>Nouvelle story</h2><p class="petit doux" style="margin:4px 0 14px">Visible 24 h, uniquement par tes amis.</p>
-    <div class="apercu-story" style="background:${FONDS_STORY[brouillonStory.fond]}">${brouillonStory.image ? `<img src="${brouillonStory.image}" alt="">` : ""}
-      <span style="position:relative;white-space:pre-wrap" id="apercu-texte-story">${echapper(brouillonStory.texte) || "Ton message ici ✨"}</span></div>
-    <textarea class="champ" id="texte-story" maxlength="140" style="margin-top:12px;min-height:70px" placeholder="Jour 5 validé 🔥, une victoire, une motivation…">${echapper(brouillonStory.texte)}</textarea>
-    <div class="entre" style="margin-top:12px">
-      <div class="fonds-story">${FONDS_STORY.map((f, i) => `<button style="background:${f}" class="${i === brouillonStory.fond && !brouillonStory.image ? "active" : ""}" data-fond-story="${i}" aria-label="Fond ${i + 1}"></button>`).join("")}</div>
-      <button class="btn contour petit" data-action="photo-story">${brouillonStory.image ? "✕ Photo" : "📷 Photo"}</button></div>
-    <button class="btn large" style="margin-top:16px" data-action="publier-story">Publier ma story</button>`);
-  $("#texte-story").addEventListener("input", e => { brouillonStory.texte = e.target.value; $("#apercu-texte-story").textContent = e.target.value || "Ton message ici ✨"; });
+/* ---------- Questionnaire : affichage ---------- */
+function htmlQuestion() {
+  const q = QUESTIONS[qIndex], rep = S.affinites.reponses[q.id], n = QUESTIONS.length, dernier = qIndex === n - 1;
+  const sec = SECTIONS_Q[q.s];
+  let corps = "";
+  if (q.type === "un" || q.type === "plusieurs") corps = `<div class="q-options ${q.type}">${optionsVisibles(q).map(o =>
+    `<button class="q-option ${enListe(rep).includes(o[0]) ? "active" : ""}" data-q-option="${echapper(o[0])}"><span>${o[1]}</span>${echapper(o[0])}</button>`).join("")}</div>`;
+  if (q.type === "texte") corps = `<textarea class="champ" id="q-texte" maxlength="140" placeholder="${echapper(q.placeholder || "")}">${echapper(rep || "")}</textarea>`;
+  if (q.type === "photo") corps = `<div class="q-photo">
+      ${avatarRencontre({ nom: S.profil?.pseudo, couleur: "var(--sauge-clair)" }, rep, "grand")}
+      <button class="btn contour" data-action="choisir-photo">📷 ${rep ? "Changer de photo" : "Choisir une photo"}</button>
+      ${rep ? `<button class="petit doux" data-action="retirer-photo">Retirer la photo</button>` : ""}
+      <input type="file" id="q-photo" accept="image/*" hidden></div>`;
+  const peutSuivre = true;
+  return `<div class="questionnaire">
+    <div class="q-haut">
+      <button class="q-retour" data-q-nav="retour" aria-label="Question précédente">←</button>
+      <div class="q-progression"><span style="width:${(qIndex + 1) / n * 100}%"></span></div>
+      <span class="petit doux">${qIndex + 1}/${n}</span>
+    </div>
+    <div class="q-corps" key="${q.id}">
+      <span class="q-section">${sec.emoji} ${sec.nom}</span>
+      <h1 class="q-titre">${q.titre}</h1>
+      ${q.sous ? `<p class="doux" style="margin-top:-6px">${q.sous}</p>` : ""}
+      ${corps}
+    </div>
+    <div class="q-bas">
+      ${q.obligatoire ? "" : `<button class="btn contour" data-q-nav="passer">Passer</button>`}
+      ${peutSuivre ? `<button class="btn" data-q-nav="suivant">${dernier ? "Terminer ✨" : "Suivant"}</button>` : ""}
+    </div>
+  </div>`;
 }
-$("#fichier-story").addEventListener("change", async e => {
-  const f = e.target.files[0]; e.target.value = "";
-  if (!f || !f.type.startsWith("image/")) return;
-  try { brouillonStory.image = await reduireImage(f); } catch { return toast("Impossible de lire cette image"); }
-  editeurStory();
+function questionSuivante(sens = 1) {
+  const q = QUESTIONS[qIndex];
+  if (sens > 0 && q.type === "texte") {
+    const t = $("#q-texte").value.trim();
+    if (t) S.affinites.reponses[q.id] = t; else delete S.affinites.reponses[q.id];
+    sauver("affinites");
+  }
+  if (sens > 0 && q.obligatoire && !enListe(S.affinites.reponses[q.id]).length) return toast("Choisis au moins une réponse 🙂");
+  qIndex += sens;
+  if (qIndex < 0) qIndex = null; // retour à l'introduction
+  else if (qIndex >= QUESTIONS.length) {
+    qIndex = null; S.affinites.fini = true; sauver("affinites");
+    toast("Merci ! Ton profil d'affinités est prêt ✨");
+  }
+  RENDUS.rencontres(); window.scrollTo({ top: 0 });
+}
+function choisirOption(valeur) {
+  const q = QUESTIONS[qIndex], R = S.affinites.reponses;
+  if (q.type === "un") { // on sélectionne seulement : on avance avec le bouton « Suivant »
+    R[q.id] = valeur; sauver("affinites"); return RENDUS.rencontres();
+  }
+  const l = enListe(R[q.id]);
+  if (l.includes(valeur)) R[q.id] = l.filter(v => v !== valeur);
+  else if (q.max && l.length >= q.max) return toast(`${q.max} choix maximum`);
+  else R[q.id] = [...l, valeur];
+  sauver("affinites"); RENDUS.rencontres();
+}
+
+/* ---------- Page Rencontres ---------- */
+const enteteRencontres = droite => `<div class="entete-page"><div><div class="sur-titre">Selon tes affinités</div><h1>Rencontres</h1></div>${droite || ""}</div>`;
+RENDUS.rencontres = () => {
+  $("#page-rencontres").innerHTML = estVerifie() ? htmlRencontres() : htmlVerificationRequise("Rencontres", "aux Rencontres");
+};
+// Photo de profil choisie pendant le questionnaire (réduite avant d'être enregistrée)
+document.addEventListener("change", async e => {
+  if (e.target.id !== "q-photo" || !e.target.files[0]) return;
+  try { S.affinites.reponses.photo = await reduireImage(e.target.files[0]); sauver("affinites"); RENDUS.rencontres(); }
+  catch { toast("Cette image n'a pas pu être chargée"); }
 });
+function htmlRencontres() {
+  const r = S.rencontre, A = S.affinites;
+  if (qIndex !== null) return htmlQuestion();
+
+  // 1) Tout au début : la zone de rencontre (modifiable ensuite dans ⚙️ Paramètres › Rencontres)
+  if (r.lat == null) return `${enteteRencontres()}
+    <div class="carte rencontre-intro">
+      <div class="gros-emoji">📍</div>
+      <h2>Où veux-tu faire des rencontres ?</h2>
+      <p class="doux">On te présentera d'abord des personnes proches de chez toi, pour pouvoir se retrouver en vrai.</p>
+      <div style="text-align:left"><label class="etiquette">Ta ville</label>
+        <select class="champ" id="ville-rencontre"><option value="">Choisis ta ville…</option>${VILLES.map(v => `<option>${v[0]}</option>`).join("")}</select></div>
+      <button class="btn contour" data-action="geoloc">📍 Utiliser ma position</button>
+      <div style="text-align:left"><label class="etiquette">Distance maximum</label>
+        <div class="segments six">${RAYONS.map(k => `<button class="${r.rayon === k ? "active" : ""}" data-rayon="${k ?? 0}">${k ? "< " + k + " km" : "Sans limite"}</button>`).join("")}</div></div>
+      <div class="entre" style="text-align:left"><div><b class="petit">Apparaître dans les rencontres</b><p class="petit doux">Les membres proches de toi peuvent découvrir ton profil.</p></div>
+        <button class="interrupteur ${r.visible ? "on" : ""}" data-action="visible-rencontre" aria-label="Apparaître dans les rencontres"></button></div>
+      <button class="btn large" data-action="valider-ville">Continuer</button>
+      <p class="petit doux">🔒 Ta position exacte n'est jamais montrée : les autres voient seulement une distance arrondie. Tu pourras tout modifier dans ⚙️ Paramètres.</p>
+    </div>
+    ${htmlSecuriteRencontre()}`;
+
+  // 2) Questionnaire avant de découvrir les profils
+  if (!A.fini) return `${enteteRencontres()}
+    <div class="carte rencontre-intro">
+      <div class="gros-emoji">🧩</div>
+      <h2>Apprenons à te connaître</h2>
+      <p class="doux">Quelques questions rapides sur tes passions, tes objectifs et ton mode de vie, pour te présenter des personnes qui te correspondent vraiment : amitié, sport, voyages, projets… et plus si affinités.</p>
+      <div class="chips-defis" style="justify-content:center">${Object.values(SECTIONS_Q).map(s => `<span class="chip-defi">${s.emoji} ${s.nom}</span>`).join("")}</div>
+      <p class="petit doux">⏱️ Environ 2 minutes · surtout des boutons · la plupart des questions sont facultatives</p>
+      <button class="btn large" data-action="commencer-questionnaire">${Object.keys(A.reponses).length ? "Reprendre le questionnaire" : "Commencer"}</button>
+    </div>
+    ${htmlSecuriteRencontre()}`;
+
+  // 3) Profils recommandés
+  const mes = partsActives(), mesTypes = enListe(A.reponses.recherche);
+  if (filtreRencontre !== "tous" && !mes.some(p => p.challenge === filtreRencontre)) filtreRencontre = "tous";
+  if (filtreType !== "tous" && !mesTypes.includes(filtreType)) filtreType = "tous";
+  const tous = profilsRencontre();
+  const proches = tous.filter(p => r.rayon == null || p.km <= r.rayon);
+  const loin = r.rayon == null ? [] : tous.filter(p => p.km > r.rayon).sort((a, b) => b.score - a.score).slice(0, 3);
+  return `${enteteRencontres(`<button class="btn clair petit" style="flex-shrink:0" data-voir-rencontre="moi">👤 Mon profil</button>`)}
+    <button class="resume-zone" data-ouvrir-param="rencontres" aria-label="Modifier ma zone et mes filtres dans les paramètres">
+      <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">📍 <b>${echapper(r.ville)}</b> · ${r.rayon ? `< ${r.rayon} km` : "sans limite"}${filtreType !== "tous" ? ` · ${echapper(filtreType)}` : ""}${filtreRencontre !== "tous" && defi(filtreRencontre) ? ` · ${defi(filtreRencontre).emoji}` : ""}</span>
+      <span class="reglages">${ICONE_REGLAGES}Modifier</span>
+    </button>
+    <p class="petit doux" style="margin:0 2px">${proches.length} profil${proches.length > 1 ? "s" : ""} ${r.rayon ? `à moins de ${r.rayon} km` : "sans limite de distance"} · les plus compatibles et les plus proches d'abord</p>
+    ${proches.map(htmlProfilRencontre).join("") || `<div class="carte vide"><div class="emoji">🔭</div>Personne dans ce rayon pour l'instant.<br>Essaie d'agrandir la zone.</div>`}
+    ${loin.length ? `<div class="groupe-titre" style="margin-top:8px"><h2><span class="pastille" style="background:var(--lavande)"></span>Un peu plus loin</h2><span class="petit doux">très compatibles</span></div>
+      ${loin.map(htmlProfilRencontre).join("")}` : ""}
+    <p class="petit doux" style="margin:0 2px">ℹ️ Le pourcentage d'affinité résume vos points communs selon vos réponses. C'est un repère, pas une mesure scientifique.</p>
+    ${htmlSecuriteRencontre()}`;
+}
 
 /* =====================================================================
    COACH DES CHALLENGES « APPRENDRE »
@@ -1757,7 +2370,8 @@ function graphique(act) {
   }).join("");
   return `<svg viewBox="0 0 ${L} ${H}" width="100%" role="img" aria-label="Validations des 14 derniers jours"><defs><linearGradient id="degrade-feu" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8a00"/><stop offset=".55" stop-color="#ff3d6e"/><stop offset="1" stop-color="#b23dff"/></linearGradient></defs>${barres}</svg>`;
 }
-RENDUS.progres = () => {
+// Progrès (série, calendrier, badges, historique) : affiché dans la page Profil
+function htmlProgres() {
   const s = stats(), act = s.act;
   const debutMois = new Date(moisCal), decalage = (debutMois.getDay() + 6) % 7;
   const nbJours = new Date(moisCal.getFullYear(), moisCal.getMonth() + 1, 0).getDate();
@@ -1772,8 +2386,8 @@ RENDUS.progres = () => {
     const ecoules = Math.min(defi(p.challenge).duree, Math.round((depuisCle(AUJ()) - depuisCle(p.debut)) / 86400000) + 1);
     return ecoules ? Math.round(nbChecks(p) / ecoules * 100) : 0;
   };
-  $("#page-progres").innerHTML = `
-    <div class="entete-page"><div><div class="sur-titre">Ton évolution</div><h1>Progrès</h1></div></div>
+  return `
+    <h2 style="margin:8px 2px 0">📈 Mes progrès</h2>
     <div class="stats">
       <div class="carte stat"><div class="v">${s.serie} 🔥</div><div class="petit doux">série actuelle</div></div>
       <div class="carte stat"><div class="v">${s.meilleure}</div><div class="petit doux">meilleure série</div></div>
@@ -1817,15 +2431,16 @@ RENDUS.progres = () => {
         <div class="texte"><b>${echapper(c.titre)}</b><span class="doux petit">Terminé le ${depuisCle(p.fin).toLocaleDateString("fr-FR")}</span></div></div>`; }).join("")
         : `<p class="doux petit">Tes challenges terminés apparaîtront ici. Le premier est le plus important 💪</p>`}
     </div>`;
-};
+}
 
 /* =====================================================================
    PAGE : PROFIL
    ===================================================================== */
 RENDUS.profil = () => {
-  const s = stats(), mesPosts = S.posts.filter(p => p.auteur === "moi").sort((a, b) => b.date - a.date);
+  const s = stats();
   $("#page-profil").innerHTML = `
-    <div class="carte" style="text-align:center">
+    <div class="carte" style="text-align:center;position:relative">
+      <button class="icone-rond" style="position:absolute;top:14px;right:14px" data-ouvrir-param="" aria-label="Paramètres" title="Paramètres">${ICONE_REGLAGES}</button>
       <div class="avatar grand" style="background:var(--sauge-clair);margin:0 auto">${echapper((S.profil.pseudo || "?")[0])}</div>
       <h1 style="margin-top:10px;font-size:24px">${echapper(S.profil.pseudo)}</h1>
       <p class="doux petit">${S.profil.age} ans · ${S.profil.interets.map(k => CATEGORIES[k].emoji).join(" ")}</p>
@@ -1833,7 +2448,7 @@ RENDUS.profil = () => {
       <div class="grille-2" style="grid-template-columns:repeat(3,1fr);margin-top:16px;gap:8px">
         <div><b style="font-size:20px">${s.serie}</b><div class="petit doux">série</div></div>
         <div><b style="font-size:20px">${S.badges.length}</b><div class="petit doux">badges</div></div>
-        <div><b style="font-size:20px">${S.reglages.calme ? "–" : S.abos.length}</b><div class="petit doux">abonnements</div></div>
+        <button data-action="voir-amis"><b style="font-size:20px">${S.amis.length}</b><div class="petit doux">amis</div></button>
       </div>
       <div class="ligne" style="justify-content:center;margin-top:16px;flex-wrap:wrap">
         <button class="btn contour petit" data-action="modifier-profil">Modifier le profil</button>
@@ -1841,14 +2456,18 @@ RENDUS.profil = () => {
       </div>
     </div>
 
-    <div class="carte">
-      <div class="entre">
-        <div><h3>Mode calme</h3><p class="petit doux">Masque tous les compteurs (réactions, participants, abonnements) pour avancer sans comparaison.</p></div>
-        <button class="interrupteur ${S.reglages.calme ? "on" : ""}" data-action="mode-calme" aria-label="Mode calme"></button>
-      </div>
-    </div>
+    <button class="carte param-raccourci" data-ouvrir-param="">
+      <span class="param-icone">${ICONE_REGLAGES}</span>
+      <span style="flex:1;text-align:left"><b>Paramètres</b><span class="petit doux" style="display:block">Compte, confidentialité, sécurité, rencontres…</span></span>
+      <span class="doux" style="font-size:22px">›</span>
+    </button>
 
-    <div class="carte">
+    ${htmlProgres()}`;
+};
+
+// Réglage « Qui peut voir ma journée ? » (affiché dans Paramètres › Confidentialité)
+function htmlConfJournee() {
+  return `<div class="carte">
       <h3>Qui peut voir ma journée ?</h3>
       <p class="petit doux" style="margin:2px 0 12px">Tes amis autorisés voient tes challenges du jour et ce que tu as accompli ou non.</p>
       <div style="display:flex;flex-direction:column;gap:8px">
@@ -1863,16 +2482,136 @@ RENDUS.profil = () => {
           : `<p class="petit doux">Tu n'as pas encore d'amis. <button style="color:var(--sauge);font-weight:650" data-action="voir-amis">Ajouter des amis →</button></p>`}</div>` : ""}
       ${S.amis.length ? `<div class="ligne" style="margin-top:14px;flex-wrap:wrap"><span class="petit doux">Aperçu côté :</span>
         ${S.amis.map(u => `<button class="btn contour petit" data-apercu="${u}">${DEMO_USERS[u].nom}</button>`).join("")}</div>` : ""}
-    </div>
-
-    <div><h2 style="margin:4px 2px 10px">Mes publications</h2>
-      <div style="display:flex;flex-direction:column;gap:12px">${mesPosts.map(htmlPost).join("") || `<div class="carte vide"><div class="emoji">📣</div>Partage ta première réussite dans la communauté.</div>`}</div></div>
-
-    <div class="carte">
-      <h3>À propos</h3>
-      <p class="petit doux" style="margin-top:6px">ÉLAN est accessible à partir de 16 ans. Tes données (challenges, objectifs, photos) sont enregistrées uniquement sur cet appareil.</p>
-      <button class="btn contour petit" style="margin-top:12px;color:#ff6b6b" data-action="reinitialiser">Effacer toutes mes données</button>
     </div>`;
+}
+
+/* =====================================================================
+   PAGE : PARAMÈTRES (ouverte avec l'icône ⚙️ du profil ou des Rencontres)
+   ===================================================================== */
+let paramVue = null, pageAvantParam = "profil";
+const SECTIONS_PARAM = [
+  ["compte", "👤", "Compte", "Pseudo, bio, centres d'intérêt"],
+  ["rencontres", "📍", "Rencontres", "Ma zone, distance, visibilité"],
+  ["confidentialite", "🔒", "Confidentialité", "Ma journée, messages, mode calme"],
+  ["securite", "🛡️", "Sécurité", "Membres vérifiés, profils masqués, conseils"],
+  ["gestion", "🗂️", "Gestion du compte", "Mes données, suppression du compte"],
+  ["apropos", "ℹ️", "À propos", "ÉLAN, version, âge minimum"]
+];
+function ouvrirParam(vue) {
+  if (pageActuelle !== "parametres") { pageAvantParam = pageActuelle; paramVue = vue || null; return aller("parametres"); }
+  paramVue = vue || null; rafraichir(); window.scrollTo({ top: 0 });
+}
+const ligneReglage = (titre, sous, action, on) => `<div class="entre param-ligne"><div><b>${titre}</b>${sous ? `<p class="petit doux">${sous}</p>` : ""}</div>
+  <button class="interrupteur ${on ? "on" : ""}" data-action="${action}" aria-label="${titre}"></button></div>`;
+
+RENDUS.parametres = () => {
+  const sec = SECTIONS_PARAM.find(s => s[0] === paramVue);
+  const tete = `<div class="param-tete">
+      <button class="icone-rond" data-action="retour-param" aria-label="Retour">‹</button>
+      <h1>${sec ? `${sec[1]} ${sec[2]}` : "Paramètres"}</h1></div>`;
+  $("#page-parametres").innerHTML = tete + (sec ? (VUES_PARAM[paramVue]?.() || "") : `
+    <div class="carte param-liste">${SECTIONS_PARAM.map(([k, e, t, s]) => `<button data-ouvrir-param="${k}">
+      <span class="param-emoji">${e}</span><span style="flex:1;text-align:left"><b>${t}</b><span class="petit doux" style="display:block">${s}</span></span>
+      <span class="doux" style="font-size:22px">›</span></button>`).join("")}</div>
+    <p class="petit doux" style="text-align:center">Connecté·e en tant que <b>${echapper(S.profil.pseudo)}</b></p>`);
+};
+
+const VUES_PARAM = {
+  compte: () => `<div class="carte param-groupe">
+      <div class="param-info"><span class="doux">Pseudo</span><b>${echapper(S.profil.pseudo)}</b></div>
+      <div class="param-info"><span class="doux">Âge</span><b>${S.profil.age} ans</b></div>
+      <div class="param-info"><span class="doux">Identité</span>${estVerifie() ? `<b style="color:#4ade80">✓ Vérifiée</b>` : `<button class="btn petit" data-action="verifier-identite">🪪 Vérifier</button>`}</div>
+      <div class="param-info"><span class="doux">Bio</span><b style="text-align:right">${S.profil.bio ? echapper(S.profil.bio) : `<span class="doux">Aucune</span>`}</b></div>
+      <button class="btn contour" data-action="modifier-profil">✏️ Modifier le pseudo et la bio</button>
+    </div>
+    <div class="carte param-groupe">
+      <div class="param-info"><span class="doux">Centres d'intérêt</span><b>${S.profil.interets.map(k => CATEGORIES[k].emoji).join(" ")}</b></div>
+      <button class="btn contour" data-action="modifier-interets">🎯 Modifier mes centres d'intérêt</button>
+      <button class="btn contour" data-voir-rencontre="moi">👤 Voir mon profil de rencontre</button>
+    </div>
+    <p class="petit doux" style="margin:0 2px">L'âge ne peut pas être modifié : il est confirmé par ta pièce d'identité.</p>`,
+
+  rencontres: () => {
+    const r = S.rencontre, mesTypes = enListe(S.affinites.reponses.recherche), mes = partsActives();
+    return `<div class="carte param-groupe">
+      <div class="sur-titre">Ma zone</div>
+      <select class="champ" id="ville-rencontre"><option value="">Choisis ta ville…</option>${VILLES.map(v => `<option ${v[0] === r.ville ? "selected" : ""}>${v[0]}</option>`).join("")}</select>
+      ${r.ville && !VILLES.some(v => v[0] === r.ville) ? `<p class="petit doux">Actuellement : 📍 ${echapper(r.ville)}</p>` : ""}
+      <div class="ligne" style="gap:8px"><button class="btn" style="flex:1" data-action="valider-ville">Enregistrer</button>
+        <button class="btn contour" style="flex:1" data-action="geoloc">📍 Position</button></div>
+      <p class="petit doux">🔒 Ta position exacte n'est jamais montrée, seulement une distance arrondie.</p>
+    </div>
+    <div class="carte param-groupe">
+      <div class="sur-titre">Distance maximum</div>
+      <div class="segments six">${RAYONS.map(k => `<button class="${r.rayon === k ? "active" : ""}" data-rayon="${k ?? 0}">${k ? "< " + k + " km" : "Sans limite"}</button>`).join("")}</div>
+      ${mesTypes.length ? `<div class="sur-titre" style="margin-top:6px">Envie de</div>
+        <div class="puces"><button class="puce ${filtreType === "tous" ? "active" : ""}" data-rencontre-type="tous">Tout</button>
+          ${mesTypes.map(v => { const o = QUESTIONS.find(q => q.id === "recherche").options.find(x => x[0] === v);
+            return `<button class="puce ${filtreType === v ? "active" : ""}" data-rencontre-type="${echapper(v)}">${o ? o[1] : ""} ${echapper(v)}</button>`; }).join("")}</div>` : ""}
+      ${mes.length ? `<div class="sur-titre" style="margin-top:6px">Partenaire pour un défi</div>
+        <div class="puces"><button class="puce ${filtreRencontre === "tous" ? "active" : ""}" data-rencontre-defi="tous">Tous mes défis</button>
+          ${mes.map(p => { const c = defi(p.challenge); return `<button class="puce ${filtreRencontre === c.id ? "active" : ""}" data-rencontre-defi="${c.id}">${c.emoji} ${echapper(c.titre)}</button>`; }).join("")}</div>` : ""}
+    </div>
+    <div class="carte param-groupe">
+      ${ligneReglage("Apparaître dans les rencontres", "Les membres proches de toi peuvent découvrir ton profil.", "visible-rencontre", r.visible)}
+      <button class="btn contour" data-action="refaire-questionnaire">✏️ Modifier mes réponses au questionnaire</button>
+      <button class="btn contour" data-aller="rencontres">Voir les profils →</button>
+    </div>`;
+  },
+
+  confidentialite: () => `${htmlConfJournee()}
+    <div class="carte param-groupe">
+      <div class="sur-titre">Messages</div>
+      ${ligneReglage("Confirmations de lecture", "Affiche « Vu » quand un message est lu. Si tu les désactives, tu ne vois pas non plus celles des autres.", "param-vu", S.reglages.vuMsg !== false)}
+      ${ligneReglage("Afficher mon statut en ligne", "Tes amis voient quand tu es en ligne. Si tu le masques, tu ne vois pas non plus le leur.", "param-en-ligne", S.reglages.enLigne !== false)}
+      <p class="petit doux">🔒 Seuls tes amis peuvent t'envoyer des messages.</p>
+    </div>
+    <div class="carte param-groupe">
+      ${ligneReglage("Mode calme", "Masque tous les compteurs (réactions, participants, abonnements) pour avancer sans comparaison.", "mode-calme", S.reglages.calme)}
+    </div>`,
+
+  securite: () => `<div class="carte param-groupe">
+      <div class="sur-titre">Membres vérifiés</div>
+      <p>🛡️ ÉLAN est réservé aux 18 ans et plus. Pour accéder aux Rencontres et aux Messages, chaque membre fait vérifier son identité avec une pièce officielle et un selfie.</p>
+      <p class="petit doux">Ta pièce d'identité n'est jamais conservée : seul le résultat (vérifié, majeur) est enregistré.</p>
+      ${estVerifie() ? `<span class="badge-verifie" style="align-self:flex-start">✓ Ton identité est vérifiée</span>` : `<button class="btn" data-action="verifier-identite">🪪 Vérifier mon identité</button>`}
+    </div>
+    <div class="carte param-groupe">
+      <div class="sur-titre">Profils masqués</div>
+      ${S.rencontre.masques.length ? S.rencontre.masques.map(u => `<div class="entre param-ligne"><b>${DEMO_USERS[u]?.nom || u}</b>
+          <button class="btn contour petit" data-reafficher-profil="${u}">Réafficher</button></div>`).join("")
+        : `<p class="petit doux">Aucun. Touche ✕ sur un profil de rencontre pour ne plus le voir.</p>`}
+    </div>
+    <div class="carte param-groupe">
+      <div class="sur-titre">Pour une première rencontre</div>
+      <ul class="liste-conseils">
+        <li>📍 Choisis un lieu public et fréquenté</li>
+        <li>👥 Préviens un proche de l'endroit où tu vas</li>
+        <li>🏠 Ne donne jamais ton adresse ni tes informations personnelles</li>
+        <li>💸 N'envoie jamais d'argent</li>
+        <li>🚪 Tu peux partir à tout moment si tu ne te sens pas à l'aise</li>
+      </ul>
+    </div>`,
+
+  gestion: () => `<div class="carte param-groupe">
+      <div class="sur-titre">Mes données</div>
+      <p class="petit doux">Tes données (challenges, objectifs, photos, messages) sont enregistrées uniquement sur cet appareil.</p>
+      <button class="btn contour" data-action="exporter-donnees">⬇️ Télécharger une copie de mes données</button>
+    </div>
+    <div class="carte param-groupe">
+      <div class="sur-titre">Zone sensible</div>
+      <button class="btn contour" data-action="vider-messages">🗑️ Supprimer toutes mes discussions</button>
+      <button class="btn contour" style="color:#ff6b6b" data-action="reinitialiser">Supprimer mon compte et toutes mes données</button>
+      <p class="petit doux">Ces actions sont définitives.</p>
+    </div>`,
+
+  apropos: () => `<div class="carte param-groupe">
+      <h2 style="background:var(--feu);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:2px">ÉLAN</h2>
+      <p class="doux">Deviens ta meilleure version, et rencontre des personnes qui partagent tes passions et tes objectifs.</p>
+      <div class="param-info"><span class="doux">Âge minimum</span><b>18 ans</b></div>
+      <div class="param-info"><span class="doux">Version</span><b>2.0 (démo)</b></div>
+      <p class="petit doux">Les profils, messages et statuts des autres membres sont des exemples tant que l'application n'est pas reliée à un serveur.</p>
+    </div>`
 };
 
 /* =====================================================================
@@ -1886,11 +2625,8 @@ function ouvrirFeuille(html) {
 function fermerFeuille() { $("#voile").classList.remove("visible"); document.body.style.overflow = ""; }
 $("#voile").addEventListener("click", e => { if (e.target.id === "voile") fermerFeuille(); });
 document.addEventListener("keydown", e => {
-  const lecteur = $("#lecteur-story").classList.contains("visible");
   if (e.key === "Escape" && coachActuel) return fermerCoach();
-  if (e.key === "Escape") return lecteur ? fermerStories() : fermerFeuille();
-  if (lecteur && e.key === "ArrowRight") { LS.i++; afficherStory(); }
-  if (lecteur && e.key === "ArrowLeft") { LS.i = Math.max(0, LS.i - 1); afficherStory(); }
+  if (e.key === "Escape") return fermerFeuille();
 });
 
 /* =====================================================================
@@ -1918,11 +2654,9 @@ function cocherPart(pid) {
 function proposerPartage(p) {
   const c = defi(p.challenge);
   ouvrirFeuille(`<div style="text-align:center"><div style="font-size:52px">🏅</div><h1 style="font-size:24px;margin-top:6px">Bravo, challenge réussi !</h1>
-    <p class="doux" style="margin-top:6px">${echapper(c.titre)} terminé. Partage ta réussite pour inspirer les autres ?</p></div>
-    <textarea class="champ" id="texte-reussite" style="margin-top:16px" maxlength="500">J'ai terminé le challenge « ${c.titre} » ! ${c.duree} jours validés 🏅</textarea>
-    <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
-      <button class="btn large" data-publier-reussite="${p.id}">Publier dans la communauté</button>
-      <button class="btn contour" data-partager-defi="${p.id}">Partager sur mes réseaux ↗</button>
+    <p class="doux" style="margin-top:6px">${echapper(c.titre)} terminé. Partage ta réussite pour inspirer tes proches ?</p></div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
+      <button class="btn large" data-partager-defi="${p.id}">Partager sur mes réseaux ↗</button>
       <button class="btn contour" data-fermer>Plus tard</button></div>`);
 }
 
@@ -1946,9 +2680,47 @@ document.addEventListener("click", async e => {
   }
   if (d.retirerAmi) {
     const u = d.retirerAmi;
-    if (!confirm(`Retirer ${DEMO_USERS[u].nom} de tes amis ? Il/elle ne verra plus ta journée ni tes stories.`)) return;
+    if (!confirm(`Retirer ${DEMO_USERS[u].nom} de tes amis ? Il/elle ne verra plus ta journée et ne pourra plus t'écrire.`)) return;
     S.amis = S.amis.filter(x => x !== u); S.reglages.journeeSelection = S.reglages.journeeSelection.filter(x => x !== u);
     sauver("amis"); sauver("reglages"); fermerFeuille(); return rafraichir();
+  }
+  // ----- Vérification d'identité -----
+  if (d.verifDoc) { verif.doc = d.verifDoc; return rendreVerification(); }
+  if (d.verifEtape) return etapeVerification(+d.verifEtape);
+  if (d.verifPhoto) {
+    verif.cible = d.verifPhoto;
+    const champ = $("#verif-fichier");
+    champ.setAttribute("capture", d.verifPhoto === "selfie" ? "user" : "environment"); // ouvre l'appareil photo sur téléphone
+    return champ.click();
+  }
+  // ----- Messages -----
+  if (d.ouvrirConv) { if ("fermer" in d) fermerFeuille(); return ouvrirConversation(d.ouvrirConv); }
+  if (d.menuConv) return menuConv(d.menuConv);
+  if (d.supprimerConv) return supprimerConv(d.supprimerConv);
+  if (d.envoiRapide) return envoyerMessage(d.envoiRapide);
+  // ----- Rencontres -----
+  if (d.rayon !== undefined) {
+    S.rencontre.rayon = +d.rayon || null; sauver("rencontre");
+    // pendant le choix de la ville, on ne redessine pas (sinon la ville choisie serait perdue)
+    if ($("#ville-rencontre")) return $$("[data-rayon]").forEach(b => b.classList.toggle("active", b === t));
+    return rafraichir();
+  }
+  if (d.rencontreDefi) { filtreRencontre = S.rencontre.filtreDefi = d.rencontreDefi; sauver("rencontre"); return rafraichir(); }
+  if (d.rencontreType) { filtreType = S.rencontre.filtreType = d.rencontreType; sauver("rencontre"); return rafraichir(); }
+  // ----- Paramètres -----
+  if (d.ouvrirParam !== undefined) { if ($("#voile").classList.contains("visible")) fermerFeuille(); return ouvrirParam(d.ouvrirParam); }
+  if (d.reafficherProfil) {
+    S.rencontre.masques = S.rencontre.masques.filter(x => x !== d.reafficherProfil); sauver("rencontre");
+    toast("Profil réaffiché"); return rafraichir();
+  }
+  if (d.voirRencontre) return voirFicheRencontre(d.voirRencontre);
+  if (d.qOption !== undefined) return choisirOption(d.qOption);
+  if (d.qNav) return questionSuivante(d.qNav === "retour" ? -1 : 1);
+  if (d.masquerProfil) {
+    const u = d.masquerProfil;
+    if (!S.rencontre.masques.includes(u)) S.rencontre.masques.push(u);
+    if ("fermer" in d) fermerFeuille();
+    sauver("rencontre"); toast(`${DEMO_USERS[u].nom} n'apparaîtra plus dans tes rencontres`); return rafraichir();
   }
   if (d.journeeAmi) return voirJourneeAmi(d.journeeAmi);
   if (d.apercu) return apercuPour(d.apercu);
@@ -1963,13 +2735,6 @@ document.addEventListener("click", async e => {
     sauver("reglages"); return rafraichir();
   }
 
-  // ----- Stories -----
-  if (d.voirStory) return ouvrirStories(d.voirStory);
-  if (d.fondStory) { brouillonStory.fond = +d.fondStory; brouillonStory.image = null; return editeurStory(); }
-  if (d.supprimerStory) {
-    S.stories = S.stories.filter(s => s.id !== d.supprimerStory); sauver("stories");
-    LS.file = LS.file.filter(s => s.id !== d.supprimerStory); toast("Story supprimée"); return afficherStory();
-  }
   if (d.checkPart) { cocherPart(d.checkPart); if ("fermer" in d) fermerFeuille(); return; }
   if (d.checkObj) {
     const o = S.objectifs.find(x => x.id === d.checkObj); o.checks ||= {};
@@ -1998,46 +2763,11 @@ document.addEventListener("click", async e => {
     return rafraichir();
   }
   if (d.partagerDefi) return partagerProgression(d.partagerDefi);
-  if (d.publierReussite) {
-    const texte = $("#texte-reussite").value.trim();
-    if (texte && publier(texte, d.publierReussite)) { fermerFeuille(); toast("Publié 🎉"); aller("communaute"); }
-    return;
-  }
   if ("fermer" in d) return fermerFeuille();
   if (d.cat) { filtreCat = d.cat; return RENDUS.challenges(); }
   if (d.niveau) { filtreNiveau = +d.niveau; return RENDUS.challenges(); }
-  if (d.fil) { ongletFil = d.fil; return RENDUS.communaute(); }
-  if (d.mois) { moisCal.setMonth(moisCal.getMonth() + +d.mois); return RENDUS.progres(); }
+  if (d.mois) { moisCal.setMonth(moisCal.getMonth() + +d.mois); return rafraichir(); }
   if (d.voirUser) return voirUtilisateur(d.voirUser);
-  if (d.suivre) {
-    const u = d.suivre;
-    S.abos = S.abos.includes(u) ? S.abos.filter(x => x !== u) : [...S.abos, u];
-    sauver("abos"); toast(S.abos.includes(u) ? `Tu suis ${DEMO_USERS[u].nom} 🌿` : `Tu ne suis plus ${DEMO_USERS[u].nom}`);
-    return rafraichir();
-  }
-  if (d.reagir) {
-    const p = S.posts.find(x => x.id === d.reagir), em = d.e;
-    if (p.mesReactions.includes(em)) { p.mesReactions = p.mesReactions.filter(x => x !== em); p.reactions[em] = Math.max(0, (p.reactions[em] || 1) - 1); }
-    else { p.mesReactions.push(em); p.reactions[em] = (p.reactions[em] || 0) + 1; if (p.auteur !== "moi") { S.encouragements++; sauver("encouragements"); } }
-    sauver("posts"); verifierBadges();
-    t.classList.toggle("active", p.mesReactions.includes(em));
-    const n = t.querySelector("span"); if (n) n.textContent = p.reactions[em] || 0;
-    return;
-  }
-  if (d.commentaires) { const b = $("#com-" + d.commentaires); b.style.display = b.style.display === "none" ? "flex" : "none"; b.querySelector("input")?.focus(); return; }
-  if (d.envoyerCom) {
-    const champ = $(`[data-champ-com="${d.envoyerCom}"]`), texte = champ.value.trim();
-    if (!texte) return champ.focus();
-    const p = S.posts.find(x => x.id === d.envoyerCom);
-    p.commentaires.push({ auteur: "moi", texte });
-    if (p.auteur !== "moi") { S.encouragements++; sauver("encouragements"); }
-    sauver("posts"); verifierBadges(); rafraichir();
-    $("#com-" + p.id).style.display = "flex"; return;
-  }
-  if (d.supprimerPost) {
-    if (!confirm("Supprimer cette publication ?")) return;
-    S.posts = S.posts.filter(p => p.id !== d.supprimerPost); sauver("posts"); return rafraichir();
-  }
 
   if (d.choixInteret) {
     const k = d.choixInteret;
@@ -2046,32 +2776,11 @@ document.addEventListener("click", async e => {
   }
 
   switch (d.action) {
-    case "nouvelle-story":
-      Object.assign(brouillonStory, { texte: "", fond: 0, image: null }); return editeurStory();
-    case "photo-story":
-      if (brouillonStory.image) { brouillonStory.image = null; return editeurStory(); }
-      return $("#fichier-story").click();
-    case "publier-story": {
-      const texte = $("#texte-story").value.trim();
-      if (!texte && !brouillonStory.image) return $("#texte-story").focus();
-      S.stories.push({ id: id(), texte, fond: brouillonStory.fond, image: brouillonStory.image, date: Date.now() });
-      S.stories = mesStories(); // on supprime au passage les stories de plus de 24 h
-      if (!sauver("stories")) { S.stories.pop(); return; }
-      fermerFeuille(); toast(S.amis.length ? `Story publiée pour tes ${S.amis.length} ami·e(s) 🔥` : "Story publiée 🔥 Ajoute des amis pour qu'ils la voient");
-      return rafraichir();
-    }
-    case "fermer-story": return fermerStories();
-    case "story-suiv": LS.i++; return afficherStory();
-    case "story-prec": LS.i = Math.max(0, LS.i - 1); return afficherStory();
-    case "voir-amis": ongletFil = "amis"; return aller("communaute");
-    case "ajouter-image": return $("#fichier-image").click();
-    case "retirer-image": { const tx = $("#nouveau-post").value; brouillonImage = null; RENDUS.communaute(); $("#nouveau-post").value = tx; return; }
-    case "publier": {
-      const texte = $("#nouveau-post").value.trim();
-      if (!texte && !brouillonImage) return $("#nouveau-post").focus();
-      if (publier(texte, $("#post-defi").value, brouillonImage)) { brouillonImage = null; toast("Publié 🌿"); RENDUS.communaute(); }
-      return;
-    }
+    case "voir-amis":
+      if ($("#voile").classList.contains("visible")) fermerFeuille();
+      vueAmisMsg = true; convActive = null;
+      if (pageActuelle !== "messages") return aller("messages");
+      rafraichir(); return window.scrollTo({ top: 0 });
     case "nouvel-objectif":
       return ouvrirFeuille(`<h2>Nouvel objectif</h2><p class="doux petit" style="margin:4px 0 14px">Un objectif clair et réaliste, c'est déjà la moitié du chemin.</p>
         <label class="etiquette">Mon objectif</label><input class="champ" id="obj-texte" maxlength="80" placeholder="Ex : courir 5 km sans m'arrêter">
@@ -2084,6 +2793,69 @@ document.addEventListener("click", async e => {
       S.objectifs.push({ id: id(), texte, type, checks: {}, atteint: false }); sauver("objectifs");
       fermerFeuille(); toast("Objectif ajouté 🎯"); return rafraichir();
     }
+    // ----- Rencontres -----
+    case "valider-ville": {
+      const v = VILLES.find(x => x[0] === $("#ville-rencontre").value);
+      if (!v) return toast("Choisis ta ville 🙂");
+      Object.assign(S.rencontre, { ville: v[0], lat: v[1], lon: v[2] }); sauver("rencontre");
+      toast(`📍 Ta zone : ${v[0]}`); return rafraichir();
+    }
+    case "geoloc":
+      if (!navigator.geolocation) return toast("La localisation n'est pas disponible sur cet appareil");
+      toast("Recherche de ta position…");
+      return navigator.geolocation.getCurrentPosition(pos => {
+        // Arrondi à environ 1 km : la position exacte n'est jamais enregistrée
+        const lat = Math.round(pos.coords.latitude * 100) / 100, lon = Math.round(pos.coords.longitude * 100) / 100;
+        Object.assign(S.rencontre, { ville: "Près de " + villeProche(lat, lon), lat, lon }); sauver("rencontre");
+        toast("📍 Position enregistrée (approximative)"); rafraichir();
+      }, () => toast("Position non disponible : choisis plutôt ta ville dans la liste"), { timeout: 10000, maximumAge: 600000 });
+    case "changer-ville":
+      Object.assign(S.rencontre, { ville: null, lat: null, lon: null }); sauver("rencontre"); return rafraichir();
+    case "visible-rencontre":
+      S.rencontre.visible = !S.rencontre.visible; sauver("rencontre");
+      toast(S.rencontre.visible ? "Tu apparais dans les rencontres 📍" : "Tu n'apparais plus dans les rencontres 🔒");
+      if ($("#ville-rencontre")) return t.classList.toggle("on", S.rencontre.visible);
+      return rafraichir();
+    case "retour-param":
+      if (paramVue) { paramVue = null; rafraichir(); return window.scrollTo({ top: 0 }); }
+      return aller(pageAvantParam || "profil");
+    case "param-vu":
+      S.reglages.vuMsg = S.reglages.vuMsg === false; sauver("reglages");
+      toast(S.reglages.vuMsg ? "Confirmations de lecture activées" : "Confirmations de lecture désactivées"); return rafraichir();
+    case "param-en-ligne":
+      S.reglages.enLigne = S.reglages.enLigne === false; sauver("reglages");
+      toast(S.reglages.enLigne ? "Ton statut en ligne est visible" : "Ton statut en ligne est masqué"); return rafraichir();
+    case "exporter-donnees": {
+      const donnees = Object.fromEntries(Object.keys(localStorage).filter(k => k.startsWith("elan-")).map(k => [k.slice(5), JSON.parse(localStorage.getItem(k))]));
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(donnees, null, 2)], { type: "application/json" }));
+      a.download = `elan-mes-donnees-${AUJ()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      return toast("Copie de tes données téléchargée ⬇️");
+    }
+    case "vider-messages":
+      if (!Object.keys(S.messages).length) return toast("Tu n'as aucune discussion");
+      if (!confirm("Supprimer définitivement toutes tes discussions ?")) return;
+      Object.values(minuteursConv).flat().forEach(clearTimeout); enTrainDEcrire.clear();
+      S.messages = {}; sauver("messages"); convActive = null; majNotifs(); toast("Toutes tes discussions ont été supprimées"); return rafraichir();
+    case "reafficher-masques":
+      S.rencontre.masques = []; sauver("rencontre"); toast("Profils réaffichés"); return rafraichir();
+    case "verifier-identite": return ouvrirVerification();
+    case "retour-convs":
+      convActive = null; vueAmisMsg = false; rafraichir(); return window.scrollTo({ top: 0 });
+    case "supprimer-conv": return confirmerSuppressionConv(d.u);
+    case "nouveau-message": return nouveauMessage();
+    case "commencer-questionnaire": {
+      // reprend à la première question sans réponse
+      const i = QUESTIONS.findIndex(q => !(q.id in S.affinites.reponses));
+      qIndex = i < 0 ? 0 : i; RENDUS.rencontres(); return window.scrollTo({ top: 0 });
+    }
+    case "refaire-questionnaire":
+      if ("fermer" in d) fermerFeuille();
+      if (pageActuelle !== "rencontres") aller("rencontres");
+      qIndex = 0; RENDUS.rencontres(); return window.scrollTo({ top: 0 });
+    case "choisir-photo": return $("#q-photo")?.click();
+    case "retirer-photo":
+      delete S.affinites.reponses.photo; sauver("affinites"); return RENDUS.rencontres();
     case "mode-calme":
       S.reglages.calme = !S.reglages.calme; sauver("reglages");
       toast(S.reglages.calme ? "Mode calme activé 🍃" : "Mode calme désactivé"); return rafraichir();
@@ -2165,31 +2937,128 @@ function partagerProgression(pid) {
 }
 
 /* =====================================================================
-   ONBOARDING (16 ans minimum, pas d'âge maximum)
+   VÉRIFICATION D'IDENTITÉ (pièce d'identité + selfie)
+   Démo : la vérification est simulée. En production, elle doit être faite par un prestataire
+   spécialisé (ex. : Ubble, Onfido, Stripe Identity) appelé depuis le serveur : l'app ne reçoit
+   que le résultat (vérifié, majeur). Les photos ne sont JAMAIS enregistrées sur l'appareil :
+   elles restent en mémoire le temps de l'écran puis sont effacées.
    ===================================================================== */
+const DOCS_IDENTITE = [["cni", "🪪", "Carte d'identité", true], ["passeport", "🛂", "Passeport", false],
+  ["sejour", "📄", "Titre de séjour", true], ["permis", "🚗", "Permis de conduire", true]]; // true = recto + verso
+const estVerifie = () => S.verification?.statut === "verifie";
+const verif = { etape: 0, doc: null, recto: null, verso: null, selfie: null, cible: null };
+function viderPhotosVerif() {
+  ["recto", "verso", "selfie"].forEach(k => { if (verif[k]) URL.revokeObjectURL(verif[k]); verif[k] = null; });
+}
+function ouvrirVerification() {
+  viderPhotosVerif(); Object.assign(verif, { etape: 0, doc: null, cible: null });
+  rendreVerification();
+}
+function rendreVerification() {
+  const doc = DOCS_IDENTITE.find(x => x[0] === verif.doc), n = 4;
+  const barre = verif.etape > 0 && verif.etape < 4 ? `<div class="q-progression" style="margin-bottom:14px"><span style="width:${verif.etape / (n - 1) * 100}%"></span></div>` : "";
+  const champPhoto = (k, titre, icone) => `<button class="photo-verif ${verif[k] ? "ok" : ""}" data-verif-photo="${k}">
+      ${verif[k] ? `<img src="${verif[k]}" alt="">` : `<span style="font-size:30px">${icone}</span>`}
+      <b>${verif[k] ? "✓ " : ""}${titre}</b><small>${verif[k] ? "Toucher pour reprendre" : "Prendre ou choisir une photo"}</small></button>`;
+  let html = "";
+  if (verif.etape === 0) html = `<div style="text-align:center"><div style="font-size:52px">🪪</div><h2>Vérifie ton identité</h2>
+      <p class="doux" style="margin-top:6px">Environ 2 minutes. Cela confirme que tu as 18 ans ou plus et que ton profil est bien le tien.</p></div>
+    <ul class="liste-conseils" style="margin-top:14px">
+      <li>📸 Une photo nette de ta pièce d'identité, en entier, sans reflet</li>
+      <li>🤳 Un selfie, visage bien éclairé</li>
+      <li>🔒 Tes photos ne sont pas conservées : seul le résultat est enregistré</li>
+    </ul>
+    <button class="btn large" style="margin-top:16px" data-verif-etape="1">Commencer</button>
+    <button class="btn contour" style="margin-top:8px;width:100%" data-fermer>Plus tard</button>`;
+  if (verif.etape === 1) html = `${barre}<h2>Quelle pièce d'identité ?</h2><p class="petit doux" style="margin:4px 0 12px">Elle doit être en cours de validité.</p>
+    <div class="q-options un">${DOCS_IDENTITE.map(([k, e, nom]) => `<button class="q-option ${verif.doc === k ? "active" : ""}" data-verif-doc="${k}"><span>${e}</span>${nom}</button>`).join("")}</div>
+    <button class="btn large" style="margin-top:16px" data-verif-etape="2" ${verif.doc ? "" : "disabled"}>Continuer</button>`;
+  if (verif.etape === 2) html = `${barre}<h2>Photo de ta ${doc[2].toLowerCase()}</h2>
+    <p class="petit doux" style="margin:4px 0 12px">Pose-la à plat, dans un endroit lumineux. Les 4 coins doivent être visibles.</p>
+    <div class="grille-photos">${champPhoto("recto", doc[3] ? "Recto" : "Page photo", "🪪")}${doc[3] ? champPhoto("verso", "Verso", "🔄") : ""}</div>
+    <button class="btn large" style="margin-top:16px" data-verif-etape="3" ${verif.recto && (!doc[3] || verif.verso) ? "" : "disabled"}>Continuer</button>`;
+  if (verif.etape === 3) html = `${barre}<h2>Un selfie</h2>
+    <p class="petit doux" style="margin:4px 0 12px">Regarde l'objectif, sans lunettes de soleil ni casquette. On le compare à la photo de ta pièce.</p>
+    <div class="grille-photos un">${champPhoto("selfie", "Selfie", "🤳")}</div>
+    <button class="btn large" style="margin-top:16px" data-verif-etape="4" ${verif.selfie ? "" : "disabled"}>Envoyer pour vérification</button>`;
+  if (verif.etape === 4) html = `<div style="text-align:center;padding:20px 0">
+      <div class="roue-verif"></div><h2 style="margin-top:16px">Vérification en cours…</h2>
+      <p class="doux" style="margin-top:6px">On contrôle ta pièce d'identité et on la compare à ton selfie.</p></div>`;
+  if (verif.etape === 5) html = `<div style="text-align:center;padding:8px 0">
+      <div style="font-size:56px">✅</div><h2>Identité vérifiée</h2>
+      <p class="doux" style="margin-top:6px">Ton profil affiche maintenant le badge <b class="badge-verifie">✓ Vérifié</b>. Tu as accès aux Rencontres et aux Messages.</p>
+      <p class="petit doux" style="margin-top:10px">🗑️ Les photos de ta pièce d'identité et ton selfie ont été effacés.</p>
+      <p class="petit doux" style="margin-top:6px">Démo : la vérification est simulée. Dans la vraie application, elle sera faite par un service spécialisé.</p>
+      <button class="btn large" style="margin-top:16px" data-fermer>Super !</button></div>`;
+  ouvrirFeuille(html + `<input type="file" id="verif-fichier" accept="image/*" hidden>`);
+}
+function etapeVerification(n) {
+  verif.etape = n; rendreVerification();
+  if (n === 4) setTimeout(() => {
+    S.verification = { statut: "verifie", date: Date.now(), document: verif.doc }; sauver("verification");
+    viderPhotosVerif(); verif.etape = 5;
+    if ($("#voile").classList.contains("visible")) rendreVerification();
+    toast("✓ Identité vérifiée"); rafraichir();
+  }, 2600);
+}
+document.addEventListener("change", e => {
+  if (e.target.id !== "verif-fichier" || !e.target.files[0] || !verif.cible) return;
+  const f = e.target.files[0];
+  if (!f.type.startsWith("image/")) return toast("Choisis une photo");
+  if (verif[verif.cible]) URL.revokeObjectURL(verif[verif.cible]);
+  verif[verif.cible] = URL.createObjectURL(f); // en mémoire uniquement, jamais enregistré
+  rendreVerification();
+});
+// Écran affiché à la place des Rencontres et des Messages tant que l'identité n'est pas vérifiée
+const htmlVerificationRequise = (titre, page) => `<div class="entete-page"><div><div class="sur-titre">Membres vérifiés uniquement</div><h1>${titre}</h1></div></div>
+  <div class="carte rencontre-intro">
+    <div class="gros-emoji">🪪</div>
+    <h2>Vérifie ton identité pour continuer</h2>
+    <p class="doux">Pour la sécurité de tous, l'accès ${page} est réservé aux membres de 18 ans et plus dont l'identité a été vérifiée.</p>
+    <button class="btn large" data-action="verifier-identite">Vérifier mon identité</button>
+    <p class="petit doux">🔒 Ta pièce d'identité n'est pas conservée, seul le résultat l'est.</p>
+  </div>`;
+
+/* =====================================================================
+   ONBOARDING (18 ans minimum, pas d'âge maximum, vérification d'identité proposée)
+   ===================================================================== */
+const AGE_MIN = 18;
 const onb = { etape: 0, pseudo: "", age: "", interets: [] };
 function rendreOnboarding() {
-  const o = $("#onboarding"), etapes = `<div class="etapes">${[0, 1, 2].map(i => `<i class="${i <= onb.etape ? "on" : ""}"></i>`).join("")}</div>`;
+  const o = $("#onboarding"), etapes = `<div class="etapes">${[0, 1, 2, 3].map(i => `<i class="${i <= onb.etape ? "on" : ""}"></i>`).join("")}</div>`;
   if (onb.etape === 0) o.innerHTML = `<div class="onb">
       <div class="bulles"><span></span><span></span><span></span><em>🔥</em></div>
       <div class="onb-logo">ÉLAN</div>
       <h1 style="text-align:center;font-size:26px">Deviens ta meilleure version,<br>un jour à la fois.</h1>
-      <p class="doux" style="text-align:center">Des challenges pour prendre de bonnes habitudes, suivre tes progrès et avancer avec une communauté bienveillante.</p>
+      <p class="doux" style="text-align:center">Des challenges pour prendre de bonnes habitudes, et des personnes près de chez toi pour les relever ensemble.</p>
       <button class="btn large" id="onb-suivant">Commencer</button>
-      <p class="petit doux" style="text-align:center">Accessible dès 16 ans</p></div>`;
+      <p class="petit doux" style="text-align:center">Réservé aux 18 ans et plus · profils vérifiés</p></div>`;
   if (onb.etape === 1) o.innerHTML = `<div class="onb">${etapes}
       <h1>Faisons connaissance</h1>
       <div><label class="etiquette">Ton pseudo</label><input class="champ" id="onb-pseudo" maxlength="20" placeholder="Ex : lea.go" value="${echapper(onb.pseudo)}"></div>
-      <div><label class="etiquette">Ton âge</label><input class="champ" id="onb-age" type="number" inputmode="numeric" min="10" max="120" placeholder="Ex : 19" value="${echapper(onb.age)}"></div>
+      <div><label class="etiquette">Ton âge</label><input class="champ" id="onb-age" type="number" inputmode="numeric" min="18" max="120" placeholder="Ex : 24" value="${echapper(onb.age)}">
+        <p class="petit doux" style="margin-top:6px">ÉLAN est réservé aux 18 ans et plus. Ton âge sera confirmé par ta pièce d'identité.</p></div>
       <p class="petit" id="onb-erreur" style="color:#ff6b6b;min-height:20px"></p>
       <button class="btn large" id="onb-suivant">Continuer</button></div>`;
   if (onb.etape === 2) o.innerHTML = `<div class="onb">${etapes}
       <h1>Qu'est-ce qui te motive ?</h1><p class="doux" style="margin-top:-8px">Choisis au moins un thème, on te proposera des challenges adaptés.</p>
       <div class="interets">${Object.entries(CATEGORIES).map(([k, c]) => `<button class="interet ${onb.interets.includes(k) ? "active" : ""}" data-interet="${k}"><span>${c.emoji}</span>${c.nom}</button>`).join("")}</div>
-      <button class="btn large" id="onb-suivant" ${onb.interets.length ? "" : "disabled"}>C'est parti 🌿</button></div>`;
+      <button class="btn large" id="onb-suivant" ${onb.interets.length ? "" : "disabled"}>Continuer</button></div>`;
+  if (onb.etape === 3) o.innerHTML = `<div class="onb">${etapes}
+      <div style="font-size:52px;text-align:center">🪪</div>
+      <h1 style="text-align:center">Vérifie ton identité</h1>
+      <p class="doux" style="text-align:center;margin-top:-8px">Sur ÉLAN, tous les membres qui font des rencontres sont vérifiés. C'est ce qui permet de savoir que les personnes sont bien réelles et majeures.</p>
+      <ul class="liste-conseils">
+        <li>📸 Une photo de ta pièce d'identité</li>
+        <li>🤳 Un selfie pour vérifier que c'est bien toi</li>
+        <li>🔒 Ta pièce n'est pas conservée : on garde seulement le résultat</li>
+      </ul>
+      <button class="btn large" id="onb-suivant">Vérifier mon identité</button>
+      <button class="btn contour" id="onb-plus-tard">Plus tard</button>
+      <p class="petit doux" style="text-align:center">Sans vérification, tu as accès aux challenges, mais pas aux Rencontres ni aux Messages.</p></div>`;
   if (onb.etape === 9) o.innerHTML = `<div class="onb" style="text-align:center">
-      <div style="font-size:56px">🌱</div><h1>ÉLAN est accessible à partir de 16 ans</h1>
-      <p class="doux">Reviens nous voir pour tes 16 ans, on t'attend ! En attendant, prends soin de toi 🔥</p>
+      <div style="font-size:56px">🔞</div><h1>ÉLAN est réservé aux 18 ans et plus</h1>
+      <p class="doux">On a hâte de t'accueillir pour tes 18 ans. En attendant, prends soin de toi 🔥</p>
       <button class="btn contour" id="onb-retour">Revenir</button></div>`;
 
   $("#onb-suivant")?.addEventListener("click", () => {
@@ -2199,16 +3068,21 @@ function rendreOnboarding() {
       if (!onb.pseudo) return $("#onb-erreur").textContent = "Choisis un pseudo 🙂";
       if (!age) return $("#onb-erreur").textContent = "Indique ton âge";
       if (age > 120) return $("#onb-erreur").textContent = "Vérifie ton âge 🙂";
-      if (age < 16) { onb.etape = 9; return rendreOnboarding(); } // 16 ans minimum, pas d'âge maximum
+      if (age < AGE_MIN) { onb.etape = 9; return rendreOnboarding(); } // 18 ans minimum, pas d'âge maximum
     }
-    if (onb.etape === 2) {
-      S.profil = { pseudo: onb.pseudo, age: parseInt(onb.age, 10), interets: onb.interets, bio: "" };
-      sauver("profil"); sauver("posts");
-      o.style.display = "none"; aller("aujourdhui");
-      return toast(`Bienvenue ${S.profil.pseudo} 🌿 Choisis ton premier challenge !`);
-    }
+    if (onb.etape === 3) { terminerOnboarding(); return ouvrirVerification(); }
     onb.etape++; rendreOnboarding();
   });
+  $("#onb-plus-tard")?.addEventListener("click", () => {
+    terminerOnboarding();
+    toast("Tu pourras vérifier ton identité dans ⚙️ Paramètres › Compte");
+  });
+  function terminerOnboarding() {
+    S.profil = { pseudo: onb.pseudo, age: parseInt(onb.age, 10), interets: onb.interets, bio: "" };
+    sauver("profil");
+    o.style.display = "none"; aller("aujourdhui");
+    toast(`Bienvenue ${S.profil.pseudo} 🔥 Choisis ton premier challenge !`);
+  }
   $("#onb-retour")?.addEventListener("click", () => { onb.etape = 1; onb.age = ""; rendreOnboarding(); });
   $$("[data-interet]").forEach(b => b.addEventListener("click", () => {
     const k = b.dataset.interet;
@@ -2249,6 +3123,8 @@ const MESSAGES_LANCEMENT = [
 /* =====================================================================
    DÉMARRAGE
    ===================================================================== */
+// Un compte créé avant le passage à 18 ans minimum ne peut plus être utilisé s'il indique moins de 18 ans
+if (S.profil && S.profil.age < AGE_MIN) { S.profil = null; onb.etape = 9; }
 if (!S.profil) { $("#onboarding").style.display = "flex"; rendreOnboarding(); }
 else aller("aujourdhui");
 // Démo : les demandes envoyées avant de fermer le site sont acceptées à la réouverture
